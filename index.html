@@ -184,6 +184,9 @@ html[data-theme="arena"] .cfgbox{background:rgba(250,245,238,.94)}
 .pk-sem{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-bottom:6px}
 .sm{display:flex;align-items:center;gap:8px;padding:11px 12px;border-radius:14px;border:1px solid var(--border);background:var(--card);color:var(--text);font-weight:700;font-size:12.5px;cursor:pointer;text-align:left}
 .sm.on{background:var(--btn);color:var(--btn-tx);border-color:var(--btn)}
+svg.ti{width:1.35em;height:1.35em;vertical-align:-.32em;display:inline-block;flex:none}
+.pk .e svg.ti{width:1.6em;height:1.6em;vertical-align:middle}
+.fic svg.ti,.uc .ico svg.ti{width:1.5em;height:1.5em}
 .dot{width:11px;height:11px;border-radius:50%;flex:none;box-shadow:0 0 0 3px rgba(255,255,255,.35)}
 /* áreas */
 .areas{grid-template-columns:repeat(auto-fit,minmax(190px,1fr));margin-top:14px}
@@ -389,7 +392,7 @@ tr.det>td{padding:0!important;background:var(--bg2)!important}
       <input type="file" id="impFile" accept=".json" style="display:none">
     </div>
     <div class="note" id="fotoInfo"></div>
-    <div class="note">La información se guarda en el navegador de este equipo. Descarga un respaldo seguido y cárgalo en otra computadora o celular para seguir capturando ahí.</div>
+    <div class="note">Todo se guarda primero en este equipo (funciona sin internet) y se sube a Firebase en cuanto hay señal. El respaldo .json es una copia extra por si acaso.</div>
   </div>
   <div class="card" style="margin-bottom:14px">
     <h3>Insumos sugeridos por tipo de unidad <span style="font-family:Inter;font-size:12px;color:var(--muted)">(opcional)</span></h3>
@@ -518,6 +521,30 @@ tr.det>td{padding:0!important;background:var(--bg2)!important}
         <label class="f">Medida de llantas<input id="t-llantas" placeholder="Ej. 245/75 R16"></label>
         <label class="f">Vencimiento seguro<input id="t-seguro" type="date"></label>
       </div>
+      <div class="grp-t" data-g="bomba">Bombeo / caudal</div>
+      <div class="fgrid" data-g="bomba">
+        <label class="f">Diámetro de descarga (pulg)<input id="t-diam" type="number" step="0.5" min="0"></label>
+        <label class="f">Caudal / gasto<input id="t-gasto" placeholder="Ej. 1,200 L/s · 600 gpm"></label>
+        <label class="f">Carga / altura (m)<input id="t-carga" type="number" step="0.1" min="0"></label>
+        <label class="f">Tipo de bomba<select id="t-tipoBomba"><option value=""></option><option>Flujo axial</option><option>Flujo mixto</option><option>Centrífuga</option><option>Sumergible</option><option>Autocebante</option><option>Otra</option></select></label>
+        <label class="f">Accionamiento<select id="t-accion"><option value=""></option><option>Motor diésel con cabezal en ángulo</option><option>Motor diésel con cardán</option><option>Motor eléctrico directo</option><option>Por bandas</option><option>Toma de fuerza (TDF)</option></select></label>
+        <label class="f">Relación de cabezal / reductor<input id="t-relacion" placeholder="Ej. 1:1.5"></label>
+      </div>
+      <div class="grp-t" data-g="marino">Motor marino</div>
+      <div class="fgrid" data-g="marino">
+        <label class="f">Tiempos<select id="t-tiempos"><option value=""></option><option>2 tiempos</option><option>4 tiempos</option></select></label>
+        <label class="f">Arranque<select id="t-arranque"><option value=""></option><option>Manual (cuerda)</option><option>Eléctrico</option><option>Manual y eléctrico</option></select></label>
+        <label class="f">Largo de pata<select id="t-pata"><option value=""></option><option>Corta (15")</option><option>Larga (20")</option><option>Extra larga (25")</option></select></label>
+        <label class="f">Hélice / propela<input id="t-helice" placeholder="Ej. 13 x 17"></label>
+      </div>
+      <div class="grp-t" data-g="panga">Panga</div>
+      <div class="fgrid" data-g="panga">
+        <label class="f">Eslora (pies)<input id="t-eslora" type="number" step="0.5" min="0"></label>
+        <label class="f">Material<select id="t-material"><option value=""></option><option>Fibra de vidrio</option><option>Aluminio</option><option>Madera</option><option>Otro</option></select></label>
+        <label class="f">Capacidad (personas)<input id="t-capPers" type="number" min="0"></label>
+        <label class="f">Matrícula / folio<input id="t-matricula"></label>
+        <label class="f">Motor que usa<input id="t-motorPanga" placeholder="Ej. Yamaha 40 HP · MM-001"></label>
+      </div>
       <div class="grp-t">Otros</div>
       <div class="fgrid">
         <label class="f">Capacidad / tamaño<input id="t-capacidad" placeholder="Ej. 2 ton, 8 pulg, 500 L"></label>
@@ -552,7 +579,7 @@ tr.det>td{padding:0!important;background:var(--bg2)!important}
       </div>
       <div class="manbox">
         <div class="mbt">¿Le falta algo que no está en la lista? Escríbelo aquí</div>
-        <div class="mrow"><input id="compNew" list="dlComp" placeholder="Ej. Parrilla, cadena, luces, fierro del enganche…" onkeydown="if(event.key==='Enter')addComp('falta')">
+        <div class="mrow"><input id="compNew" list="dlComp" placeholder="Ej. Parrilla, cadena, luces (separa con comas para anotar varios)" onkeydown="if(event.key==='Enter')addComp('falta')">
           <button class="btn danger sm" onclick="addComp('falta')">✗ Falta</button><button class="btn sm" style="background:#D97B1A;color:#fff" onclick="addComp('danado')">⚠ Dañado</button><button class="btn ok sm" onclick="addComp('tiene')">✓ Tiene</button></div>
         <input id="compNewNota" placeholder="Nota opcional (medida, lado, detalle…)" style="margin-top:6px">
       </div>
@@ -614,9 +641,31 @@ const TIPOS={
  'Bomba':{med:'h',g:['motor','electrico'],pre:'BO'},
  'Motor estacionario':{med:'h',g:['motor'],pre:'ME'},
  'Planta de luz / generador':{med:'h',g:['motor','electrico'],pre:'PL'},
- 'Aireador':{med:'h',g:['electrico'],pre:'AI'}
+ 'Aireador':{med:'h',g:['electrico'],pre:'AI'},
+ 'Unidad de potencia':{med:'h',g:['motor','remolque'],pre:'UNI'},
+ 'Retroexcavadora':{med:'h',g:['motor','vehiculo'],pre:'RX'},
+ 'Excavadora':{med:'h',g:['motor'],pre:'EX'},
+ 'Panga':{med:'',g:['panga'],pre:'PG'},
+ 'Motor marino':{med:'h',g:['motor','marino'],pre:'MM'},
+ 'Bomba de cárcamo':{med:'h',g:['motor','bomba'],pre:'BC'},
+ 'Motobomba':{med:'h',g:['motor','bomba'],pre:'MB'},
+ 'Bomba sumergible':{med:'h',g:['electrico','bomba'],pre:'BS'},
+ 'Aireador de propela':{med:'h',g:['electrico'],pre:'AP'},
+ 'Camión':{med:'km',g:['motor','vehiculo'],pre:'CM'},
+ 'Pipa':{med:'km',g:['motor','vehiculo'],pre:'PI'},
+ 'Montacargas':{med:'h',g:['motor'],pre:'MC'},
+ 'Cargador frontal':{med:'h',g:['motor'],pre:'CF'},
+ 'Tractor de orugas / bulldozer':{med:'h',g:['motor'],pre:'TO'},
+ 'Motoconformadora':{med:'h',g:['motor'],pre:'MCF'},
+ 'Compresor de aire':{med:'h',g:['motor','electrico'],pre:'CP'},
+ 'Soldadora':{med:'',g:['electrico'],pre:'SO'},
+ 'Hidrolavadora':{med:'h',g:['motor','electrico'],pre:'HL'},
+ 'Báscula':{med:'',g:[],pre:'BA'},
+ 'Filtro de arena':{med:'',g:['bomba'],pre:'FA'},
+ 'Lámpara UV':{med:'h',g:['electrico'],pre:'UV'},
+ 'Oxímetro / multiparámetro':{med:'',g:[],pre:'OX'}
 };
-const ALLG=['motor','electrico','blower','solar','remolque','vehiculo'];
+const ALLG=['motor','electrico','blower','solar','remolque','vehiculo','panga','marino','bomba'];
 const CAT0={
  tipos:Object.keys(TIPOS),
  sitios:['Santa Fe','Owen 1','Owen 2','Maternidad','Taller central','Oficinas'],
@@ -649,6 +698,25 @@ try{FB.dev=localStorage.getItem('gasf-dev')||('d'+Math.random().toString(36).sli
 try{S=JSON.parse(localStorage.getItem(LS))}catch(e){S=null}
 
 const INS0={
+ 'Bomba de cárcamo':[['Filtros','Filtro de aceite','',1,'pza'],['Filtros','Filtro de aire primario','',1,'pza'],['Filtros','Filtro de combustible','',1,'pza'],['Filtros','Filtro separador de agua','',1,'pza'],['Lubricantes','Aceite de motor','SAE 15W-40 (motor diésel)','','L'],['Lubricantes','Aceite de cabezal / reductor','Engranes 80W-90 GL-5','','L'],['Lubricantes','Grasa','Grasa multiusos EP2 (litio)','','kg'],['Lubricantes','Refrigerante','Anticongelante 50/50','','L'],['Bandas','Banda alternador / ventilador','',1,'pza'],['Repuestos','Estopero / empaque','',1,'juego'],['Valeros / rodamientos','Chumacera','',2,'pza'],['Eléctrico','Batería','',1,'pza']],
+ 'Motobomba':[['Lubricantes','Aceite de motor','SAE 10W-30','','L'],['Filtros','Filtro de aire primario','',1,'pza'],['Bujías','Bujía','',1,'pza'],['Repuestos','Sello mecánico','',1,'pza'],['Repuestos','Impulsor','',1,'pza'],['Repuestos','Manguera','','','m']],
+ 'Bomba sumergible':[['Repuestos','Sello mecánico','',1,'pza'],['Repuestos','Impulsor','',1,'pza'],['Eléctrico','Cable','','','m']],
+ 'Aireador de propela':[['Valeros / rodamientos','Valero / rodamiento','',2,'pza'],['Repuestos','Propela / hélice','',1,'pza'],['Eléctrico','Cable','','','m']],
+ 'Camión':[['Filtros','Filtro de aceite','',1,'pza'],['Filtros','Filtro de aire primario','',1,'pza'],['Filtros','Filtro de combustible','',1,'pza'],['Lubricantes','Aceite de motor','SAE 15W-40 (motor diésel)','','L'],['Lubricantes','Aceite de transmisión / diferencial','Engranes 85W-140 GL-5','','L'],['Lubricantes','Refrigerante','Anticongelante 50/50','','L'],['Frenos','Balatas / pastillas','',1,'juego'],['Llantas','Llanta','',6,'pza'],['Eléctrico','Batería','',2,'pza']],
+ 'Pipa':[['Filtros','Filtro de aceite','',1,'pza'],['Filtros','Filtro de aire primario','',1,'pza'],['Filtros','Filtro de combustible','',1,'pza'],['Lubricantes','Aceite de motor','SAE 15W-40 (motor diésel)','','L'],['Lubricantes','Aceite de transmisión / diferencial','Engranes 85W-140 GL-5','','L'],['Lubricantes','Refrigerante','Anticongelante 50/50','','L'],['Frenos','Balatas / pastillas','',1,'juego'],['Llantas','Llanta','',6,'pza'],['Eléctrico','Batería','',2,'pza']],
+ 'Montacargas':[['Filtros','Filtro de aceite','',1,'pza'],['Filtros','Filtro de aire primario','',1,'pza'],['Filtros','Filtro hidráulico','',1,'pza'],['Lubricantes','Aceite de motor','SAE 15W-40 (motor diésel)','','L'],['Lubricantes','Aceite hidráulico / transmisión','Hidráulico ISO 46','','L'],['Lubricantes','Grasa','Grasa multiusos EP2 (litio)','','kg'],['Llantas','Llanta delantera','',2,'pza'],['Llantas','Llanta trasera','',2,'pza'],['Eléctrico','Batería','',1,'pza']],
+ 'Cargador frontal':[['Filtros','Filtro de aceite','',1,'pza'],['Filtros','Filtro de aire primario','',1,'pza'],['Filtros','Filtro de aire secundario','',1,'pza'],['Filtros','Filtro de combustible','',1,'pza'],['Filtros','Filtro hidráulico','',1,'pza'],['Filtros','Filtro de transmisión','',1,'pza'],['Lubricantes','Aceite de motor','SAE 15W-40 (motor diésel)','','L'],['Lubricantes','Aceite hidráulico / transmisión','Hidráulico ISO 46','','L'],['Lubricantes','Grasa','Grasa multiusos EP2 (litio)','','kg'],['Lubricantes','Refrigerante','Anticongelante 50/50','','L'],['Repuestos','Dientes de cucharón','','','pza'],['Llantas','Llanta','',4,'pza'],['Eléctrico','Batería','',2,'pza']],
+ 'Tractor de orugas / bulldozer':[['Filtros','Filtro de aceite','',1,'pza'],['Filtros','Filtro de aire primario','',1,'pza'],['Filtros','Filtro de aire secundario','',1,'pza'],['Filtros','Filtro de combustible','',1,'pza'],['Filtros','Filtro hidráulico','',1,'pza'],['Filtros','Filtro de transmisión','',1,'pza'],['Lubricantes','Aceite de motor','SAE 15W-40 (motor diésel)','','L'],['Lubricantes','Aceite hidráulico / transmisión','','','L'],['Lubricantes','Aceite de mando final','Engranes 80W-90 GL-5','','L'],['Lubricantes','Grasa','Grasa multiusos EP2 (litio)','','kg'],['Lubricantes','Refrigerante','Anticongelante 50/50','','L'],['Repuestos','Cuchillas / gavilanes','','','pza'],['Eléctrico','Batería','',2,'pza']],
+ 'Motoconformadora':[['Filtros','Filtro de aceite','',1,'pza'],['Filtros','Filtro de aire primario','',1,'pza'],['Filtros','Filtro de aire secundario','',1,'pza'],['Filtros','Filtro de combustible','',1,'pza'],['Filtros','Filtro hidráulico','',1,'pza'],['Filtros','Filtro de transmisión','',1,'pza'],['Lubricantes','Aceite de motor','SAE 15W-40 (motor diésel)','','L'],['Lubricantes','Aceite hidráulico / transmisión','','','L'],['Lubricantes','Grasa','Grasa multiusos EP2 (litio)','','kg'],['Lubricantes','Refrigerante','Anticongelante 50/50','','L'],['Repuestos','Cuchillas / gavilanes','','','pza'],['Llantas','Llanta','',6,'pza'],['Eléctrico','Batería','',2,'pza']],
+ 'Compresor de aire':[['Lubricantes','Aceite para compresor','','','L'],['Filtros','Filtro de aire primario','',1,'pza'],['Bandas','Banda','',1,'pza'],['Repuestos','Válvula de seguridad','',1,'pza']],
+ 'Hidrolavadora':[['Lubricantes','Aceite de motor','SAE 10W-30','','L'],['Lubricantes','Aceite de bomba','','','L'],['Bujías','Bujía','',1,'pza'],['Repuestos','Boquillas','','','juego']],
+ 'Filtro de arena':[['Repuestos','Arena sílica / medio filtrante','','','kg'],['Repuestos','Empaque de válvula','',1,'pza']],
+ 'Lámpara UV':[['Eléctrico','Lámpara UV (repuesto)','',1,'pza'],['Repuestos','Funda de cuarzo','',1,'pza'],['Repuestos','Empaques / O-rings','',1,'juego']],
+ 'Oxímetro / multiparámetro':[['Repuestos','Membrana / tapa del sensor','',1,'pza'],['Repuestos','Solución de calibración','','','L'],['Eléctrico','Pilas','',2,'pza']],
+ 'Unidad de potencia':[['Filtros','Filtro de aceite','',1,'pza'],['Filtros','Filtro de aire primario','',1,'pza'],['Filtros','Filtro de combustible','',1,'pza'],['Filtros','Filtro hidráulico','',1,'pza'],['Lubricantes','Aceite de motor','SAE 15W-40 (motor diésel)','','L'],['Lubricantes','Aceite hidráulico / transmisión','Hidráulico ISO 68','','L'],['Lubricantes','Refrigerante','Anticongelante 50/50','','L'],['Bandas','Banda alternador / ventilador','',1,'pza'],['Repuestos','Manguera hidráulica','','','m'],['Llantas','Llanta','',2,'pza'],['Eléctrico','Batería','',1,'pza']],
+ 'Retroexcavadora':[['Filtros','Filtro de aceite','',1,'pza'],['Filtros','Filtro de aire primario','',1,'pza'],['Filtros','Filtro de aire secundario','',1,'pza'],['Filtros','Filtro de combustible','',1,'pza'],['Filtros','Filtro separador de agua','',1,'pza'],['Filtros','Filtro hidráulico','',1,'pza'],['Filtros','Filtro de transmisión','',1,'pza'],['Lubricantes','Aceite de motor','SAE 15W-40 (motor diésel)','','L'],['Lubricantes','Aceite hidráulico / transmisión','Hidráulico ISO 46','','L'],['Lubricantes','Grasa','Grasa multiusos EP2 (litio)','','kg'],['Lubricantes','Refrigerante','Anticongelante 50/50','','L'],['Repuestos','Dientes de cucharón','','','pza'],['Llantas','Llanta delantera','',2,'pza'],['Llantas','Llanta trasera','',2,'pza'],['Eléctrico','Batería','',1,'pza']],
+ 'Excavadora':[['Filtros','Filtro de aceite','',1,'pza'],['Filtros','Filtro de aire primario','',1,'pza'],['Filtros','Filtro de aire secundario','',1,'pza'],['Filtros','Filtro de combustible','',1,'pza'],['Filtros','Filtro separador de agua','',1,'pza'],['Filtros','Filtro hidráulico','',1,'pza'],['Filtros','Filtro piloto','',1,'pza'],['Lubricantes','Aceite de motor','SAE 15W-40 (motor diésel)','','L'],['Lubricantes','Aceite hidráulico / transmisión','Hidráulico ISO 46','','L'],['Lubricantes','Aceite de mando final','Engranes 80W-90 GL-5','','L'],['Lubricantes','Grasa','Grasa multiusos EP2 (litio)','','kg'],['Lubricantes','Refrigerante','Anticongelante 50/50','','L'],['Repuestos','Dientes de cucharón','','','pza'],['Eléctrico','Batería','',2,'pza']],
+ 'Motor marino':[['Lubricantes','Aceite 2 tiempos','Aceite 2T TC-W3 (marino)','','L'],['Lubricantes','Aceite de motor (4T)','SAE 10W-30','','L'],['Lubricantes','Aceite de pata','Gear lube marino 80W-90','','L'],['Bujías','Bujía','',2,'pza'],['Filtros','Filtro de combustible','',1,'pza'],['Repuestos','Impulsor de bomba de agua','',1,'pza'],['Repuestos','Hélice / propela','',1,'pza'],['Repuestos','Ánodo de zinc','',1,'pza']],
  'Tractor':[['Filtros','Filtro de aceite','',1,'pza'],['Filtros','Filtro de aire primario','',1,'pza'],['Filtros','Filtro de aire secundario','',1,'pza'],['Filtros','Filtro de combustible','',1,'pza'],['Filtros','Filtro separador de agua','',1,'pza'],['Filtros','Filtro hidráulico','',1,'pza'],['Lubricantes','Aceite de motor','15W-40','','L'],['Lubricantes','Aceite hidráulico / transmisión','','','L'],['Lubricantes','Refrigerante','','','L'],['Lubricantes','Grasa','Multiusos EP2','','kg'],['Bandas','Banda alternador / ventilador','',1,'pza'],['Valeros / rodamientos','Balero de rueda','',2,'pza'],['Llantas','Llanta delantera','',2,'pza'],['Llantas','Llanta trasera','',2,'pza'],['Eléctrico','Batería','',1,'pza']],
  'Motocicleta':[['Filtros','Filtro de aceite','',1,'pza'],['Filtros','Filtro de aire primario','',1,'pza'],['Bujías','Bujía','',1,'pza'],['Lubricantes','Aceite de motor','20W-50','','L'],['Lubricantes','Lubricante de cadena','','',  'pza'],['Repuestos','Kit de arrastre (cadena)','',1,'juego'],['Frenos','Balatas / pastillas','',1,'juego'],['Llantas','Llanta delantera','',1,'pza'],['Llantas','Llanta trasera','',1,'pza'],['Llantas','Cámara','',2,'pza'],['Eléctrico','Batería','',1,'pza']],
  'Camioneta':[['Filtros','Filtro de aceite','',1,'pza'],['Filtros','Filtro de aire primario','',1,'pza'],['Filtros','Filtro de combustible','',1,'pza'],['Filtros','Filtro de cabina','',1,'pza'],['Lubricantes','Aceite de motor','5W-30','','L'],['Lubricantes','Aceite de transmisión / diferencial','75W-90','','L'],['Lubricantes','Refrigerante','','','L'],['Bujías','Bujía','',4,'pza'],['Bandas','Banda serpentín','',1,'pza'],['Frenos','Balatas / pastillas','',2,'juego'],['Llantas','Llanta','',4,'pza'],['Eléctrico','Batería','',1,'pza']],
@@ -660,8 +728,11 @@ const INS0={
  'Bomba':[['Valeros / rodamientos','Valero / rodamiento','',2,'pza'],['Valeros / rodamientos','Chumacera','',2,'pza'],['Repuestos','Estopero / empaque','',1,'juego'],['Repuestos','Impulsor','',1,'pza'],['Lubricantes','Grasa','','','kg'],['Lubricantes','Aceite de motor','15W-40','','L']],
  'Motor estacionario':[['Filtros','Filtro de aceite','',1,'pza'],['Filtros','Filtro de aire primario','',1,'pza'],['Filtros','Filtro de combustible','',1,'pza'],['Lubricantes','Aceite de motor','15W-40','','L'],['Lubricantes','Refrigerante','','','L'],['Bandas','Banda alternador / ventilador','',1,'pza'],['Eléctrico','Batería','',1,'pza']],
  'Planta de luz / generador':[['Filtros','Filtro de aceite','',1,'pza'],['Filtros','Filtro de aire primario','',1,'pza'],['Filtros','Filtro de combustible','',1,'pza'],['Lubricantes','Aceite de motor','15W-40','','L'],['Lubricantes','Refrigerante','','','L'],['Bandas','Banda alternador / ventilador','',1,'pza'],['Eléctrico','Batería','',1,'pza']],
+  'Panga':[],
  'Aireador':[['Lubricantes','Aceite de engranes / reductor','','','L'],['Valeros / rodamientos','Valero / rodamiento','',2,'pza'],['Repuestos','Flotador','',2,'pza'],['Repuestos','Paleta','','','pza'],['Eléctrico','Cable','','','m']]
 };
+const PIEZAS_EXTRA3=['Aceite de cabezal / reductor','Sello mecánico','Aceite para compresor','Aceite de bomba','Cuchillas / gavilanes','Arena sílica / medio filtrante','Empaque de válvula','Lámpara UV (repuesto)','Funda de cuarzo','Empaques / O-rings','Membrana / tapa del sensor','Solución de calibración','Pilas','Boquillas','Propela / hélice','Válvula de seguridad'];
+const PIEZAS_EXTRA2=['Filtro piloto','Aceite de mando final','Dientes de cucharón','Manguera hidráulica','Aceite 2 tiempos','Aceite de motor (4T)','Aceite de pata','Impulsor de bomba de agua','Hélice / propela','Ánodo de zinc'];
 const PIEZAS_EXTRA=['Banda alternador / ventilador','Banda serpentín','Banda del blower','Valero / rodamiento lado acople','Valero / rodamiento lado ventilador','Balero de rueda interior','Balero de rueda exterior','Llanta delantera','Llanta trasera','Lubricante de cadena','Aceite de transmisión / diferencial','Válvula de alivio','Silenciador','Abrazaderas','Estopero / empaque','Panel solar','Motor dosificador','Flotador','Paleta','Cable'];
 const MED_PH={'Filtros':'Ej. rosca 3/4-16','Lubricantes':'Ej. 15W-40','Valeros / rodamientos':'Ej. 6205-2RS','Bandas':'Ej. B-48, A-52','Bujías':'Ej. NGK CR7HSA','Llantas':'Ej. 18.4-34','Frenos':'Ej. delanteras','Eléctrico':'Ej. 12V 100Ah','Repuestos':'Medida / especificación'};
 function insFromRow(r){return {cat:r[0],pieza:r[1],medida:r[2],marca:'',parte:'',cant:r[3],uni:r[4],nota:''}}
@@ -680,7 +751,29 @@ const MT0={
  'Bomba':['Warson','Flygt (Xylem)','KSB','Grundfos','Goulds','Ruhrpumpen','Pentair Aurora','Barnes','Worthington','Fairbanks Morse','Hechizo / fabricación local'],
  'Motor estacionario':['Cummins','John Deere','Perkins','Caterpillar','Deutz','Detroit Diesel','Kubota','Yanmar','Lister','Ford','GM'],
  'Planta de luz / generador':['Caterpillar','Cummins','Generac','Kohler','Perkins','Ottomotores','IGSA','Selmec','Honda','Evans'],
- 'Aireador':['Aquatec','Pentair','Hechizo / fabricación local']
+ 'Aireador':['Aquatec','Pentair','Hechizo / fabricación local'],
+ 'Unidad de potencia':['John Deere','Perkins','Cummins','Deutz','Kubota','Hechizo / fabricación local'],
+ 'Retroexcavadora':['Case','Caterpillar','JCB','John Deere','New Holland','Komatsu','Volvo','Bobcat'],
+ 'Excavadora':['Caterpillar','Komatsu','John Deere','Case','Hyundai','Doosan / Develon','Volvo','Hitachi','Kobelco','SANY','XCMG','JCB','LiuGong'],
+ 'Panga':['Hechizo / fabricación local','Fibra de vidrio (fabricante local)','Aluminio (fabricante local)'],
+ 'Motor marino':['Yamaha','Suzuki','Mercury','Evinrude','Tohatsu','Honda Marine','Johnson'],
+ 'Bomba de cárcamo':['Hechizo / fabricación local','Fairbanks Morse','Pentair Aurora','Ruhrpumpen','Worthington','Flygt (Xylem)','Cornell','Layne / Verti-Line'],
+ 'Motobomba':['Honda','Koshin','Yamaha','Truper','Evans','Tsurumi','Kohler'],
+ 'Bomba sumergible':['Tsurumi','Grundfos','Flygt (Xylem)','Barnes','Evans','Altamira','KSB','Franklin Electric'],
+ 'Aireador de propela':['Aire-O2','Aquatec','Pentair','Hechizo / fabricación local'],
+ 'Camión':['International','Freightliner','Kenworth','Isuzu','Hino','Ford','Chevrolet','Dina'],
+ 'Pipa':['International','Freightliner','Kenworth','Isuzu','Hino','Ford','Chevrolet','Dina'],
+ 'Montacargas':['Toyota','Hyster','Yale','Caterpillar','Komatsu','Clark','Nissan','Hangcha','Heli'],
+ 'Cargador frontal':['Caterpillar','Komatsu','John Deere','Case','Volvo','New Holland','SDLG','LiuGong'],
+ 'Tractor de orugas / bulldozer':['Caterpillar','Komatsu','John Deere','Case','Shantui','Dressta'],
+ 'Motoconformadora':['Caterpillar','John Deere','Komatsu','Case','Volvo','Champion'],
+ 'Compresor de aire':['Ingersoll Rand','Atlas Copco','Kaeser','Sullair','Campbell Hausfeld','Truper','Evans'],
+ 'Soldadora':['Lincoln Electric','Miller','Infra','Hobart','Truper'],
+ 'Hidrolavadora':['Kärcher','Truper','Generac','Honda','Evans'],
+ 'Báscula':['Torrey','Rhino','Ohaus','Mettler Toledo','Revuelta'],
+ 'Filtro de arena':['Pentair','Hayward','Jacuzzi','Hechizo / fabricación local'],
+ 'Lámpara UV':['Emperor Aquatics','Pentair','Aqua Ultraviolet','Trojan'],
+ 'Oxímetro / multiparámetro':['YSI','Hanna Instruments','Hach','In-Situ']
 };
 const MOD0={
  'Tractor|John Deere':['5045E','5055E','5065E','5075E','5090E','5715','6110J','6125J','6155J','6403','6603','7515'],
@@ -708,13 +801,71 @@ const MOD0={
  'Blower (maternidad)|Gast':['R4','R5','R6','R7'],
  'Blower (maternidad)|FPZ':['SCL K03','SCL K04','SCL K05','SCL K06','SCL K07'],
  'Blower (maternidad)|Rotron (AMETEK)':['DR404','DR505','DR606','DR707','DR858'],
- 'Blower (maternidad)|Hyperspin':['HSB-2.5HP','HSB-4.5HP','HSB-6.5HP']
+ 'Blower (maternidad)|Hyperspin':['HSB-2.5HP','HSB-4.5HP','HSB-6.5HP'],
+ 'Retroexcavadora|Case':['580N','580SN','580M','580 Super M','590SN'],
+ 'Retroexcavadora|Caterpillar':['416','420','430','450'],
+ 'Retroexcavadora|JCB':['3CX','4CX'],
+ 'Retroexcavadora|John Deere':['310L','310SL','410L'],
+ 'Retroexcavadora|New Holland':['B90B','B95B','B110B'],
+ 'Retroexcavadora|Komatsu':['WB97','WB146'],
+ 'Excavadora|Caterpillar':['312','315','320','320D','320 GC','323','336'],
+ 'Excavadora|Komatsu':['PC130','PC200','PC210','PC300'],
+ 'Excavadora|John Deere':['130G','200G','210G','350G'],
+ 'Excavadora|Case':['CX130','CX210','CX350'],
+ 'Excavadora|Hyundai':['R140LC','R220LC','HX220'],
+ 'Excavadora|Volvo':['EC140','EC210','EC220'],
+ 'Excavadora|Hitachi':['ZX130','ZX200','ZX210'],
+ 'Motor marino|Yamaha':['15 HP','25 HP','40 HP Enduro','48 HP','60 HP','75 HP','85 HP','115 HP'],
+ 'Motor marino|Suzuki':['DF15','DF25','DF40','DF60','DF90','DF115'],
+ 'Motor marino|Mercury':['15 HP','25 HP','40 HP','60 HP','75 HP','90 HP','115 HP'],
+ 'Motor marino|Evinrude':['E-TEC 40','E-TEC 60','E-TEC 90'],
+ 'Motor marino|Tohatsu':['M15','M25','M40','MD50','MD90'],
+ 'Motobomba|Honda':['WB20XT','WB30XT','WT30X','WT40X'],
+ 'Motobomba|Koshin':['SEV-50X','SEV-80X','KTH-50X','KTH-80X'],
+ 'Camión|International':['4300','4400','DuraStar','7400'],
+ 'Camión|Freightliner':['M2 106','M2 112'],
+ 'Camión|Isuzu':['ELF 400','ELF 600','Forward 800'],
+ 'Camión|Hino':['300','500'],
+ 'Pipa|International':['4300','4400','DuraStar'],
+ 'Montacargas|Toyota':['8FGU25','8FGCU25','8FD25'],
+ 'Cargador frontal|Caterpillar':['914','924','938','950'],
+ 'Cargador frontal|John Deere':['444','544','624'],
+ 'Cargador frontal|Komatsu':['WA200','WA320','WA380'],
+ 'Tractor de orugas / bulldozer|Caterpillar':['D4','D5','D6','D6T','D8'],
+ 'Tractor de orugas / bulldozer|Komatsu':['D51','D61','D65'],
+ 'Tractor de orugas / bulldozer|John Deere':['650K','700K','850K'],
+ 'Tractor de orugas / bulldozer|Shantui':['SD16','SD22'],
+ 'Motoconformadora|Caterpillar':['12G','120K','140K','140M'],
+ 'Motoconformadora|John Deere':['670G','770G'],
+ 'Oxímetro / multiparámetro|YSI':['ProODO','Pro20','Pro1030','ProDSS','550A']
 };
 function aniosList(){const y=new Date().getFullYear()+1,a=[];for(let i=y;i>=1980;i--)a.push(String(i));return a}
 function getList(cat){if(!cat.includes(':'))return S.cat[cat]||(S.cat[cat]=[]);const i=cat.indexOf(':'),k=cat.slice(0,i),sub=cat.slice(i+1);if(!S.cat[k]||Array.isArray(S.cat[k]))S.cat[k]={};return S.cat[k][sub]||(S.cat[k][sub]=[])}
 function catLabel(cat){if(cat.startsWith('medidas:'))return 'Medidas de '+cat.slice(8);if(cat.startsWith('marcasTipo:'))return 'Marcas de '+cat.slice(11);if(cat.startsWith('modelos:')){const [t,m]=cat.slice(8).split('|');return 'Modelos '+m+' ('+t+')'}return CATLBL[cat]||cat}
 
 const COMP0={
+ 'Bomba de cárcamo':[['Motor','Motor diésel / eléctrico'],['Motor','Batería'],['Motor','Alternador'],['Motor','Marcha'],['Motor','Radiador'],['Motor','Tanque de combustible'],['Motor','Tablero / horómetro'],['Transmisión','Cardán / flecha de mando'],['Transmisión','Cabezal de engranes en ángulo'],['Transmisión','Guarda del cardán'],['Bomba','Columna'],['Bomba','Flecha interior'],['Bomba','Propela / impulsor'],['Bomba','Campana de succión'],['Bomba','Chumaceras / bujes'],['Bomba','Estopero / empaque'],['Descarga','Tubo de descarga'],['Descarga','Válvula / compuerta'],['Descarga','Manómetro'],['Cárcamo','Rejilla / malla de succión'],['Cárcamo','Base / anclaje']],
+ 'Motobomba':[['Motor','Motor'],['Motor','Tanque de gasolina'],['Motor','Arranque (cuerda)'],['Motor','Filtro de aire'],['Motor','Bujía'],['Bomba','Cuerpo / voluta'],['Bomba','Impulsor'],['Bomba','Sello mecánico'],['Bomba','Tapón de cebado'],['Bomba','Coples de succión y descarga'],['Accesorios','Manguera de succión'],['Accesorios','Manguera de descarga'],['Accesorios','Pichancha / colador'],['Accesorios','Bastidor / marco']],
+ 'Bomba sumergible':[['Equipo','Motor sumergible'],['Equipo','Impulsor'],['Equipo','Sello mecánico'],['Equipo','Rejilla / base'],['Equipo','Asa / cadena de izaje'],['Eléctrico','Cable sumergible'],['Eléctrico','Flotador / nivel'],['Eléctrico','Arrancador / tablero'],['Descarga','Manguera / tubo de descarga'],['Descarga','Válvula check']],
+ 'Aireador de propela':[['Equipo','Motor eléctrico'],['Equipo','Flecha / tubo'],['Equipo','Propela / hélice'],['Equipo','Difusor / aspirador'],['Equipo','Flotador'],['Equipo','Soporte / bisagra'],['Eléctrico','Cable eléctrico'],['Eléctrico','Arrancador'],['Instalación','Cabos / anclaje']],
+ 'Camión':[['Motor','Batería'],['Motor','Alternador'],['Motor','Radiador'],['Llantas','Llantas'],['Llantas','Llanta de refacción'],['Caja','Caja seca / redilas / plataforma'],['Caja','Lona'],['Caja','Puertas y chapas'],['Herramienta','Gato'],['Herramienta','Llave de birlos'],['Exterior','Luces'],['Exterior','Espejos'],['Exterior','Limpiaparabrisas'],['Documentos','Placas'],['Documentos','Tarjeta de circulación'],['Documentos','Póliza de seguro'],['Seguridad','Extintor'],['Seguridad','Triángulos de seguridad'],['Seguridad','Llaves']],
+ 'Pipa':[['Motor','Batería'],['Motor','Alternador'],['Motor','Radiador'],['Llantas','Llantas'],['Llantas','Llanta de refacción'],['Tanque','Tanque'],['Tanque','Tapa / escotilla'],['Tanque','Válvula de descarga'],['Tanque','Bomba de trasvase'],['Tanque','Manguera'],['Exterior','Luces'],['Exterior','Espejos'],['Documentos','Placas'],['Documentos','Tarjeta de circulación'],['Documentos','Póliza de seguro'],['Seguridad','Extintor'],['Seguridad','Triángulos de seguridad'],['Seguridad','Llaves']],
+ 'Montacargas':[['Motor','Batería'],['Motor','Tanque de gas LP / combustible'],['Motor','Radiador'],['Mástil','Mástil'],['Mástil','Uñas / horquillas'],['Mástil','Cadenas del mástil'],['Mástil','Cilindro de elevación'],['Llantas','Llantas delanteras'],['Llantas','Llantas traseras'],['Operación','Tablero / horómetro'],['Operación','Llave de encendido'],['Operación','Asiento'],['Seguridad','Techo protector'],['Seguridad','Cinturón de seguridad'],['Seguridad','Luces'],['Seguridad','Alarma de reversa'],['Seguridad','Torreta'],['Seguridad','Extintor']],
+ 'Cargador frontal':[['Motor','Batería'],['Motor','Alternador'],['Motor','Marcha'],['Motor','Radiador'],['Hidráulico','Bomba hidráulica'],['Hidráulico','Cilindros de levante'],['Hidráulico','Mangueras hidráulicas'],['Hidráulico','Mandos / palancas'],['Implemento','Brazos'],['Implemento','Cucharón'],['Implemento','Cuchilla / dientes'],['Llantas','Llantas delanteras'],['Llantas','Llantas traseras'],['Cabina','Tablero / horómetro'],['Cabina','Llave de encendido'],['Cabina','Asiento'],['Cabina','Cinturón de seguridad'],['Cabina','Vidrios / cabina'],['Seguridad','Luces'],['Seguridad','Espejos'],['Seguridad','Alarma de reversa'],['Seguridad','Extintor']],
+ 'Tractor de orugas / bulldozer':[['Motor','Batería'],['Motor','Alternador'],['Motor','Marcha'],['Motor','Radiador'],['Hidráulico','Bomba hidráulica'],['Hidráulico','Cilindros de la hoja'],['Hidráulico','Mangueras hidráulicas'],['Implemento','Hoja / cuchilla'],['Implemento','Gavilanes / cantoneras'],['Implemento','Ripper / desgarrador'],['Tren de rodaje','Cadenas / orugas'],['Tren de rodaje','Zapatas'],['Tren de rodaje','Rodillos'],['Tren de rodaje','Rueda guía'],['Tren de rodaje','Catarina / sprocket'],['Cabina','Tablero / horómetro'],['Cabina','Llave de encendido'],['Cabina','Asiento'],['Cabina','Cinturón de seguridad'],['Seguridad','Luces'],['Seguridad','Alarma de reversa'],['Seguridad','Extintor']],
+ 'Motoconformadora':[['Motor','Batería'],['Motor','Alternador'],['Motor','Marcha'],['Motor','Radiador'],['Hidráulico','Bomba hidráulica'],['Hidráulico','Cilindros'],['Hidráulico','Mangueras hidráulicas'],['Implemento','Cuchilla / vertedera'],['Implemento','Gavilanes / cantoneras'],['Implemento','Círculo / tornamesa'],['Implemento','Escarificador'],['Llantas','Llantas delanteras'],['Llantas','Llantas traseras (tándem)'],['Cabina','Tablero / horómetro'],['Cabina','Llave de encendido'],['Cabina','Asiento'],['Seguridad','Luces'],['Seguridad','Espejos'],['Seguridad','Alarma de reversa'],['Seguridad','Extintor']],
+ 'Compresor de aire':[['Equipo','Motor'],['Equipo','Cabeza compresora'],['Equipo','Tanque'],['Equipo','Bandas y guarda'],['Equipo','Filtro de aire'],['Control','Presostato'],['Control','Manómetro'],['Control','Válvula de seguridad'],['Control','Purga del tanque'],['Accesorios','Manguera'],['Accesorios','Coples rápidos'],['Accesorios','Llantas']],
+ 'Soldadora':[['Equipo','Gabinete'],['Equipo','Perilla / control de amperaje'],['Equipo','Ventilador'],['Cables','Cable de electrodo'],['Cables','Porta electrodo'],['Cables','Cable de tierra'],['Cables','Pinza de tierra'],['Eléctrico','Clavija / cable de alimentación'],['Accesorios','Careta']],
+ 'Hidrolavadora':[['Equipo','Motor'],['Equipo','Bomba de alta presión'],['Equipo','Bastidor y llantas'],['Accesorios','Manguera de alta presión'],['Accesorios','Pistola'],['Accesorios','Lanza'],['Accesorios','Boquillas'],['Accesorios','Filtro de entrada de agua']],
+ 'Báscula':[['Equipo','Plataforma'],['Equipo','Celdas de carga'],['Equipo','Indicador / display'],['Equipo','Cable del indicador'],['Equipo','Eliminador / cargador'],['Equipo','Batería'],['Documentos','Calibración / certificado']],
+ 'Filtro de arena':[['Equipo','Tanque'],['Equipo','Válvula multipuerto'],['Equipo','Manómetro'],['Equipo','Arena / medio filtrante'],['Equipo','Tubería de entrada y salida'],['Equipo','Purga / drenaje'],['Equipo','Base']],
+ 'Lámpara UV':[['Equipo','Cámara / cuerpo'],['Equipo','Lámpara (foco UV)'],['Equipo','Funda de cuarzo'],['Equipo','Balastro'],['Equipo','Cable eléctrico'],['Equipo','Indicador de encendido'],['Equipo','Coples de entrada y salida']],
+ 'Oxímetro / multiparámetro':[['Equipo','Medidor'],['Equipo','Sonda / sensor'],['Equipo','Cable de la sonda'],['Equipo','Membrana / tapa del sensor'],['Equipo','Pilas / batería'],['Equipo','Cargador'],['Equipo','Estuche'],['Documentos','Calibración']],
+ 'Unidad de potencia':[['Motor','Motor'],['Motor','Batería'],['Motor','Alternador'],['Motor','Marcha'],['Motor','Radiador'],['Motor','Tanque de combustible'],['Motor','Tablero / horómetro'],['Motor','Medidor de presión'],['Motor','Llave / switch de encendido'],['Hidráulico','Bomba hidráulica'],['Hidráulico','Tanque hidráulico'],['Hidráulico','Mangueras hidráulicas'],['Hidráulico','Válvulas / mandos'],['Hidráulico','Coples rápidos'],['Chasis','Chasis / remolque'],['Chasis','Llantas'],['Chasis','Enganche'],['Chasis','Guardafangos'],['Chasis','Luces'],['Seguridad','Guardas / protecciones'],['Seguridad','Extintor']],
+ 'Retroexcavadora':[['Motor','Batería'],['Motor','Alternador'],['Motor','Marcha'],['Motor','Radiador'],['Hidráulico','Bomba hidráulica'],['Hidráulico','Cilindros hidráulicos'],['Hidráulico','Mangueras hidráulicas'],['Hidráulico','Mandos / palancas'],['Implementos','Cucharón frontal (cargador)'],['Implementos','Brazo de retro'],['Implementos','Cucharón trasero'],['Implementos','Dientes / uñas'],['Implementos','Estabilizadores (patas)'],['Llantas','Llantas delanteras'],['Llantas','Llantas traseras'],['Cabina','Tablero / horómetro'],['Cabina','Llave de encendido'],['Cabina','Asiento'],['Cabina','Cinturón de seguridad'],['Cabina','Vidrios / cabina'],['Seguridad','Luces'],['Seguridad','Espejos'],['Seguridad','Alarma de reversa'],['Seguridad','Extintor']],
+ 'Excavadora':[['Motor','Batería'],['Motor','Alternador'],['Motor','Marcha'],['Motor','Radiador'],['Hidráulico','Bomba hidráulica'],['Hidráulico','Cilindros de pluma / brazo / cucharón'],['Hidráulico','Mangueras hidráulicas'],['Hidráulico','Motor de giro'],['Hidráulico','Mandos / joysticks'],['Implemento','Pluma'],['Implemento','Brazo'],['Implemento','Cucharón'],['Implemento','Dientes / uñas'],['Tren de rodaje','Orugas / cadenas'],['Tren de rodaje','Zapatas'],['Tren de rodaje','Rodillos'],['Tren de rodaje','Rueda guía'],['Tren de rodaje','Catarina / sprocket'],['Cabina','Tablero / horómetro'],['Cabina','Llave de encendido'],['Cabina','Asiento'],['Cabina','Cinturón de seguridad'],['Cabina','Vidrios / cabina'],['Cabina','Aire acondicionado'],['Seguridad','Luces'],['Seguridad','Espejos'],['Seguridad','Alarma de traslación'],['Seguridad','Extintor']],
+ 'Panga':[['Casco','Casco'],['Casco','Piso / tablas'],['Casco','Bancas / asientos'],['Casco','Espejo (base del motor)'],['Casco','Tapón de drenaje'],['Equipo','Remos'],['Equipo','Ancla y cabo'],['Equipo','Bomba de achique / achicador'],['Equipo','Tanque de combustible'],['Equipo','Luces de navegación'],['Seguridad','Chalecos salvavidas'],['Seguridad','Aro salvavidas'],['Documentos','Matrícula / folio']],
+ 'Motor marino':[['Motor','Cabeza de fuerza (motor)'],['Motor','Tapa / cubierta'],['Motor','Bujías'],['Motor','Bomba de agua / impulsor'],['Motor','Arranque (cuerda o marcha)'],['Motor','Batería'],['Pata','Pata / unidad inferior'],['Pata','Hélice / propela'],['Pata','Ánodos de zinc'],['Mando','Caña / manubrio'],['Mando','Controles de acelerador y cambios'],['Mando','Cable de seguridad (hombre al agua)'],['Combustible','Tanque y manguera con pera'],['Combustible','Filtro de combustible'],['Montaje','Soportes / tornillos de espejo']],
  'Alimentador automático':[['Estructura','Tolva'],['Estructura','Tapa de tolva'],['Estructura','Base / poste / plataforma'],['Energía','Panel solar'],['Energía','Batería'],['Energía','Controlador de carga solar'],['Energía','Cableado y conectores'],['Control','Tarjeta lógica / controlador'],['Control','Gabinete / caja de control'],['Control','Módulo de comunicación / antena'],['Control','Hidrófono (sensor acústico)'],['Control','Programador / timer'],['Dosificación','Motor dosificador'],['Dosificación','Motor lanzador / esparcidor'],['Dosificación','Disco / plato esparcidor'],['Dosificación','Boquilla / tubo de salida']],
  'Tractor':[['Motor','Batería'],['Motor','Alternador'],['Motor','Marcha'],['Motor','Radiador'],['Operación','Tablero / horómetro'],['Operación','Llave de encendido'],['Operación','Toma de fuerza (TDF)'],['Operación','Enganche de 3 puntos'],['Operación','Barra de tiro'],['Operación','Sistema hidráulico'],['Llantas','Llantas delanteras'],['Llantas','Llantas traseras'],['Seguridad','Luces'],['Seguridad','Espejos'],['Seguridad','Asiento'],['Seguridad','Guardas / protecciones'],['Seguridad','Extintor']],
  'Camioneta':[['Mecánico','Batería'],['Mecánico','Llantas'],['Herramienta','Llanta de refacción'],['Herramienta','Gato'],['Herramienta','Llave de cruz'],['Exterior','Espejos'],['Exterior','Luces'],['Exterior','Limpiaparabrisas'],['Interior','Radio'],['Interior','Asientos'],['Documentos','Placas'],['Documentos','Tarjeta de circulación'],['Documentos','Póliza de seguro'],['Seguridad','Extintor'],['Seguridad','Triángulos de seguridad'],['Seguridad','Llaves']],
@@ -730,11 +881,11 @@ const COMP0={
 };
 
 const MED0={
- 'Lubricantes':['SAE 15W-40 (motor diésel)','SAE 10W-30','SAE 10W-40','SAE 20W-50','SAE 5W-30','SAE 25W-60','SAE 40 monogrado','10W-30 JASO MA (moto 4T)','20W-50 JASO MA (moto 4T)','UTTO transmisión-hidráulico (MF M1145)','STOU 15W-40 universal agrícola','Hidráulico ISO 46','Hidráulico ISO 68','Engranes 80W-90 GL-5','Engranes 85W-140 GL-5','Transmisión 75W-90','ATF Dexron III','Aceite para blower ISO 100','Aceite para blower ISO 150','Grasa multiusos EP2 (litio)','Grasa chasis NLGI 2','Anticongelante 50/50','Líquido de frenos DOT 3','Lubricante para cadena'],
+ 'Lubricantes':['SAE 15W-40 (motor diésel)','SAE 10W-30','SAE 10W-40','SAE 20W-50','SAE 5W-30','SAE 25W-60','SAE 40 monogrado','10W-30 JASO MA (moto 4T)','20W-50 JASO MA (moto 4T)','UTTO transmisión-hidráulico (MF M1145)','STOU 15W-40 universal agrícola','Hidráulico ISO 46','Hidráulico ISO 68','Engranes 80W-90 GL-5','Engranes 85W-140 GL-5','Transmisión 75W-90','ATF Dexron III','Aceite para blower ISO 100','Aceite para blower ISO 150','Grasa multiusos EP2 (litio)','Grasa chasis NLGI 2','Aceite 2T TC-W3 (marino)','Gear lube marino 80W-90','Anticongelante 50/50','Líquido de frenos DOT 3','Lubricante para cadena'],
  'Filtros':['Rosca 3/4-16 UNF','Rosca 13/16-16 UNF','Rosca 1-12 UNF','Rosca M20 x 1.5','Elemento / cartucho','Filtro en línea 1/4"','Filtro en línea 5/16"','Filtro en línea 3/8"','Malla / colador'],
  'Valeros / rodamientos':['6201-2RS','6202-2RS','6203-2RS','6204-2RS','6205-2RS','6206-2RS','6207-2RS','6208-2RS','6305-2RS','6306-2RS','6308-2RS','Cónico 30205','Cónico 30206','Chumacera UCP205','Chumacera UCP206','Chumacera UCP207'],
  'Bandas':['A-38','A-42','A-46','A-48','A-52','A-56','B-42','B-46','B-48','B-52','B-56','B-60','B-68','3V-500','5V-800','Serpentín (poly-V)'],
- 'Bujías':['NGK CPR6EA-9','NGK CR7HSA','NGK C7HSA','NGK D8EA','NGK BPR6ES','Champion RN9YC'],
+ 'Bujías':['NGK CPR6EA-9','NGK CR7HSA','NGK C7HSA','NGK D8EA','NGK BPR6ES','NGK B7HS-10 (fuera de borda 2T)','Champion RN9YC'],
  'Llantas':['2.75-18 (moto)','3.00-18 (moto)','90/90-18 (moto)','6.50-16','7.50-16','11.2-24','12.4-24','14.9-24','16.9-24','16.9-30','18.4-30','18.4-34','185R14','205/70R15','245/75R16','265/70R17'],
  'Frenos':['Delanteras','Traseras','Zapatas (tambor)'],
  'Eléctrico':['Batería 12V 45Ah','Batería 12V 75Ah','Batería 12V 100Ah','Batería moto 12V 5Ah (YTX5L)','Batería moto 12V 7Ah (YTX7L)','Panel solar 50 W','Panel solar 100 W','Panel solar 150 W'],
@@ -750,10 +901,67 @@ const INSX={
 function insX(r){return {cat:r[0],pieza:r[1],medida:r[2],marca:'',parte:'',cant:r[3],uni:r[4],nota:r[5]||''}}
 function sugeridos(t,m,mo){const base=(S.ins[t]||[]).map(clone);const ap=k=>{(S.ins[k]||[]).forEach(x=>{const i=base.findIndex(b=>b.pieza===x.pieza);if(i>=0)base[i]={...base[i],...Object.fromEntries(Object.entries(x).filter(([kk,v])=>v!==''&&v!=null))};else base.push(clone(x))})};
   if(m)ap(t+'|'+m);if(m&&mo)ap(t+'|'+m+'|'+mo);return base}
-const TIPO_IC={'Tractor':'🚜','Camioneta':'🛻','Motocicleta':'🏍️','Cuatrimoto':'🛞','Cosechadora':'🦐','Alimentadora con blower':'🌀','Remolque':'🛒','Alimentador automático':'☀️','Blower (maternidad)':'💨','Bomba':'💧','Motor estacionario':'⚙️','Planta de luz / generador':'⚡','Aireador':'🌊','Desbrozadora / desmalezadora':'🌿'};
+const TIPO_IC={'Tractor':'🚜','Camioneta':'🛻','Motocicleta':'🏍️','Cuatrimoto':'🛞','Cosechadora':'🦐','Alimentadora con blower':'🌀','Remolque':'🛒','Alimentador automático':'☀️','Blower (maternidad)':'💨','Bomba':'💧','Motor estacionario':'⚙️','Planta de luz / generador':'⚡','Aireador':'🌊','Desbrozadora / desmalezadora':'🌿','Unidad de potencia':'🧰','Retroexcavadora':'🚧','Excavadora':'🏗️','Panga':'🚤','Motor marino':'⚓'};
 const AREA_IC={'Producción':'🦐','Maternidades':'🐣','Mantenimiento':'🛠️','Cárcamos':'💧','Cosechas':'🧺'};
 const EST_C={'Activo':'#2E9C83','Inactivo':'#E8603C','En mantenimiento':'#3B7BE0','Baja':'#8A8580'};
-const icT=t=>TIPO_IC[t]||'🔧',icA=a=>AREA_IC[a]||'📍';
+/* ===================== ÍCONOS DIBUJADOS ===================== */
+const {ICONS,iconSVG}=(()=>{const ICD='#2B3440',G='#8A96A3',L='#CFD6DD',GL='#BFE3F2',W='#3B8FC9';
+const wheel=(x,y,r,hub='#E8B22E')=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${ICD}"/><circle cx="${x}" cy="${y}" r="${r*.45}" fill="${hub}"/><circle cx="${x}" cy="${y}" r="${r*.15}" fill="${ICD}"/>`;
+const water=(y=54)=>`<path d="M2 ${y}q5-4 10 0t10 0t10 0t10 0t10 0t10 0v${62-y}H2z" fill="${W}" opacity=".55"/><path d="M2 ${y+3}q5-4 10 0t10 0t10 0t10 0t10 0t10 0v${59-y}H2z" fill="${W}" opacity=".8"/>`;
+const ICONS={
+'Tractor':`<rect x="13" y="11" width="19" height="3.5" rx="1.7" fill="#C8352E"/><rect x="14" y="13" width="2.6" height="20" fill="${ICD}"/><rect x="28.5" y="13" width="2.6" height="20" fill="${ICD}"/><rect x="16.6" y="15" width="11.9" height="15" fill="${GL}"/><rect x="41" y="17" width="2.6" height="12" rx="1" fill="${ICD}"/><path d="M10 33h23l2-5h20a3 3 0 0 1 3 3v10H10z" fill="#C8352E"/><rect x="55" y="31" width="3" height="9" fill="#7A1F1A"/><path d="M5 45a15 15 0 0 1 30 0h-3.5a11.5 11.5 0 0 0-23 0z" fill="#9E2A24"/>${wheel(20,47,12.5)}${wheel(49,51,7.5)}`,
+'Camioneta':`<path d="M3 31h25V21h13l8 10h10a3 3 0 0 1 3 3v9H3z" fill="#3B6EA5"/><path d="M30.5 23.5h9.5l6 7.5H30.5z" fill="${GL}"/><rect x="3" y="31" width="25" height="2.5" fill="#2C5684"/><rect x="58" y="34" width="3" height="3" rx="1" fill="#F4D35E"/><rect x="2" y="41" width="60" height="3" rx="1.5" fill="${G}"/>${wheel(15,44,6.5,L)}${wheel(49,44,6.5,L)}`,
+'Motocicleta':`${wheel(14,45,9.5,L)}${wheel(50,45,9.5,L)}<path d="M14 45l13-7" stroke="${ICD}" stroke-width="3" stroke-linecap="round"/><path d="M50 45l-6-22" stroke="${G}" stroke-width="3.2" stroke-linecap="round"/><path d="M40 20l7 2" stroke="${ICD}" stroke-width="3" stroke-linecap="round"/><rect x="25" y="34" width="11" height="8" rx="2" fill="${G}"/><path d="M23 28h15l5 6H21z" fill="#C8352E"/><path d="M10 29h14l-2 4H9z" fill="${ICD}"/><rect x="5" y="27" width="7" height="2.5" rx="1" fill="${G}"/><circle cx="46" cy="26" r="2.6" fill="#F4D35E"/>`,
+'Cosechadora':`${water(52)}<path d="M9 58L25 36" stroke="${G}" stroke-width="8" stroke-linecap="round"/><circle cx="29" cy="32" r="9" fill="#E8932E"/><circle cx="29" cy="32" r="3.5" fill="#B36A18"/><path d="M33 25L57 15" stroke="${G}" stroke-width="6.5" stroke-linecap="round"/><path d="M53 19q4 6 2 12" stroke="#E8932E" stroke-width="2" fill="none" stroke-dasharray="2 2"/><rect x="34" y="34" width="20" height="12" rx="2" fill="#3E7C4F"/><rect x="47" y="28" width="2.5" height="7" fill="${ICD}"/>${wheel(44,51,5,L)}`,
+'Alimentadora con blower':`<path d="M10 14h26l-5 17H15z" fill="#E8B22E"/><rect x="10" y="14" width="26" height="3" fill="#C9931B"/><rect x="6" y="32" width="44" height="5" rx="1" fill="${ICD}"/><path d="M1 36h6" stroke="${ICD}" stroke-width="2.5"/><circle cx="44" cy="27" r="6.5" fill="#3B6EA5"/><circle cx="44" cy="27" r="2.2" fill="${GL}"/><path d="M47 22L58 9" stroke="${G}" stroke-width="4.5" stroke-linecap="round"/><circle cx="61" cy="6" r="1.4" fill="#8B5A2B"/><circle cx="58" cy="3.5" r="1.2" fill="#8B5A2B"/><circle cx="62" cy="11" r="1.2" fill="#8B5A2B"/>${wheel(24,45,7.5,L)}`,
+'Remolque':`<rect x="10" y="20" width="47" height="13" rx="1" fill="none" stroke="#8B5A2B" stroke-width="2.4"/><path d="M19 20v13M28 20v13M37 20v13M46 20v13" stroke="#8B5A2B" stroke-width="2"/><rect x="8" y="32" width="51" height="5" rx="1" fill="${ICD}"/><path d="M1 35.5h8" stroke="${ICD}" stroke-width="3" stroke-linecap="round"/><circle cx="2" cy="35.5" r="2" fill="${G}"/>${wheel(29,44,6.5,L)}${wheel(43,44,6.5,L)}`,
+'Alimentador automático':`${water(52)}<path d="M15 6h28l-4 11H11z" fill="#1F4E79"/><path d="M22 6l-3 11M29 6l-1.5 11M36 6l0 11M13 11.5h28" stroke="#8FC1E8" stroke-width="1"/><rect x="30.5" y="16" width="3" height="42" fill="${ICD}"/><path d="M22 22h20l-6 14h-8z" fill="${L}" stroke="${G}" stroke-width="1.2"/><rect x="36" y="37" width="9" height="7" rx="1" fill="${G}"/><ellipse cx="32" cy="40" rx="6" ry="1.8" fill="${ICD}"/><circle cx="20" cy="44" r="1.3" fill="#8B5A2B"/><circle cx="15" cy="47" r="1.2" fill="#8B5A2B"/><circle cx="46" cy="47" r="1.2" fill="#8B5A2B"/><circle cx="24" cy="48" r="1.1" fill="#8B5A2B"/>`,
+'Blower (maternidad)':`<rect x="6" y="50" width="52" height="5" rx="1.5" fill="${ICD}"/><circle cx="26" cy="32" r="16" fill="#3B6EA5"/><circle cx="26" cy="32" r="11" fill="none" stroke="#2C5684" stroke-width="2"/><circle cx="26" cy="32" r="5" fill="#2C5684"/><rect x="40" y="23" width="18" height="18" rx="3" fill="${G}"/><path d="M44 23v18M48 23v18M52 23v18" stroke="${L}" stroke-width="1.3"/><rect x="18" y="10" width="6" height="8" fill="${G}"/><rect x="29" y="10" width="6" height="8" fill="${G}"/><rect x="16.5" y="8" width="9" height="3" rx="1" fill="${ICD}"/><rect x="27.5" y="8" width="9" height="3" rx="1" fill="${ICD}"/>`,
+'Bomba':`<rect x="6" y="49" width="54" height="5" rx="1.5" fill="${ICD}"/><rect x="2" y="30" width="13" height="9" fill="${G}"/><rect x="2" y="28.5" width="3" height="12" fill="${ICD}"/><rect x="24" y="6" width="9" height="17" fill="${G}"/><rect x="22.5" y="5" width="12" height="3" fill="${ICD}"/><circle cx="25" cy="35" r="13" fill="#2E7FB8"/><circle cx="25" cy="35" r="4" fill="#1F5C87"/><rect x="38" y="27" width="21" height="17" rx="3" fill="${G}"/><path d="M43 27v17M48 27v17M53 27v17" stroke="${L}" stroke-width="1.3"/><rect x="25" y="44" width="30" height="5" fill="${ICD}"/>`,
+'Motor estacionario':`<rect x="8" y="50" width="50" height="5" rx="1.5" fill="${ICD}"/><rect x="16" y="24" width="38" height="24" rx="2" fill="${G}"/><rect x="18" y="17" width="34" height="8" rx="2" fill="#E8932E"/><path d="M22 30h28M22 35h28M22 40h28" stroke="${L}" stroke-width="1.6"/><circle cx="11" cy="36" r="8.5" fill="none" stroke="${ICD}" stroke-width="2.6"/><path d="M11 28v16M3 36h16" stroke="${ICD}" stroke-width="2"/><rect x="44" y="6" width="3" height="12" fill="${ICD}"/>`,
+'Planta de luz / generador':`<rect x="5" y="15" width="54" height="34" rx="3" fill="#E8B22E"/><path d="M11 22h16M11 27h16M11 32h16M11 37h16M11 42h16" stroke="#B88A16" stroke-width="2"/><rect x="34" y="21" width="19" height="13" rx="1.5" fill="${ICD}"/><circle cx="39" cy="27.5" r="2.3" fill="#56C2A6"/><circle cx="47" cy="27.5" r="2.3" fill="#F4D35E"/><path d="M45 37l-5 7h4l-3 6 7-9h-4l2-4z" fill="${ICD}"/><rect x="3" y="49" width="58" height="5" rx="1.5" fill="${ICD}"/>`,
+'Aireador':`${water(49)}<rect x="3" y="37" width="14" height="10" rx="5" fill="#E9EEF2" stroke="${G}" stroke-width="1.5"/><rect x="47" y="37" width="14" height="10" rx="5" fill="#E9EEF2" stroke="${G}" stroke-width="1.5"/><path d="M12 39h40" stroke="${ICD}" stroke-width="2.4"/><circle cx="23" cy="39" r="9" fill="none" stroke="#E8B22E" stroke-width="2.2"/><path d="M23 30v18M14 39h18M16.6 32.6l12.8 12.8M29.4 32.6L16.6 45.4" stroke="#E8B22E" stroke-width="2"/><circle cx="41" cy="39" r="9" fill="none" stroke="#E8B22E" stroke-width="2.2"/><path d="M41 30v18M32 39h18M34.6 32.6l12.8 12.8M47.4 32.6L34.6 45.4" stroke="#E8B22E" stroke-width="2"/><rect x="27" y="20" width="10" height="13" rx="2" fill="#3B6EA5"/><path d="M14 52q2-5 4 0M46 52q2-5 4 0" stroke="#fff" stroke-width="1.5" fill="none"/>`,
+'Unidad de potencia':`<rect x="12" y="18" width="30" height="20" rx="2" fill="#367C2B"/><rect x="14" y="21" width="9" height="14" fill="#2A5F21"/><path d="M15.5 23h6M15.5 26h6M15.5 29h6M15.5 32h6" stroke="#8BC34A" stroke-width="1.2"/><rect x="34" y="9" width="3" height="10" fill="${ICD}"/><rect x="42" y="24" width="9" height="13" rx="2" fill="#E8B22E"/><path d="M47 37q0 6 6 6t6 6" stroke="${ICD}" stroke-width="2.6" fill="none"/><path d="M50 37q2 10 10 8" stroke="#C8352E" stroke-width="2.6" fill="none"/><rect x="6" y="38" width="44" height="5" rx="1" fill="${ICD}"/><path d="M1 41h6" stroke="${ICD}" stroke-width="3" stroke-linecap="round"/>${wheel(28,48,7,L)}`,
+'Retroexcavadora':`<path d="M20 24h14v18H18z" fill="#E8B22E"/><rect x="21.5" y="16" width="12" height="2.5" rx="1" fill="${ICD}"/><rect x="22" y="18" width="2" height="8" fill="${ICD}"/><rect x="31" y="18" width="2" height="8" fill="${ICD}"/><rect x="24" y="19" width="7" height="8" fill="${GL}"/><path d="M10 31h40v11H8z" fill="#E8B22E"/><path d="M18 34L7 40" stroke="#C9931B" stroke-width="3.5"/><path d="M2 38h8l2 10H2z" fill="#C9931B"/><path d="M48 33L55 14L61 28" stroke="#C9931B" stroke-width="3.5" fill="none" stroke-linejoin="round"/><path d="M58 27l5 2-2 6-5-1z" fill="${ICD}"/>${wheel(17,49,7,L)}${wheel(42,47,9.5,L)}`,
+'Excavadora':`<rect x="6" y="45" width="40" height="12" rx="6" fill="${ICD}"/><circle cx="12" cy="51" r="3" fill="${G}"/><circle cx="20" cy="51" r="2" fill="${G}"/><circle cx="27" cy="51" r="2" fill="${G}"/><circle cx="34" cy="51" r="2" fill="${G}"/><circle cx="40" cy="51" r="3" fill="${G}"/><rect x="9" y="31" width="34" height="13" rx="2" fill="#E8B22E"/><rect x="11" y="20" width="12" height="12" rx="1.5" fill="#E8B22E"/><rect x="13" y="22" width="8" height="8" fill="${GL}"/><rect x="6" y="33" width="5" height="9" fill="${G}"/><path d="M38 33L50 9L57 30" stroke="#C9931B" stroke-width="4" fill="none" stroke-linejoin="round"/><path d="M53 29l9 2-1 9-9-3z" fill="${ICD}"/>`,
+'Panga':`${water(46)}<path d="M3 26l55 9-5 12H13z" fill="#F4F6F9" stroke="${G}" stroke-width="1.4"/><path d="M7 31.5l50 8.5" stroke="#2E7FB8" stroke-width="2.6"/><rect x="24" y="31" width="3" height="5" fill="#8B5A2B"/><rect x="36" y="33" width="3" height="5" fill="#8B5A2B"/><rect x="55" y="25" width="6" height="8" rx="1.5" fill="${ICD}"/><rect x="57" y="33" width="2.5" height="13" fill="${G}"/>`,
+'Motor marino':`<rect x="20" y="5" width="23" height="21" rx="7" fill="${ICD}"/><path d="M22 15h19" stroke="#3B6EA5" stroke-width="3"/><rect x="27" y="26" width="9" height="20" fill="${G}"/><rect x="37" y="24" width="7" height="12" rx="1" fill="#5A6672"/><path d="M8 18l13 3" stroke="${ICD}" stroke-width="3.2" stroke-linecap="round"/><path d="M24 46h17l2 4-4 4H25z" fill="${G}"/><path d="M27 54l-3 5h6z" fill="${G}"/><ellipse cx="46" cy="48" rx="2.5" ry="7" fill="#2E7FB8"/><ellipse cx="46" cy="51" rx="2.5" ry="5" fill="#1F5C87" transform="rotate(35 46 51)"/>`,
+'Otro':`<circle cx="32" cy="32" r="22" fill="none" stroke="${G}" stroke-width="2.5" stroke-dasharray="4 4"/><path d="M32 22v20M22 32h20" stroke="${G}" stroke-width="4" stroke-linecap="round"/>`
+};
+function iconSVG(t){const b=ICONS[t];return b?`<svg viewBox="0 0 64 64" class="ti" aria-hidden="true">${b}</svg>`:null}
+Object.assign(ICONS,{
+'Bomba de cárcamo':`${water(50)}<rect x="2" y="30" width="60" height="4" fill="${L}"/><rect x="36" y="30" width="7" height="24" fill="${G}"/><path d="M33 54h13l-2 5h-9z" fill="${G}"/><rect x="33" y="19" width="13" height="11" rx="2" fill="#2E7FB8"/><rect x="4" y="15" width="21" height="14" rx="2" fill="#367C2B"/><path d="M7 19h8M7 23h8" stroke="#8BC34A" stroke-width="1.4"/><rect x="18" y="7" width="2.6" height="9" fill="${ICD}"/><path d="M25 23h8" stroke="${ICD}" stroke-width="2.8"/><rect x="43" y="35" width="19" height="7" fill="${G}"/><rect x="58" y="33" width="3" height="11" fill="${ICD}"/>`,
+'Motobomba':`<rect x="6" y="20" width="52" height="32" rx="5" fill="none" stroke="${ICD}" stroke-width="2.6"/><rect x="12" y="17" width="18" height="7" rx="2.5" fill="#A82A23"/><rect x="10" y="24" width="22" height="20" rx="2" fill="#C8352E"/><circle cx="21" cy="34" r="5" fill="none" stroke="#7A1F1A" stroke-width="1.6"/><circle cx="43" cy="38" r="9" fill="${G}"/><circle cx="43" cy="38" r="3" fill="#5A6672"/><rect x="38" y="22" width="9" height="8" fill="${G}"/><rect x="36.5" y="20.5" width="12" height="3" rx="1" fill="${ICD}"/><rect x="51" y="34" width="9" height="8" fill="${G}"/>`,
+'Bomba sumergible':`<path d="M2 30q5-4 10 0t10 0t10 0t10 0t10 0t10 0v32H2z" fill="${W}" opacity=".45"/><rect x="29" y="4" width="7" height="22" fill="${G}"/><rect x="27" y="3" width="11" height="3" rx="1" fill="${ICD}"/><path d="M41 28q10-10 6-26" stroke="${ICD}" stroke-width="2" fill="none"/><rect x="21" y="24" width="22" height="28" rx="5" fill="#2E7FB8"/><path d="M25 30h14M25 35h14" stroke="#1F5C87" stroke-width="1.6"/><rect x="21" y="50" width="22" height="7" rx="1.5" fill="${ICD}"/><path d="M25 51v5M29 51v5M33 51v5M37 51v5" stroke="${G}" stroke-width="1.5"/>`,
+'Aireador de propela':`${water(40)}<rect x="4" y="34" width="28" height="8" rx="4" fill="#E9EEF2" stroke="${G}" stroke-width="1.4"/><path d="M14 34l14-12" stroke="${ICD}" stroke-width="2.4"/><rect x="26" y="10" width="14" height="14" rx="2.5" fill="#3B6EA5" transform="rotate(30 33 17)"/><path d="M37 24l17 32" stroke="${G}" stroke-width="3.2" stroke-linecap="round"/><ellipse cx="55" cy="57" rx="5" ry="2" fill="#E8B22E" transform="rotate(-60 55 57)"/><circle cx="46" cy="50" r="1.6" fill="#fff"/><circle cx="50" cy="46" r="1.3" fill="#fff"/><circle cx="58" cy="50" r="1.5" fill="#fff"/>`,
+'Camión':`<rect x="3" y="12" width="35" height="28" rx="1.5" fill="#E9EEF2" stroke="${G}" stroke-width="1.6"/><path d="M10 12v28M17 12v28M24 12v28M31 12v28" stroke="${L}" stroke-width="1.2"/><path d="M39 20h12l9 10v10H39z" fill="#C8352E"/><path d="M42 23h8l6 7H42z" fill="${GL}"/><rect x="3" y="40" width="58" height="4" rx="1" fill="${ICD}"/>${wheel(14,47,6.5,L)}${wheel(50,47,6.5,L)}`,
+'Pipa':`<rect x="3" y="18" width="36" height="20" rx="10" fill="#B8C2CC" stroke="${G}" stroke-width="1.5"/><path d="M14 18v20M28 18v20" stroke="${G}" stroke-width="2"/><rect x="18" y="14" width="6" height="4" fill="${G}"/><path d="M40 20h11l9 10v10H40z" fill="#3B6EA5"/><path d="M43 23h7l6 7H43z" fill="${GL}"/><rect x="3" y="39" width="58" height="4" rx="1" fill="${ICD}"/>${wheel(14,46,6.5,L)}${wheel(50,46,6.5,L)}`,
+'Montacargas':`<rect x="45" y="6" width="4" height="42" fill="${ICD}"/><path d="M45 45h17v3.5H45z" fill="${G}"/><path d="M18 30L20 12H41V30" stroke="${ICD}" stroke-width="2.6" fill="none"/><path d="M8 30h37v15H6z" fill="#E8932E"/><rect x="4" y="34" width="8" height="11" rx="2" fill="#B36A18"/><rect x="24" y="24" width="8" height="6" rx="1.5" fill="${ICD}"/>${wheel(16,49,6.5,L)}${wheel(37,49,6.5,L)}`,
+'Cargador frontal':`<path d="M14 30h40v13H12z" fill="#E8B22E"/><rect x="28" y="12" width="15" height="18" rx="1.5" fill="#E8B22E"/><rect x="31" y="15" width="9" height="10" fill="${GL}"/><rect x="48" y="22" width="2.6" height="9" fill="${ICD}"/><path d="M16 33L8 40" stroke="#C9931B" stroke-width="4"/><path d="M1 32h9l3 15H1z" fill="#C9931B"/><path d="M1 47h12" stroke="${ICD}" stroke-width="2"/>${wheel(21,48,8.5,L)}${wheel(46,48,8.5,L)}`,
+'Tractor de orugas / bulldozer':`<rect x="12" y="44" width="44" height="13" rx="6.5" fill="${ICD}"/><circle cx="19" cy="50.5" r="3.5" fill="${G}"/><circle cx="49" cy="50.5" r="3.5" fill="${G}"/><circle cx="29" cy="51" r="2" fill="${G}"/><circle cx="39" cy="51" r="2" fill="${G}"/><rect x="16" y="30" width="36" height="14" rx="2" fill="#E8B22E"/><rect x="34" y="15" width="15" height="15" rx="1.5" fill="#E8B22E"/><rect x="37" y="18" width="9" height="9" fill="${GL}"/><rect x="22" y="23" width="2.6" height="8" fill="${ICD}"/><path d="M16 38L9 40" stroke="${ICD}" stroke-width="3"/><path d="M2 27q6 15 1 30h6q3-15-1-30z" fill="#C9931B"/>`,
+'Motoconformadora':`<path d="M6 38L42 30" stroke="#E8B22E" stroke-width="6" stroke-linecap="round"/><rect x="38" y="14" width="14" height="18" rx="1.5" fill="#E8B22E"/><rect x="41" y="17" width="8" height="10" fill="${GL}"/><rect x="38" y="30" width="24" height="12" rx="2" fill="#E8B22E"/><rect x="56" y="22" width="2.6" height="9" fill="${ICD}"/><path d="M16 52q9-7 18 0" stroke="${ICD}" stroke-width="3.2" fill="none"/><path d="M25 38v10" stroke="${ICD}" stroke-width="2.4"/>${wheel(8,49,6.5,L)}${wheel(44,49,7,L)}${wheel(57,49,7,L)}`,
+'Compresor de aire':`<rect x="5" y="30" width="48" height="17" rx="8.5" fill="#C8352E"/><rect x="12" y="19" width="13" height="11" rx="1.5" fill="${G}"/><path d="M12 22h13M12 25h13M12 28h13" stroke="${L}" stroke-width="1.2"/><rect x="29" y="20" width="17" height="10" rx="2" fill="#3B6EA5"/><circle cx="53" cy="22" r="5" fill="#fff" stroke="${ICD}" stroke-width="1.6"/><path d="M53 22l2.5-2.5" stroke="#C8352E" stroke-width="1.4"/><path d="M53 27v4" stroke="${ICD}" stroke-width="2"/>${wheel(13,51,4.5,L)}${wheel(45,51,4.5,L)}<path d="M57 34l5-8" stroke="${ICD}" stroke-width="2.6" stroke-linecap="round"/>`,
+'Soldadora':`<rect x="6" y="16" width="38" height="32" rx="3" fill="#C8352E"/><rect x="18" y="11" width="14" height="4" rx="2" fill="${ICD}"/><rect x="10" y="21" width="17" height="21" rx="1.5" fill="${ICD}"/><circle cx="18.5" cy="30" r="4.5" fill="${G}"/><path d="M18.5 30l2.5-2.5" stroke="${ICD}" stroke-width="1.4"/><circle cx="14" cy="38.5" r="1.6" fill="#F4D35E"/><circle cx="23" cy="38.5" r="1.6" fill="${L}"/><path d="M31 22h9M31 26h9M31 30h9M31 34h9" stroke="#7A1F1A" stroke-width="1.8"/><path d="M27 42q10 16 25 8" stroke="${ICD}" stroke-width="2.4" fill="none"/><path d="M50 47l8-6 3 3-8 6z" fill="${G}"/><path d="M60 42l3-2" stroke="#F4D35E" stroke-width="2"/><rect x="6" y="48" width="38" height="3" fill="${ICD}"/>`,
+'Hidrolavadora':`<rect x="12" y="20" width="26" height="22" rx="5" fill="#F4C20D"/><rect x="15" y="25" width="12" height="9" rx="2" fill="${ICD}"/><path d="M36 20l6-14" stroke="${ICD}" stroke-width="2.8" stroke-linecap="round"/>${wheel(20,47,6,L)}<rect x="30" y="42" width="10" height="4" fill="${ICD}"/><path d="M38 34q16 2 12 12" stroke="${ICD}" stroke-width="2" fill="none"/><path d="M47 46l8-4 2 3-5 3 0 5h-3z" fill="${G}"/><path d="M57 42l5-3M57 45l5 0M57 48l5 3" stroke="${W}" stroke-width="1.6" stroke-dasharray="2 1.5"/>`,
+'Báscula':`<rect x="12" y="29" width="22" height="13" rx="1.5" fill="#3B8FC9"/><path d="M12 33h22" stroke="#2C5684" stroke-width="1.4"/><rect x="3" y="42" width="48" height="4" rx="1" fill="${L}"/><rect x="3" y="46" width="48" height="6" rx="1.5" fill="${G}"/><path d="M50 44V20" stroke="${ICD}" stroke-width="3"/><rect x="41" y="8" width="20" height="13" rx="2.5" fill="${ICD}"/><rect x="44" y="11" width="14" height="6" rx="1" fill="#56C2A6"/>`,
+'Filtro de arena':`<rect x="4" y="44" width="56" height="5" rx="1.5" fill="${ICD}"/><rect x="17" y="14" width="28" height="32" rx="13" fill="#3B6EA5"/><path d="M19 36h24" stroke="#2C5684" stroke-width="2"/><rect x="25" y="7" width="12" height="8" rx="1.5" fill="${G}"/><path d="M31 7V2" stroke="${ICD}" stroke-width="2.4"/><path d="M27 3h8" stroke="${ICD}" stroke-width="2.6" stroke-linecap="round"/><rect x="3" y="9" width="22" height="5" fill="${G}"/><rect x="37" y="9" width="24" height="5" fill="${G}"/>`,
+'Lámpara UV':`<rect x="10" y="12" width="6" height="15" fill="${G}"/><rect x="48" y="37" width="6" height="15" fill="${G}"/><rect x="5" y="25" width="54" height="14" rx="7" fill="${L}" stroke="${G}" stroke-width="1.5"/><rect x="10" y="29" width="44" height="6" rx="3" fill="#8E5CF7" opacity=".8"/><rect x="9" y="10" width="8" height="3" rx="1" fill="${ICD}"/><rect x="47" y="51" width="8" height="3" rx="1" fill="${ICD}"/><rect x="20" y="44" width="20" height="9" rx="1.5" fill="${ICD}"/><circle cx="35" cy="48.5" r="1.8" fill="#8E5CF7"/>`,
+'Oxímetro / multiparámetro':`<rect x="6" y="6" width="24" height="40" rx="6" fill="#1F4E79"/><rect x="10" y="11" width="16" height="12" rx="1.5" fill="${GL}"/><path d="M13 17h4M19 17h4" stroke="#1F4E79" stroke-width="2"/><circle cx="13" cy="30" r="2" fill="#F4C20D"/><circle cx="23" cy="30" r="2" fill="${L}"/><circle cx="18" cy="37" r="2.4" fill="#56C2A6"/><path d="M18 46q0 12 14 8t18-14" stroke="${ICD}" stroke-width="2" fill="none"/>${water(52)}<rect x="46" y="30" width="8" height="24" rx="3" fill="${G}"/><rect x="46" y="49" width="8" height="5" rx="2" fill="${ICD}"/>`
+});
+
+return {ICONS,iconSVG}})();
+const icT=t=>iconSVG(t)||(TIPO_IC[t]||'🔧'),icA=a=>AREA_IC[a]||'📍';
+/* ===================== MARCAS / TIPOS: evitar escritos repetidos ===================== */
+const nkey=s=>String(s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[^a-z0-9]/g,'');
+const ALIAS={jhondeere:'John Deere',jhonderre:'John Deere',johnderre:'John Deere',jondeere:'John Deere',jhondere:'John Deere',johndere:'John Deere',jhondeer:'John Deere',johndeer:'John Deere',
+ newholand:'New Holland',nweholland:'New Holland',masseyfergunson:'Massey Ferguson',maseyferguson:'Massey Ferguson',masseyfergusson:'Massey Ferguson',maseyfergunson:'Massey Ferguson',masyferguson:'Massey Ferguson',masseyfergson:'Massey Ferguson',mf:'Massey Ferguson',
+ caterpilar:'Caterpillar',cat:'Caterpillar',kubotta:'Kubota',italica:'Italika',yamah:'Yamaha',susuki:'Suzuki',mercuri:'Mercury',
+ retroescavadora:'Retroexcavadora',retroexcavadora:'Retroexcavadora',retro:'Retroexcavadora',escavadora:'Excavadora',excavadora:'Excavadora',
+ unidaddepotencia:'Unidad de potencia',unidadpotencia:'Unidad de potencia',pangas:'Panga',lancha:'Panga',motormarino:'Motor marino',motorfueradeborda:'Motor marino',fueradeborda:'Motor marino'};
+let CANON=null;
+function canonBase(){if(CANON)return CANON;CANON={};const add=v=>{const k=nkey(v);if(k&&!CANON[k])CANON[k]=v};
+  Object.values(MT0).flat().forEach(add);CAT0.marcas.forEach(add);CAT0.marcasMotor.forEach(add);CAT0.motoresElec.forEach(add);CAT0.marcasPieza.forEach(add);Object.keys(TIPOS).forEach(add);return CANON}
+function canon(v,list){if(!v)return v;const k=nkey(v);if(ALIAS[k])return ALIAS[k];const b=canonBase();if(b[k])return b[k];if(list){const f=list.find(x=>nkey(x)===k);if(f)return f}return v}
 function migrate(){
   if(!S||typeof S!=='object'||!Array.isArray(S.units))S=defaults();
   if(!S.cat||typeof S.cat!=='object')S.cat={};
@@ -777,6 +985,42 @@ function migrate(){
     S.units.forEach(u=>{if(!u.color&&u.tec&&u.tec.color){u.color=u.tec.color}if(u.tec)delete u.tec.color;(u.refs||[]).forEach(r=>{if(r.medida&&r.cat){const L=getList('medidas:'+r.cat);if(!L.includes(r.medida))L.push(r.medida)}})});S.v=9;}
   if(S.v<10&&S.comp){const add=(t,arr)=>{if(!S.comp[t])S.comp[t]=[];arr.forEach(([g,n])=>{if(!S.comp[t].some(c=>c.nombre===n))S.comp[t].push({g,nombre:n})})};
     add('Motocicleta',[['Accesorios','Parrilla'],['Mecánico','Cadena'],['Exterior','Salpicaderas']]);add('Remolque',[['Chasis','Fierros / estructura'],['Chasis','Tornillería / pasadores'],['Chasis','Tablas / piso']]);add('Tractor',[['Operación','Contrapesos'],['Seguridad','Tornillería']]);add('Cosechadora',[['Chasis','Luces']]);add('Alimentadora con blower',[['Chasis','Tornillería']]);S.v=Math.max(S.v,10)}
+  if(S.v<11){
+    /* tipos: nombre correcto y nuevos tipos */
+    const fixT=t=>canon(t,S.cat.tipos);
+    S.units.forEach(u=>{if(u.tipo)u.tipo=fixT(u.tipo)});
+    const tl=[];S.cat.tipos.forEach(t=>{const c=fixT(t);if(!tl.some(x=>nkey(x)===nkey(c)))tl.push(c)});
+    ['Unidad de potencia','Retroexcavadora','Excavadora','Panga','Motor marino'].forEach(t=>{if(!tl.some(x=>nkey(x)===nkey(t)))tl.push(t)});S.cat.tipos=tl;
+    const reKey=obj=>{if(!obj||Array.isArray(obj))return;for(const k of Object.keys(obj)){const pz=k.split('|');const nk=[fixT(pz[0]),...pz.slice(1).map(x=>canon(x))].join('|');if(nk!==k){const v=obj[k];delete obj[k];if(Array.isArray(obj[nk])&&Array.isArray(v)){v.forEach(x=>{const key=typeof x==='string'?nkey(x):JSON.stringify(x);if(!obj[nk].some(y=>(typeof y==='string'?nkey(y):JSON.stringify(y))===key))obj[nk].push(x)})}else if(!obj[nk]||!obj[nk].length)obj[nk]=v}}};
+    reKey(S.comp);reKey(S.ins);reKey(S.cat.marcasTipo);reKey(S.cat.modelos);
+    /* marcas escritas de varias formas */
+    const fixL=L=>{const o=[];(L||[]).forEach(x=>{const c=canon(x);if(!o.some(y=>nkey(y)===nkey(c)))o.push(c)});return o};
+    ['marcas','marcasMotor','motoresElec','marcasPieza'].forEach(k=>S.cat[k]=fixL(S.cat[k]));
+    for(const k in S.cat.marcasTipo)S.cat.marcasTipo[k]=fixL(S.cat.marcasTipo[k]);
+    S.units.forEach(u=>{if(u.marca)u.marca=canon(u.marca);['motorMarca','motorElec','blowerMarca'].forEach(k=>{if(u.tec&&u.tec[k])u.tec[k]=canon(u.tec[k])});
+      if(u.tipo&&u.marca){const L=getList('marcasTipo:'+u.tipo);if(!L.some(x=>nkey(x)===nkey(u.marca)))L.push(u.marca)}});
+    /* catálogos de los tipos nuevos */
+    for(const t of ['Unidad de potencia','Retroexcavadora','Excavadora','Panga','Motor marino']){
+      if(!S.comp[t]||!S.comp[t].length)S.comp[t]=COMP0[t].map(r=>({g:r[0],nombre:r[1]}));
+      if(!S.ins[t]||!S.ins[t].length)S.ins[t]=(INS0[t]||[]).map(insFromRow);
+      const L=getList('marcasTipo:'+t);MT0[t].forEach(m=>{if(!L.some(x=>nkey(x)===nkey(m)))L.push(m)});
+      for(const k in MOD0)if(k.startsWith(t+'|')){const M=getList('modelos:'+k);MOD0[k].forEach(m=>{if(!M.includes(m))M.push(m)})}}
+    for(const c in MED0){const L=getList('medidas:'+c);MED0[c].forEach(m=>{if(!L.includes(m))L.push(m)})}
+    PIEZAS_EXTRA2.forEach(x=>{if(!S.cat.piezas.includes(x))S.cat.piezas.push(x)});
+    /* unidades ya capturadas de esos tipos sin componentes: se les carga la lista (sin revisar) */
+    S.units.forEach(u=>{if(COMP0[u.tipo]&&(!u.comp||!u.comp.length))u.comp=S.comp[u.tipo].map(x=>({g:x.g,nombre:x.nombre,est:'',nota:''}))});
+    /* faltantes escritos juntos con comas → uno por renglón */
+    S.units.forEach(u=>{const out=[];(u.comp||[]).forEach(c=>{const P=/[,;]/.test(c.nombre||'')&&!/[()]/.test(c.nombre)?partes(c.nombre):null;if(!P||P.length<2){out.push(c);return}
+      P.forEach(p=>{const ex=(u.comp||[]).find(x=>x!==c&&nkey(x.nombre)===nkey(p))||out.find(x=>nkey(x.nombre)===nkey(p));if(ex){if(!ex.est)ex.est=c.est}else out.push({g:c.g||'Agregado a mano',nombre:p,est:c.est,nota:''})})});u.comp=out});
+    S.v=11;}
+  if(S.v<12){const NUEVOS=["Bomba de cárcamo", "Motobomba", "Bomba sumergible", "Aireador de propela", "Camión", "Pipa", "Montacargas", "Cargador frontal", "Tractor de orugas / bulldozer", "Motoconformadora", "Compresor de aire", "Soldadora", "Hidrolavadora", "Báscula", "Filtro de arena", "Lámpara UV", "Oxímetro / multiparámetro"];
+    NUEVOS.forEach(t=>{if(!S.cat.tipos.some(x=>nkey(x)===nkey(t)))S.cat.tipos.push(t);
+      if(!S.comp[t]||!S.comp[t].length)S.comp[t]=(COMP0[t]||[]).map(r=>({g:r[0],nombre:r[1]}));
+      if(!S.ins[t]||!S.ins[t].length)S.ins[t]=(INS0[t]||[]).map(insFromRow);
+      const L=getList('marcasTipo:'+t);(MT0[t]||[]).forEach(m=>{if(!L.some(x=>nkey(x)===nkey(m)))L.push(m)});
+      for(const k in MOD0)if(k.startsWith(t+'|')){const M=getList('modelos:'+k);MOD0[k].forEach(m=>{if(!M.includes(m))M.push(m)})}});
+    PIEZAS_EXTRA3.forEach(x=>{if(!S.cat.piezas.includes(x))S.cat.piezas.push(x)});
+    S.v=12;}
   S.units=S.units.filter(u=>u&&typeof u==='object');
   const LEG={'Operando':'Activo','Operando con detalles':'Activo','En taller':'En mantenimiento','En servicio':'En mantenimiento','Fuera de servicio':'Inactivo','Baja / chatarra':'Baja'};
   S.units.forEach(u=>{if(LEG[u.estado])u.estado=LEG[u.estado];if(!Array.isArray(u.comp)){u.comp=[];(Array.isArray(u.fal)?u.fal:[]).forEach(f=>{if(f&&f.item&&f.est!=='Resuelto')u.comp.push({g:'Otros',nombre:f.item,est:'falta',nota:f.nota||''})})}
@@ -791,7 +1035,7 @@ let saveT=null;
 function saveSoon(){clearTimeout(saveT);saveT=setTimeout(()=>{saveT=null;save()},500)}
 function saveFlush(){if(saveT){clearTimeout(saveT);saveT=null;save()}fbFlush()}
 addEventListener('pagehide',saveFlush);document.addEventListener('visibilitychange',()=>{if(document.hidden)saveFlush()});
-function save(){const lb=document.getElementById('savedLbl');S.ts=Date.now();FB.nSave=(FB.nSave||0)+1;fbSetDirty(true);try{localStorage.setItem(LS,JSON.stringify(S));storageOK=true;if(lb&&!FB.on)lb.textContent='Guardado '+new Date().toLocaleTimeString('es-MX',{hour:'2-digit',minute:'2-digit'})}catch(e){storageOK=false;if(lb)lb.textContent='⚠ No se está guardando';toast('No se pudo guardar en este navegador: descarga un respaldo (⚙️)')}fbPushSoon()}
+function save(){const lb=document.getElementById('savedLbl');S.ts=Date.now();FB.nSave=(FB.nSave||0)+1;fbSetDirty(true);try{localStorage.setItem(LS,JSON.stringify(S));storageOK=true;if(lb&&!FB.on&&!FB.cfg)lb.textContent='Guardado '+new Date().toLocaleTimeString('es-MX',{hour:'2-digit',minute:'2-digit'})}catch(e){storageOK=false;if(lb)lb.textContent='⚠ No se está guardando';toast('No se pudo guardar en este navegador: descarga un respaldo (⚙️)')}fbPushSoon();if(FB.on||FB.cfg)fbPintaEstado()}
 
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -800,6 +1044,7 @@ const fmtD=s=>{if(!s)return '';const [y,m,d]=s.split('-');return d+'/'+m+'/'+y};
 const n=v=>v===''||v==null?'':Number(v).toLocaleString('es-MX');
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('on'),2200)}
+
 
 /* ===================== SELECT CON "AÑADIR" ===================== */
 function opts(cat,val,blank='— Selecciona —'){
@@ -818,22 +1063,22 @@ document.addEventListener('change',e=>{
 },true);
 function closeAdd(){$('mAdd').classList.remove('on');addCtx=null}
 function confirmAdd(){
-  const v=$('mAddIn').value.trim();if(!v||!addCtx){closeAdd();return}
-  const cat=addCtx.dataset.cat;const fromGrid=addCtx.id==='f-tipo'&&!$('mUnit').classList.contains('on');
-  const L=getList(cat);if(!L.some(x=>x.toLowerCase()===v.toLowerCase())){L.push(v);if(cat==='anios')L.sort((a,b)=>b-a)}
-  const val=L.find(x=>x.toLowerCase()===v.toLowerCase());
+  let v=$('mAddIn').value.trim();if(!v||!addCtx){closeAdd();return}
+  const cat=addCtx.dataset.cat;const esMarca=/^(marcas|marcasTipo:|marcasMotor|motoresElec|marcasPieza|tipos)/.test(cat);const v2=esMarca?canon(v,getList(cat)):(getList(cat).find(x=>nkey(x)===nkey(v))||v);const existia=v2!==v||getList(cat).some(x=>nkey(x)===nkey(v));v=v2;const fromGrid=addCtx.id==='f-tipo'&&!$('mUnit').classList.contains('on');
+  const L=getList(cat);if(!L.some(x=>nkey(x)===nkey(v))){L.push(v);if(cat==='anios')L.sort((a,b)=>b-a)}
+  const val=L.find(x=>nkey(x)===nkey(v));
   if(cat.startsWith('marcasTipo:')&&!S.cat.marcas.includes(val))S.cat.marcas.push(val);
   addCtx.innerHTML=opts(cat,val);addCtx.value=val;addCtx.dataset.prev=val;
   addCtx.dispatchEvent(new Event('change',{bubbles:true}));
-  if(cat==='tipos'){if(!S.ins[val])S.ins[val]=[];if(!S.comp[val])S.comp[val]=[]}
-  save();closeAdd();renderCats();refreshFilters();if($('pk-tipo'))renderPickers();toast('Añadido: '+val);if(fromGrid)openNew(val);
+  if(cat==='tipos'){if(!S.ins[val])S.ins[val]=INS0[val]?INS0[val].map(insFromRow):[];if(!S.comp[val]||!S.comp[val].length)S.comp[val]=COMP0[val]?COMP0[val].map(r=>({g:r[0],nombre:r[1]})):[]}
+  save();closeAdd();renderCats();refreshFilters();if($('pk-tipo'))renderPickers();toast(existia?'Ya existía: se eligió «'+val+'»':'Añadido: '+val);if(fromGrid)openNew(val);
 }
 $('mAddIn').addEventListener('keydown',e=>{if(e.key==='Enter')confirmAdd();if(e.key==='Escape')closeAdd()});
 
 /* ===================== FORMULARIO ===================== */
 const GEN=['eco','serie','med','lectura','fecha','notas'];
 const GENSEL={tipo:'tipos',sitio:'sitios',area:'areas',modulo:'modulos',resp:'responsables',estado:'estados',color:'colores'};
-const TEC=['hp','kw','rpm','motorModelo','motorSerie','cil','litros','fase','amp','blowerModelo','blowerTipo','cfm','psi','blowerTrans','tolva','panel','bateria','control','ejes','capTon','rodada','enganche','placas','llantas','seguro','capacidad','implementos'];
+const TEC=['hp','kw','rpm','motorModelo','motorSerie','cil','litros','fase','amp','blowerModelo','blowerTipo','cfm','psi','blowerTrans','tolva','panel','bateria','control','ejes','capTon','rodada','enganche','placas','llantas','seguro','capacidad','implementos','diam','gasto','carga','tipoBomba','accion','relacion','tiempos','arranque','pata','helice','eslora','material','capPers','matricula','motorPanga'];
 const TECSEL={motorMarca:'marcasMotor',comb:'combustibles',trans:'transmisiones',trac:'tracciones',volt:'voltajes',motorElec:'motoresElec',blowerMarca:'marcasTipo:Blower (maternidad)'};
 let cur=null;
 
@@ -891,7 +1136,7 @@ function snapNow(){try{readForm()}catch(e){}return JSON.stringify(cur)}
 function openUnit(){$('mUnit').classList.add('on');$('mUnit').scrollTop=0;document.body.style.overflow='hidden';document.body.classList.add('modal-open');snap=snapNow()}
 function closeUnit(force){if(force!==true&&$('mUnit').classList.contains('on')&&snapNow()!==snap){uiAsk('Tienes cambios sin guardar','Si sales ahora se perderá lo que capturaste en esta unidad.',[{t:'Seguir editando'},{t:'Salir sin guardar',c:'danger'},{t:'Guardar y salir',c:'ok'}]).then(r=>{if(r===1)closeUnit(true,true);else if(r===2)saveUnit()});return}if(force!==true||arguments[1])fotosDiscard();$('mUnit').classList.remove('on');document.body.style.overflow='';document.body.classList.remove('modal-open')}
 addEventListener('beforeunload',e=>{if($('mUnit').classList.contains('on')&&snapNow()!==snap){e.preventDefault();e.returnValue=''}});
-function setTitle(){const t=$('f-tipo').value;$('formIcon').textContent=icT(t);$('formTitle').textContent=cur.id?('Editando '+(cur.eco||'unidad')):('Registrar '+(t||'unidad').toLowerCase());$('formSub').textContent=cur.id?t:'Llena lo que tengas a la mano; lo demás se completa después'}
+function setTitle(){const t=$('f-tipo').value;$('formIcon').innerHTML=icT(t);$('formTitle').textContent=cur.id?('Editando '+(cur.eco||'unidad')):('Registrar '+(t||'unidad').toLowerCase());$('formSub').textContent=cur.id?t:'Llena lo que tengas a la mano; lo demás se completa después'}
 function newUnit(){cur=blank();fillForm()}
 function openNew(t){sessAdd=[];sessDel=[];cur=blank();fillForm();$('f-tipo').innerHTML=opts('tipos',t);$('f-tipo').value=t;onTipo();setTitle();showPane('p-gen');openUnit()}
 function editUnit(id){const u=S.units.find(x=>x.id===id);if(!u)return;sessAdd=[];sessDel=[];cur=clone(u);fillForm();showPane('p-gen');openUnit()}
@@ -911,7 +1156,7 @@ function delUnit(){if(!cur.id)return;delUnitId(cur.id);return;const delU=S.units
 function renderPickers(){
   const tv=$('f-tipo').value,av=$('f-area').value,ev=$('f-estado').value;
   const tl=S.cat.tipos.slice();if(tv&&!tl.includes(tv))tl.push(tv);
-  $('pk-tipo').innerHTML=S.cat.tipos.map(t=>`<button type="button" class="pk" onclick="openNew(this.dataset.v)" data-v="${esc(t)}"><span class="e">${icT(t)}</span>${esc(t)}</button>`).join('')+`<button type="button" class="pk add" onclick="pickAdd('tipo')"><span class="e">➕</span>Otro</button>`;
+  $('pk-tipo').innerHTML=S.cat.tipos.map(t=>`<button type="button" class="pk" onclick="openNew(this.dataset.v)" data-v="${esc(t)}"><span class="e">${icT(t)}</span>${esc(t)}</button>`).join('')+`<button type="button" class="pk add" onclick="pickAdd('tipo')"><span class="e">${iconSVG('Otro')}</span>Otro</button>`;
   const al=S.cat.areas.slice();if(av&&!al.includes(av))al.push(av);
   $('pk-area').innerHTML=al.map(a=>`<button type="button" class="pk${a===av?' on':''}" onclick="pick('area',this.dataset.v)" data-v="${esc(a)}"><span class="e">${icA(a)}</span>${esc(a)}</button>`).join('')+`<button type="button" class="pk add" onclick="pickAdd('area')"><span class="e">➕</span>Otra</button>`;
   if($('pk-estado'))$('pk-estado').innerHTML=S.cat.estados.map(e=>`<button type="button" class="sm${e===ev?' on':''}" onclick="pick('estado',this.dataset.v)" data-v="${esc(e)}"><i class="dot" style="background:${EST_C[e]||'#8A8580'}"></i>${esc(e)}</button>`).join('');
@@ -957,17 +1202,19 @@ function compAll(e){cur.comp.forEach(c=>{if(!c.est)c.est=e});renderComp()}
 const COMUNES=['Luces','Faro','Calavera','Direccionales','Espejo','Parrilla','Cadena','Fierro / soporte','Fierros / estructura','Tornillería','Pasador / perno','Tuercas y birlos','Salpicadera','Defensa','Asiento','Manubrio','Pedal','Palanca','Cable','Switch / encendido','Claxon','Llanta','Rin','Cámara','Tapón de tanque','Tapa','Seguro / chapa','Bisagra','Lona','Tablas / piso','Redilas','Gato','Cadena de seguridad','Enganche','Placa','Tarjeta de circulación','Batería','Mangueras','Abrazaderas','Guardas','Pintura'];
 function compSugerencias(){const set=new Set(COMUNES);(S.cat.compExtra||[]).forEach(x=>set.add(x));for(const t in S.comp)(S.comp[t]||[]).forEach(c=>c.nombre&&set.add(c.nombre));S.units.forEach(u=>(u.comp||[]).forEach(c=>c.nombre&&set.add(c.nombre)));$('dlComp').innerHTML=[...set].sort((a,b)=>a.localeCompare(b)).map(x=>`<option value="${esc(x)}">`).join('')}
 function recordaComp(v){if(!Array.isArray(S.cat.compExtra))S.cat.compExtra=[];const known=COMUNES.includes(v)||Object.values(S.comp).some(L=>(L||[]).some(c=>c.nombre===v));if(!known&&!S.cat.compExtra.includes(v))S.cat.compExtra.push(v)}
-function addComp(est){const v=$('compNew').value.trim();if(!v){$('compNew').focus();toast('Escribe qué le falta');return}const nota=$('compNewNota').value.trim();
-  const ex=cur.comp.find(c=>c.nombre.toLowerCase()===v.toLowerCase());if(ex){ex.est=est||'falta';if(nota)ex.nota=nota}else cur.comp.unshift({g:'Agregado a mano',nombre:v,est:est||'falta',nota});
-  recordaComp(v);$('compNew').value='';$('compNewNota').value='';renderComp();compSugerencias();toast(v+': '+({falta:'le falta',danado:'dañado',tiene:'lo tiene'}[est]||'le falta'))}
+function partes(v){return String(v||'').split(/\s*[,;\n]+\s*/).map(x=>x.trim()).filter(Boolean).map(x=>x.charAt(0).toUpperCase()+x.slice(1))}
+function anotaComp(arr,nombre,est,nota){const ex=arr.find(c=>nkey(c.nombre)===nkey(nombre));if(ex){ex.est=est;if(nota)ex.nota=nota}else arr.unshift({g:'Agregado a mano',nombre,est,nota:nota||''});recordaComp(nombre)}
+function addComp(est){const P=partes($('compNew').value);if(!P.length){$('compNew').focus();toast('Escribe qué le falta');return}const nota=$('compNewNota').value.trim();est=est||'falta';
+  P.slice().reverse().forEach(v=>anotaComp(cur.comp,v,est,P.length===1?nota:''));
+  $('compNew').value='';$('compNewNota').value='';renderComp();compSugerencias();toast((P.length>1?P.length+' anotados: ':'')+P.join(', ')+' — '+({falta:'le falta',danado:'dañado',tiene:'lo tiene'}[est]))}
 let qfId=null;
 function abrirQF(id){const u=S.units.find(x=>x.id===id);if(!u)return;qfId=id;compSugerencias();$('qfT').textContent='Anotar lo que le falta · '+(u.eco||'');$('qfSub').textContent=[u.tipo,u.marca,u.modelo].filter(Boolean).join(' · ');$('qfIn').value='';$('qfNota').value='';
   const P=(u.comp||[]).filter(c=>c.est==='falta'||c.est==='danado');$('qfList').innerHTML=P.length?'Ya anotado: '+P.map(c=>`<span class="pill ${c.est==='falta'?'p-bad':'p-warn'}" style="margin:2px">${esc(c.nombre)}</span>`).join(''):'';
   $('mQF').classList.add('on');setTimeout(()=>$('qfIn').focus(),60)}
 function cerrarQF(){$('mQF').classList.remove('on');qfId=null}
-function guardarQF(est){const u=S.units.find(x=>x.id===qfId);const v=$('qfIn').value.trim();if(!u)return cerrarQF();if(!v){$('qfIn').focus();toast('Escribe qué le falta');return}const nota=$('qfNota').value.trim();
-  if(!Array.isArray(u.comp))u.comp=[];const ex=u.comp.find(c=>c.nombre.toLowerCase()===v.toLowerCase());if(ex){ex.est=est;if(nota)ex.nota=nota}else u.comp.unshift({g:'Agregado a mano',nombre:v,est,nota});
-  recordaComp(v);save();renderAll();toast(u.eco+': '+v+(est==='falta'?' — le falta':' — dañado'));abrirQF(u.id)}
+function guardarQF(est){const u=S.units.find(x=>x.id===qfId);const P=partes($('qfIn').value);if(!u)return cerrarQF();if(!P.length){$('qfIn').focus();toast('Escribe qué le falta');return}const nota=$('qfNota').value.trim();
+  if(!Array.isArray(u.comp))u.comp=[];P.slice().reverse().forEach(v=>anotaComp(u.comp,v,est,P.length===1?nota:''));
+  save();renderAll();toast(u.eco+': '+P.join(', ')+(est==='falta'?' — le falta':' — dañado'));abrirQF(u.id)}
 addEventListener('keydown',e=>{if(e.key==='Escape'&&$('mQF').classList.contains('on'))cerrarQF()});
 /* --- faltantes --- */
 /* --- servicios --- */
@@ -1064,7 +1311,7 @@ function renderCats(){
    <div class="addrow"><input id="ca-${k}" placeholder="Agregar…" onkeydown="if(event.key==='Enter')catAdd('${k}')"><button class="btn sec sm" onclick="catAdd('${k}')">Agregar</button></div>
    <div class="chips">${S.cat[k].map((o,i)=>`<span class="chip">${esc(o)}<button class="x" title="Quitar" onclick="catRm('${k}',${i})">×</button></span>`).join('')}</div></div>`).join('');
 }
-function catAdd(k){const el=$('ca-'+k);const v=el.value.trim();if(!v)return;if(!S.cat[k].some(x=>x.toLowerCase()===v.toLowerCase()))S.cat[k].push(v);if(k==='tipos'){if(!S.ins[v])S.ins[v]=[];if(!S.comp[v])S.comp[v]=[]}save();renderCats();refreshFilters();if(cur)fillFormKeep()}
+function catAdd(k){const el=$('ca-'+k);const v0=el.value.trim();const v=/^(marcas|marcasMotor|motoresElec|marcasPieza|tipos)$/.test(k)?canon(v0,S.cat[k]):v0;if(!v)return;if(!S.cat[k].some(x=>nkey(x)===nkey(v)))S.cat[k].push(v);else toast('Ya existe: '+v);if(k==='tipos'){if(!S.ins[v])S.ins[v]=[];if(!S.comp[v])S.comp[v]=[]}save();renderCats();refreshFilters();if(cur)fillFormKeep()}
 function catRm(k,i){if(!confirm('¿Quitar «'+S.cat[k][i]+'» de la lista? Las unidades que ya lo usan lo conservan.'))return;S.cat[k].splice(i,1);save();renderCats();refreshFilters();if(cur)fillFormKeep()}
 function fillFormKeep(){readForm();fillForm()}
 function renderCpTpl(){const t=$('cpTipo').value;const tp=S.comp[t]||(S.comp[t]=[]);
@@ -1081,8 +1328,8 @@ function renderMM(){
   $('mmMarcas').innerHTML=ML.map((m,i)=>`<span class="chip">${esc(m)}<button class="x" onclick="mmRm('m',${i})">×</button></span>`).join('');
   const OL=mv?getList('modelos:'+tv+'|'+mv):[];$('mmModelos').innerHTML=OL.map((m,i)=>`<span class="chip">${esc(m)}<button class="x" onclick="mmRm('o',${i})">×</button></span>`).join('')||'<span class="note">Sin modelos aún</span>';
 }
-function mmAdd(w){const t=$('mmTipo').value,m=$('mmMarca').value;const el=$(w==='m'?'mmAddM':'mmAddO');const v=el.value.trim();if(!v)return;if(w==='o'&&!m){toast('Agrega primero una marca');return}
-  const L=getList(w==='m'?'marcasTipo:'+t:'modelos:'+t+'|'+m);if(!L.some(x=>x.toLowerCase()===v.toLowerCase()))L.push(v);if(w==='m'&&!S.cat.marcas.includes(v))S.cat.marcas.push(v);el.value='';save();if(w==='m'){renderMM();$('mmMarca').value=v}renderMM()}
+function mmAdd(w){const t=$('mmTipo').value,m=$('mmMarca').value;const el=$(w==='m'?'mmAddM':'mmAddO');let v=el.value.trim();if(!v)return;if(w==='m')v=canon(v,getList('marcasTipo:'+t));if(w==='o'&&!m){toast('Agrega primero una marca');return}
+  const L=getList(w==='m'?'marcasTipo:'+t:'modelos:'+t+'|'+m);if(!L.some(x=>nkey(x)===nkey(v)))L.push(v);if(w==='m'&&!S.cat.marcas.includes(v))S.cat.marcas.push(v);el.value='';save();if(w==='m'){renderMM();$('mmMarca').value=v}renderMM()}
 function mmRm(w,i){const t=$('mmTipo').value,m=$('mmMarca').value;const L=getList(w==='m'?'marcasTipo:'+t:'modelos:'+t+'|'+m);if(!confirm('¿Quitar «'+L[i]+'» de la lista? Las unidades que ya lo usan lo conservan.'))return;L.splice(i,1);save();renderMM()}
 $('mmTipo').addEventListener('change',()=>{$('mmMarca').innerHTML='';renderMM()});$('mmMarca').addEventListener('change',renderMM);
 function openCfg(){fbPintaEstado();renderIns();fotosEstado();refreshFilters();renderCats();renderCpTpl();renderMM();$('mCfg').classList.add('on');document.body.style.overflow='hidden'}
@@ -1095,7 +1342,7 @@ function renderIns(){
   if(!insTipo||!(S.cat.tipos.includes(insTipo)||S.ins[insTipo]))insTipo=S.cat.tipos[0];
   if(!S.ins[insTipo])S.ins[insTipo]=[];
   $('insChips').innerHTML=S.cat.tipos.concat(Object.keys(S.ins).filter(k=>k.includes('|'))).map(t=>`<button class="achip${t===insTipo?' on':''}" data-t="${esc(t)}" onclick="insTipo=this.dataset.t;renderIns()">${icT(t.split('|')[0])} ${esc(t.replace(/\|/g,' · '))}<b>${(S.ins[t]||[]).length}</b></button>`).join('');
-  const L=S.ins[insTipo];$('insIcon').textContent=icT(insTipo.split('|')[0]);$('insTitle').textContent=insTipo.replace(/\|/g,' · ');
+  const L=S.ins[insTipo];$('insIcon').innerHTML=icT(insTipo.split('|')[0]);$('insTitle').textContent=insTipo.replace(/\|/g,' · ');
   const kp=insTipo.split('|');const nu=S.units.filter(u=>u.tipo===kp[0]&&(!kp[1]||u.marca===kp[1])&&(!kp[2]||u.modelo===kp[2])).length;$('insSub').textContent=L.length+' insumos en la plantilla · '+nu+' unidad'+(nu!==1?'es':'')+' registrada'+(nu!==1?'s':'');
   let h='',last=null;L.forEach((r,i)=>{if(r.cat!==last){h+=`<tr class="grp"><td colspan="9">${esc(r.cat||'Sin categoría')}</td></tr>`;last=r.cat}h+=insRowHTML(r,i,'data-ins="1"')+`<td><button class="x" onclick="insRm(${i})" title="Quitar">×</button></td></tr>`});
   $('insBody').innerHTML=h||'<tr><td colspan="9" class="empty">Sin insumos para este tipo. Agrega con «+ Agregar insumo».</td></tr>';
@@ -1232,8 +1479,8 @@ async function fotosEstado(){let txt='';try{const all=await fotoAll();const kb=a
   try{if(navigator.storage&&navigator.storage.persist){const p=await navigator.storage.persisted()||await navigator.storage.persist();txt+=p?' · almacenamiento protegido':''}}catch(e){}if($('fotoInfo'))$('fotoInfo').textContent=txt}
 /* ===================== EXPORTAR ===================== */
 function rowsExport(){
-  const U=S.units;const tecK=['hp','kw','rpm','motorMarca','motorModelo','motorSerie','cil','comb','trans','trac','litros','volt','fase','amp','motorElec','blowerMarca','blowerModelo','blowerTipo','cfm','psi','blowerTrans','tolva','panel','bateria','control','ejes','capTon','rodada','enganche','placas','llantas','seguro','capacidad','implementos'];
-  const tecL={hp:'HP',kw:'kW',rpm:'RPM',motorMarca:'Marca motor',motorModelo:'Modelo motor',motorSerie:'Serie motor',cil:'Cilindros',comb:'Combustible',trans:'Transmisión',trac:'Tracción',litros:'Aceite motor (L)',volt:'Voltaje',fase:'Fases',amp:'Amperaje',motorElec:'Marca motor eléctrico',blowerMarca:'Marca blower',blowerModelo:'Modelo blower',blowerTipo:'Tipo blower',cfm:'CFM',psi:'PSI',blowerTrans:'Transmisión blower',tolva:'Tolva (kg)',panel:'Panel (W)',bateria:'Batería',control:'Controlador',ejes:'Ejes',capTon:'Capacidad (ton)',rodada:'Rodada',enganche:'Enganche',placas:'Placas',color:'Color',llantas:'Llantas',seguro:'Venc. seguro',capacidad:'Capacidad',implementos:'Implementos'};
+  const U=S.units;const tecK=['hp','kw','rpm','motorMarca','motorModelo','motorSerie','cil','comb','trans','trac','litros','volt','fase','amp','motorElec','blowerMarca','blowerModelo','blowerTipo','cfm','psi','blowerTrans','tolva','panel','bateria','control','ejes','capTon','rodada','enganche','placas','llantas','seguro','capacidad','implementos','diam','gasto','carga','tipoBomba','accion','relacion','tiempos','arranque','pata','helice','eslora','material','capPers','matricula','motorPanga'];
+  const tecL={hp:'HP',kw:'kW',rpm:'RPM',motorMarca:'Marca motor',motorModelo:'Modelo motor',motorSerie:'Serie motor',cil:'Cilindros',comb:'Combustible',trans:'Transmisión',trac:'Tracción',litros:'Aceite motor (L)',volt:'Voltaje',fase:'Fases',amp:'Amperaje',motorElec:'Marca motor eléctrico',blowerMarca:'Marca blower',blowerModelo:'Modelo blower',blowerTipo:'Tipo blower',cfm:'CFM',psi:'PSI',blowerTrans:'Transmisión blower',tolva:'Tolva (kg)',panel:'Panel (W)',bateria:'Batería',control:'Controlador',ejes:'Ejes',capTon:'Capacidad (ton)',rodada:'Rodada',enganche:'Enganche',placas:'Placas',color:'Color',llantas:'Llantas',seguro:'Venc. seguro',capacidad:'Capacidad',implementos:'Implementos',diam:'Diámetro (pulg)',gasto:'Caudal',carga:'Carga (m)',tipoBomba:'Tipo de bomba',accion:'Accionamiento',relacion:'Relación cabezal',tiempos:'Tiempos',arranque:'Arranque',pata:'Largo de pata',helice:'Hélice',eslora:'Eslora (pies)',material:'Material',capPers:'Capacidad (personas)',matricula:'Matrícula',motorPanga:'Motor que usa'};
   const uni=U.map(u=>{const c=counts(u);const o={'Eco / ID':u.eco,'Tipo':u.tipo,'Marca':u.marca,'Modelo':u.modelo,'Año':u.anio,'Serie':u.serie,'Sitio':u.sitio,'Área':u.area,'Módulo':u.modulo,'Responsable':u.resp,'Estado':u.estado,'Color':u.color,'Medición':u.med==='h'?'Horas':u.med==='km'?'Km':'','Lectura':u.lectura===''?'':+u.lectura};tecK.forEach(k=>o[tecL[k]]=u.tec[k]??'');Object.assign(o,{'Fotos':(u.fotos||[]).length,'Componentes que faltan':c.fa,'Componentes dañados':c.da,'Insumos que hacen falta':c.fi,'Componentes revisados':c.rev+'/'+c.tot,'Fecha levantamiento':fmtD(u.fecha),'Observaciones':u.notas});return o});
   const ref=[],fal=[],svc=[],his=[];
   U.forEach(u=>{u.refs.forEach(r=>ref.push({'Eco / ID':u.eco,'Tipo':u.tipo,'Sitio':u.sitio,'Área':u.area,'¿Lleva o le falta?':r.est==='falta'?'Le hace falta':'Lleva','Categoría':r.cat,'Insumo / pieza':r.pieza,'Medida':r.medida,'Marca':r.marca,'No. de parte':r.parte,'Cantidad':r.cant===''?'':+r.cant,'Unidad':r.uni,'Nota':r.nota}));
@@ -1267,7 +1514,7 @@ $('impFile').addEventListener('change',e=>{const f=e.target.files[0];if(!f)retur
 /* ===================== FICHA ===================== */
 async function printFicha(u){
   readForm();u=cur;const fts=[];for(const id of (u.fotos||[]).slice(0,6)){const d=await fotoURL(id);if(d)fts.push(d)}const t=u.tec;const tecRows=Object.entries(t).filter(([k,v])=>v!=='');
-  const L={hp:'HP',kw:'kW',rpm:'RPM',motorMarca:'Marca motor',motorModelo:'Modelo motor',motorSerie:'Serie motor',cil:'Cilindros',comb:'Combustible',trans:'Transmisión',trac:'Tracción',litros:'Aceite motor (L)',volt:'Voltaje',fase:'Fases',amp:'Amperaje',motorElec:'Motor eléctrico',blowerMarca:'Marca blower',blowerModelo:'Modelo blower',blowerTipo:'Tipo blower',cfm:'CFM',psi:'PSI',blowerTrans:'Transmisión blower',tolva:'Tolva (kg)',panel:'Panel (W)',bateria:'Batería',control:'Controlador',ejes:'Ejes',capTon:'Capacidad (ton)',rodada:'Rodada',enganche:'Enganche',placas:'Placas',color:'Color',llantas:'Llantas',seguro:'Venc. seguro',capacidad:'Capacidad',implementos:'Implementos'};
+  const L={hp:'HP',kw:'kW',rpm:'RPM',motorMarca:'Marca motor',motorModelo:'Modelo motor',motorSerie:'Serie motor',cil:'Cilindros',comb:'Combustible',trans:'Transmisión',trac:'Tracción',litros:'Aceite motor (L)',volt:'Voltaje',fase:'Fases',amp:'Amperaje',motorElec:'Motor eléctrico',blowerMarca:'Marca blower',blowerModelo:'Modelo blower',blowerTipo:'Tipo blower',cfm:'CFM',psi:'PSI',blowerTrans:'Transmisión blower',tolva:'Tolva (kg)',panel:'Panel (W)',bateria:'Batería',control:'Controlador',ejes:'Ejes',capTon:'Capacidad (ton)',rodada:'Rodada',enganche:'Enganche',placas:'Placas',color:'Color',llantas:'Llantas',seguro:'Venc. seguro',capacidad:'Capacidad',implementos:'Implementos',diam:'Diámetro (pulg)',gasto:'Caudal',carga:'Carga (m)',tipoBomba:'Tipo de bomba',accion:'Accionamiento',relacion:'Relación cabezal',tiempos:'Tiempos',arranque:'Arranque',pata:'Largo de pata',helice:'Hélice',eslora:'Eslora (pies)',material:'Material',capPers:'Capacidad (personas)',matricula:'Matrícula',motorPanga:'Motor que usa'};
   const tb=(h,r)=>`<table><tr>${h.map(x=>`<th>${x}</th>`).join('')}</tr>${r.map(x=>`<tr>${x.map(y=>`<td>${esc(y)}</td>`).join('')}</tr>`).join('')||`<tr><td colspan="${h.length}">—</td></tr>`}</table>`;
   $('printArea').innerHTML=`<h1>Ficha de unidad ${esc(u.eco)} · ${esc(u.tipo)}</h1><div>Grupo Acuícola Santa Fe · Levantamiento ${fmtD(u.fecha)}</div>
   <h2>Datos generales</h2>${tb(['Marca','Modelo','Año','Color','Serie','Sitio','Área','Módulo','Responsable','Estado','Lectura'],[[u.marca,u.modelo,u.anio,u.color,u.serie,u.sitio,u.area,u.modulo,u.resp,u.estado,u.lectura?u.lectura+' '+u.med:'']])}
@@ -1288,24 +1535,35 @@ function fbParse(txt){if(!txt)return null;let o=null;try{o=JSON.parse(txt)}catch
 function fbCfgGuardada(){if(FB_FIJO)return FB_FIJO;try{return JSON.parse(localStorage.getItem('gasf-fb-cfg')||'null')}catch(e){return null}}
 function loadScript(src){return new Promise((res,rej)=>{const s=document.createElement('script');s.src=src;s.onload=res;s.onerror=()=>rej('No se pudo cargar '+src);document.head.appendChild(s)})}
 async function fbIniciar(cfg){
+  if(FB.starting||FB.on)return;FB.starting=true;FB.cfg=cfg;
   try{
     if(!window.firebase||!firebase.database){const V='10.12.2';await loadScript('https://www.gstatic.com/firebasejs/'+V+'/firebase-app-compat.js');await loadScript('https://www.gstatic.com/firebasejs/'+V+'/firebase-database-compat.js')}
     const app=firebase.apps&&firebase.apps.find(a=>a.name==='equipos')||firebase.initializeApp(cfg,'equipos');
-    FB.db=app.database();FB.on=true;FB.err='';fbPintaEstado();
-    FB.db.ref('.info/connected').on('value',sn=>{FB.con=!!sn.val();fbPintaEstado();if(FB.con&&FB.ready)fbFlush()});
-    const sn=await FB.db.ref(FB_PATH+'/estado').once('value');const R=fbLeer(sn.val());
-    if(R){FB.lastRev=R._rev;fbAdoptar(R,fbDirty())}else{save()}
-    FB.ready=true;fbPintaEstado();
-    FB.db.ref(FB_PATH+'/estado').on('value',s2=>{const R2=fbLeer(s2.val());if(!R2||R2._dev===FB.dev)return;if(R2._rev&&R2._rev===FB.lastRev)return;FB.lastRev=R2._rev;fbAdoptar(R2,!!FB.pushT||fbDirty());toast('☁️ Actualizado desde otro equipo')});
+    FB.db=app.database();FB.on=true;FB.err='';FB.starting=false;fbPintaEstado();
+    FB.db.ref('.info/connected').on('value',sn=>{const was=FB.con;FB.con=!!sn.val();fbPintaEstado();if(FB.con&&!was&&FB.ready)fbReconciliar()});
+    const sn=await FB.db.ref(FB_PATH+'/estado').once('value');const R=fbLeer(sn.val());   /* sin internet espera aquí; la app sigue trabajando local */
+    if(R){FB.lastRev=R._rev;fbAdoptar(R,fbDirty())}
+    FB.ready=true;if(!R||fbDirty())fbPushSoon(0);fbPintaEstado();
+    FB.db.ref(FB_PATH+'/estado').on('value',s2=>{try{const R2=fbLeer(s2.val());if(!R2||R2._dev===FB.dev)return;if(R2._rev&&R2._rev===FB.lastRev)return;FB.lastRev=R2._rev;fbAdoptar(R2,!!FB.pushT||fbDirty());toast('☁️ Actualizado desde otro equipo')}catch(e){console.warn(e)}});
     fbSubirFotosPendientes();
-  }catch(e){FB.on=false;FB.err=String(e&&e.message||e);fbPintaEstado();toast('Firebase: '+FB.err)}
+  }catch(e){FB.on=false;FB.db=null;FB.starting=false;FB.err=String(e&&e.message||e);fbPintaEstado();fbProgramarReintento()}
 }
+/* si Firebase no cargó (sin internet al abrir), reintenta solo cuando vuelve la señal */
+function fbProgramarReintento(){clearTimeout(FB.retryT);FB.retryT=setTimeout(()=>{if(!FB.on&&FB.cfg&&navigator.onLine!==false)fbIniciar(FB.cfg);else if(!FB.on)fbProgramarReintento()},20000)}
+addEventListener('online',()=>{if(!FB.on&&FB.cfg){FB.err='';fbIniciar(FB.cfg)}fbPintaEstado()});
+addEventListener('offline',()=>fbPintaEstado());
+/* al volver la conexión: junta lo de la nube con lo capturado sin señal y sube */
+let fbRecT=null;
+function fbReconciliar(){clearTimeout(fbRecT);fbRecT=setTimeout(async()=>{if(!FB.on||!FB.db||!FB.ready)return;
+  try{const sn=await FB.db.ref(FB_PATH+'/estado').once('value');const R=fbLeer(sn.val());
+    if(R){FB.lastRev=R._rev;if(R._dev!==FB.dev||fbDirty())fbAdoptar(R,fbDirty())}
+    if(fbDirty()||!R)fbPushSoon(0);fbSubirFotosPendientes()}catch(e){console.warn(e)}},800)}
 function fbLeer(v){if(!v||!v.json)return null;try{const o=JSON.parse(v.json);o._dev=v.dev||'';o._rev=v.rev||'';return o}catch(e){return null}}
 function fbDirty(){try{return localStorage.getItem('gasf-fb-dirty')==='1'}catch(e){return false}}
 function fbSetDirty(v){try{localStorage.setItem('gasf-fb-dirty',v?'1':'0')}catch(e){}}
 /* junta lo del otro equipo: gana el más reciente, pero no se pierden unidades nuevas de ninguno de los dos */
 function fbAdoptar(R,preferLocal){
-  delete R._dev;delete R._rev;const L=S;
+  delete R._dev;delete R._rev;const vR=+R.v||0;const L=S;
   const del=[...new Set([...(R.del||[]),...(L.del||[])])];
   const units=(R.units||[]).filter(u=>!del.includes(u.id));let cambiaLocal=false;
   (L.units||[]).forEach(u=>{if(del.includes(u.id))return;const k=units.findIndex(x=>x.id===u.id);
@@ -1315,12 +1573,12 @@ function fbAdoptar(R,preferLocal){
   S={...base,units,del};migrate();
   try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}
   refreshFilters();renderCats();renderAll();if(editando)cur=keepCur;fbPintaEstado();
-  if(cambiaLocal||preferLocal||del.length!==(R.del||[]).length)fbPushSoon(0);
+  if(cambiaLocal||preferLocal||S.v>vR||del.length!==(R.del||[]).length){fbSetDirty(true);fbPushSoon(0)}
 }
-function fbPushSoon(ms){if(!FB.on||!FB.db)return;clearTimeout(FB.pushT);FB.pushT=setTimeout(fbPush,ms==null?1500:ms)}
+function fbPushSoon(ms){if(!FB.on||!FB.db||!FB.ready)return;clearTimeout(FB.pushT);FB.pushT=setTimeout(fbPush,ms==null?1500:ms)}
 function fbFlush(){if(FB.pushT){clearTimeout(FB.pushT);fbPush()}}
-function fbPush(){FB.pushT=null;if(!FB.on||!FB.db)return;const o={...S};const n0=FB.nSave;const rev=FB.dev+'-'+Date.now().toString(36);
-  FB.db.ref(FB_PATH+'/estado').set({json:JSON.stringify(o),ts:S.ts||Date.now(),rev,dev:FB.dev,unidades:S.units.length,actualizado:new Date().toISOString()}).then(()=>{FB.ult=Date.now();if(FB.nSave===n0)fbSetDirty(false);fbPintaEstado()}).catch(e=>{FB.err=String(e&&e.message||e);fbPintaEstado()})}
+function fbPush(){FB.pushT=null;if(!FB.on||!FB.db||!FB.ready)return;if(!FB.con){fbPintaEstado();return}const o={...S};const n0=FB.nSave;const rev=FB.dev+'-'+Date.now().toString(36);
+  FB.lastOwnRev=rev;FB.db.ref(FB_PATH+'/estado').set({json:JSON.stringify(o),ts:S.ts||Date.now(),rev,dev:FB.dev,unidades:S.units.length,actualizado:new Date().toISOString()}).then(()=>{FB.ult=Date.now();FB.errPush='';if(FB.nSave===n0)fbSetDirty(false);fbPintaEstado()}).catch(e=>{FB.errPush=String(e&&e.message||e);fbPintaEstado()})}
 function fbFotoUp(rec){if(!FB.on||!FB.db||!rec||!rec.id)return;const u={};u['fotos/'+rec.id]={unit:rec.unit||'',data:rec.data,fecha:rec.fecha||'',nombre:rec.nombre||''};u['fotosIdx/'+rec.id]=true;FB.db.ref(FB_PATH).update(u).catch(()=>{})}
 function fbFotoDel(id){if(!FB.on||!FB.db)return;const u={};u['fotos/'+id]=null;u['fotosIdx/'+id]=null;FB.db.ref(FB_PATH).update(u).catch(()=>{})}
 async function fbFotoGet(id){if(!FB.on||!FB.db)return null;try{const sn=await FB.db.ref(FB_PATH+'/fotos/'+id).once('value');return sn.val()}catch(e){return null}}
@@ -1328,12 +1586,16 @@ async function fbSubirFotosPendientes(){if(!FB.on||!FB.db)return 0;let n0=0;try{
   const usadas=new Set();S.units.forEach(u=>(u.fotos||[]).forEach(id=>usadas.add(id)));
   for(const r of all){if(usadas.has(r.id)&&!idx[r.id]){fbFotoUp(r);n0++}}}catch(e){}if(n0)toast('Subiendo '+n0+' foto'+(n0>1?'s':'')+' a Firebase…');return n0}
 function fbPintaEstado(){const el=$('fbEstado'),lb=$('savedLbl'),cd=$('fbCard');const hora=t=>new Date(t).toLocaleTimeString('es-MX',{hour:'2-digit',minute:'2-digit'});
+  const pend=fbDirty();const sinRed=navigator.onLine===false||(FB.on&&!FB.con);
   let t='Sin conectar: todo se guarda solo en este equipo.',c='';
-  if(FB.err){t='⚠ No se pudo conectar: '+FB.err;c='warn'}
-  else if(FB.on&&!FB.con){t='Conectado a Firebase, pero sin internet ahora. Se guarda aquí y se sube al volver la señal.';c='warn'}
-  else if(FB.on){t='☁️ Conectado · '+S.units.length+' unidades sincronizadas'+(FB.ult?' · última subida '+hora(FB.ult):'');c='ok'}
+  if(!FB.on&&FB.cfg&&sinRed){t='Sin internet: todo se guarda en este equipo y se sube solo al volver la señal.';c='warn'}
+  else if(FB.err&&!FB.on){t='⚠ No se pudo conectar ('+FB.err+'). Se reintenta solo; mientras, todo se guarda aquí.';c='warn'}
+  else if(FB.on&&!FB.con){t='Sin señal ahora. Se guarda aquí y se sube solo al volver la conexión.'+(pend?' Hay cambios pendientes de subir.':'');c='warn'}
+  else if(FB.on&&!FB.ready){t='Conectando y juntando datos…';c=''}
+  else if(FB.errPush){t='⚠ Firebase no aceptó la subida ('+FB.errPush+'). Revisa las reglas de la base de datos; todo sigue guardado aquí.';c='warn'}
+  else if(FB.on){t='☁️ Conectado · '+S.units.length+' unidades sincronizadas'+(FB.ult?' · última subida '+hora(FB.ult):'')+(pend?' · subiendo cambios…':'');c='ok'}
   if(el){el.textContent=t;el.className='fbst '+c}if(cd)cd.classList.toggle('con',FB.on);
-  if(lb&&FB.on)lb.textContent=FB.con?'☁️ Sincronizado'+(FB.ult?' '+hora(FB.ult):''):'Sin señal · guardado aquí'}
+  if(lb&&(FB.on||FB.cfg)){lb.textContent=(!FB.on&&FB.err)?('📴 Sin conexión · guardado aquí'+(pend?' (pendiente de subir)':'')):sinRed?('📴 Sin señal · guardado aquí'+(pend?' (pendiente de subir)':'')):FB.errPush?'⚠ No se pudo subir':!FB.ready?'☁️ Conectando…':pend?'☁️ Subiendo…':'☁️ Sincronizado'+(FB.ult?' '+hora(FB.ult):'')}}
 function fbConectarDesdeForm(){const cfg=fbParse($('fbCfg').value.trim());if(!cfg){toast('No reconozco el config: debe traer apiKey y projectId');return}
   try{localStorage.setItem('gasf-fb-cfg',JSON.stringify(cfg))}catch(e){}toast('Conectando a '+cfg.projectId+'…');fbIniciar(cfg)}
 function fbSubirTodo(){if(!FB.on){toast('Primero conecta Firebase');return}fbPush();fbSubirFotosPendientes().then(n0=>toast('Datos subidos'+(n0?' · '+n0+' fotos en camino':'')))}
@@ -1348,7 +1610,9 @@ function renderNow(){for(const id in LAZY){dirtySec.delete(id);LAZY[id]()}}
 const secIO=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&dirtySec.has(e.target.id)){dirtySec.delete(e.target.id);LAZY[e.target.id]()}}),{rootMargin:'300px 0px'});
 Object.keys(LAZY).forEach(id=>secIO.observe($(id)));
 refreshFilters();renderCats();renderNow();newUnit();window.scrollTo(0,0);spy();
-{const c=fbCfgGuardada();if(c)fbIniciar(c)}
+{const c=fbCfgGuardada();if(c){FB.cfg=c;fbIniciar(c)}}
+/* modo sin internet: guarda la página y librerías en el teléfono (requiere sw.js junto al index) */
+try{if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol))navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
 </script>
 </body>
 </html>
