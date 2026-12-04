@@ -448,7 +448,7 @@ tr.det>td{padding:0!important;background:var(--bg2)!important}
       <div class="pk-t">Área</div><div class="pk-grid area" id="pk-area"></div>
       <div class="grp-t">Datos de la unidad</div>
       <div class="fgrid">
-        <label class="f">Tipo de unidad<span id="w-tipo"></span></label>
+        <label class="f">Tipo de unidad <span style="text-transform:none;font-weight:600;letter-spacing:0">(si te equivocaste, cámbialo aquí)</span><span id="w-tipo"></span></label>
         <label class="f">Estado<span id="w-estado"></span></label>
         <label class="f">Color<span id="w-color"></span></label>
         <label class="f">No. económico / ID<input id="f-eco" placeholder="Ej. TR-001"></label>
@@ -663,7 +663,8 @@ const TIPOS={
  'Báscula':{med:'',g:[],pre:'BA'},
  'Filtro de arena':{med:'',g:['bomba'],pre:'FA'},
  'Lámpara UV':{med:'h',g:['electrico'],pre:'UV'},
- 'Oxímetro / multiparámetro':{med:'',g:[],pre:'OX'}
+ 'Oxímetro / multiparámetro':{med:'',g:[],pre:'OX'},
+ 'Revolvedora':{med:'h',g:['motor'],pre:'RV'}
 };
 const ALLG=['motor','electrico','blower','solar','remolque','vehiculo','panga','marino','bomba'];
 const CAT0={
@@ -698,6 +699,7 @@ try{FB.dev=localStorage.getItem('gasf-dev')||('d'+Math.random().toString(36).sli
 try{S=JSON.parse(localStorage.getItem(LS))}catch(e){S=null}
 
 const INS0={
+ 'Revolvedora':[['Lubricantes','Aceite de motor','SAE 10W-30','','L'],['Filtros','Filtro de aire primario','',1,'pza'],['Bujías','Bujía','',1,'pza'],['Bandas','Banda','',1,'pza'],['Lubricantes','Grasa','Grasa multiusos EP2 (litio)','','kg'],['Valeros / rodamientos','Chumacera','',2,'pza'],['Llantas','Llanta','',2,'pza']],
  'Bomba de cárcamo':[['Filtros','Filtro de aceite','',1,'pza'],['Filtros','Filtro de aire primario','',1,'pza'],['Filtros','Filtro de combustible','',1,'pza'],['Filtros','Filtro separador de agua','',1,'pza'],['Lubricantes','Aceite de motor','SAE 15W-40 (motor diésel)','','L'],['Lubricantes','Aceite de cabezal / reductor','Engranes 80W-90 GL-5','','L'],['Lubricantes','Grasa','Grasa multiusos EP2 (litio)','','kg'],['Lubricantes','Refrigerante','Anticongelante 50/50','','L'],['Bandas','Banda alternador / ventilador','',1,'pza'],['Repuestos','Estopero / empaque','',1,'juego'],['Valeros / rodamientos','Chumacera','',2,'pza'],['Eléctrico','Batería','',1,'pza']],
  'Motobomba':[['Lubricantes','Aceite de motor','SAE 10W-30','','L'],['Filtros','Filtro de aire primario','',1,'pza'],['Bujías','Bujía','',1,'pza'],['Repuestos','Sello mecánico','',1,'pza'],['Repuestos','Impulsor','',1,'pza'],['Repuestos','Manguera','','','m']],
  'Bomba sumergible':[['Repuestos','Sello mecánico','',1,'pza'],['Repuestos','Impulsor','',1,'pza'],['Eléctrico','Cable','','','m']],
@@ -773,7 +775,8 @@ const MT0={
  'Báscula':['Torrey','Rhino','Ohaus','Mettler Toledo','Revuelta'],
  'Filtro de arena':['Pentair','Hayward','Jacuzzi','Hechizo / fabricación local'],
  'Lámpara UV':['Emperor Aquatics','Pentair','Aqua Ultraviolet','Trojan'],
- 'Oxímetro / multiparámetro':['YSI','Hanna Instruments','Hach','In-Situ']
+ 'Oxímetro / multiparámetro':['YSI','Hanna Instruments','Hach','In-Situ'],
+ 'Revolvedora':['Hechizo / fabricación local','Mipsa','Cipsa','Joper','Truper']
 };
 const MOD0={
  'Tractor|John Deere':['5045E','5055E','5065E','5075E','5090E','5715','6110J','6125J','6155J','6403','6603','7515'],
@@ -844,6 +847,7 @@ function getList(cat){if(!cat.includes(':'))return S.cat[cat]||(S.cat[cat]=[]);c
 function catLabel(cat){if(cat.startsWith('medidas:'))return 'Medidas de '+cat.slice(8);if(cat.startsWith('marcasTipo:'))return 'Marcas de '+cat.slice(11);if(cat.startsWith('modelos:')){const [t,m]=cat.slice(8).split('|');return 'Modelos '+m+' ('+t+')'}return CATLBL[cat]||cat}
 
 const COMP0={
+ 'Revolvedora':[['Olla','Olla / tambor'],['Olla','Aspas internas'],['Olla','Corona / engrane de la olla'],['Olla','Piñón'],['Olla','Volante de volteo'],['Olla','Seguro / trinquete de volteo'],['Olla','Baleros / chumaceras del tambor'],['Motor','Motor (gasolina o eléctrico)'],['Motor','Tanque de gasolina'],['Motor','Arranque / switch'],['Transmisión','Bandas y poleas'],['Transmisión','Guarda de bandas'],['Chasis','Bastidor / patas'],['Chasis','Llantas'],['Chasis','Lanza / enganche'],['Seguridad','Cubierta del motor']],
  'Bomba de cárcamo':[['Motor','Motor diésel / eléctrico'],['Motor','Batería'],['Motor','Alternador'],['Motor','Marcha'],['Motor','Radiador'],['Motor','Tanque de combustible'],['Motor','Tablero / horómetro'],['Transmisión','Cardán / flecha de mando'],['Transmisión','Cabezal de engranes en ángulo'],['Transmisión','Guarda del cardán'],['Bomba','Columna'],['Bomba','Flecha interior'],['Bomba','Propela / impulsor'],['Bomba','Campana de succión'],['Bomba','Chumaceras / bujes'],['Bomba','Estopero / empaque'],['Descarga','Tubo de descarga'],['Descarga','Válvula / compuerta'],['Descarga','Manómetro'],['Cárcamo','Rejilla / malla de succión'],['Cárcamo','Base / anclaje']],
  'Motobomba':[['Motor','Motor'],['Motor','Tanque de gasolina'],['Motor','Arranque (cuerda)'],['Motor','Filtro de aire'],['Motor','Bujía'],['Bomba','Cuerpo / voluta'],['Bomba','Impulsor'],['Bomba','Sello mecánico'],['Bomba','Tapón de cebado'],['Bomba','Coples de succión y descarga'],['Accesorios','Manguera de succión'],['Accesorios','Manguera de descarga'],['Accesorios','Pichancha / colador'],['Accesorios','Bastidor / marco']],
  'Bomba sumergible':[['Equipo','Motor sumergible'],['Equipo','Impulsor'],['Equipo','Sello mecánico'],['Equipo','Rejilla / base'],['Equipo','Asa / cadena de izaje'],['Eléctrico','Cable sumergible'],['Eléctrico','Flotador / nivel'],['Eléctrico','Arrancador / tablero'],['Descarga','Manguera / tubo de descarga'],['Descarga','Válvula check']],
@@ -926,6 +930,7 @@ const ICONS={
 'Excavadora':`<rect x="6" y="45" width="40" height="12" rx="6" fill="${ICD}"/><circle cx="12" cy="51" r="3" fill="${G}"/><circle cx="20" cy="51" r="2" fill="${G}"/><circle cx="27" cy="51" r="2" fill="${G}"/><circle cx="34" cy="51" r="2" fill="${G}"/><circle cx="40" cy="51" r="3" fill="${G}"/><rect x="9" y="31" width="34" height="13" rx="2" fill="#E8B22E"/><rect x="11" y="20" width="12" height="12" rx="1.5" fill="#E8B22E"/><rect x="13" y="22" width="8" height="8" fill="${GL}"/><rect x="6" y="33" width="5" height="9" fill="${G}"/><path d="M38 33L50 9L57 30" stroke="#C9931B" stroke-width="4" fill="none" stroke-linejoin="round"/><path d="M53 29l9 2-1 9-9-3z" fill="${ICD}"/>`,
 'Panga':`${water(46)}<path d="M3 26l55 9-5 12H13z" fill="#F4F6F9" stroke="${G}" stroke-width="1.4"/><path d="M7 31.5l50 8.5" stroke="#2E7FB8" stroke-width="2.6"/><rect x="24" y="31" width="3" height="5" fill="#8B5A2B"/><rect x="36" y="33" width="3" height="5" fill="#8B5A2B"/><rect x="55" y="25" width="6" height="8" rx="1.5" fill="${ICD}"/><rect x="57" y="33" width="2.5" height="13" fill="${G}"/>`,
 'Motor marino':`<rect x="20" y="5" width="23" height="21" rx="7" fill="${ICD}"/><path d="M22 15h19" stroke="#3B6EA5" stroke-width="3"/><rect x="27" y="26" width="9" height="20" fill="${G}"/><rect x="37" y="24" width="7" height="12" rx="1" fill="#5A6672"/><path d="M8 18l13 3" stroke="${ICD}" stroke-width="3.2" stroke-linecap="round"/><path d="M24 46h17l2 4-4 4H25z" fill="${G}"/><path d="M27 54l-3 5h6z" fill="${G}"/><ellipse cx="46" cy="48" rx="2.5" ry="7" fill="#2E7FB8"/><ellipse cx="46" cy="51" rx="2.5" ry="5" fill="#1F5C87" transform="rotate(35 46 51)"/>`,
+'Revolvedora':`<path d="M8 47h44" stroke="${ICD}" stroke-width="3.2" stroke-linecap="round"/><path d="M11 47l-3 11" stroke="${ICD}" stroke-width="3" stroke-linecap="round"/><path d="M30 47V36" stroke="${ICD}" stroke-width="3.2"/>${wheel(45,52,7,L)}<g transform="rotate(-35 32 24)"><path d="M12 12h28l10 7v10l-10 7H12z" fill="#2C4F7C"/><path d="M40 12l10 7v10l-10 7z" fill="#1E3A5F"/><ellipse cx="50" cy="24" rx="2.2" ry="5" fill="#0F2238"/><rect x="17" y="10" width="4.5" height="28" rx="1.5" fill="#8B5A2B"/><path d="M19.2 11v26" stroke="#5E3B1A" stroke-width="1" stroke-dasharray="1.5 1.5"/></g><circle cx="14" cy="34" r="8.5" fill="none" stroke="${ICD}" stroke-width="2.4"/><path d="M14 25.5v17M5.5 34h17" stroke="${ICD}" stroke-width="1.6"/><circle cx="14" cy="34" r="2.2" fill="${ICD}"/>`,
 'Otro':`<circle cx="32" cy="32" r="22" fill="none" stroke="${G}" stroke-width="2.5" stroke-dasharray="4 4"/><path d="M32 22v20M22 32h20" stroke="${G}" stroke-width="4" stroke-linecap="round"/>`
 };
 function iconSVG(t){const b=ICONS[t];return b?`<svg viewBox="0 0 64 64" class="ti" aria-hidden="true">${b}</svg>`:null}
@@ -957,7 +962,7 @@ const ALIAS={jhondeere:'John Deere',jhonderre:'John Deere',johnderre:'John Deere
  newholand:'New Holland',nweholland:'New Holland',masseyfergunson:'Massey Ferguson',maseyferguson:'Massey Ferguson',masseyfergusson:'Massey Ferguson',maseyfergunson:'Massey Ferguson',masyferguson:'Massey Ferguson',masseyfergson:'Massey Ferguson',mf:'Massey Ferguson',
  caterpilar:'Caterpillar',cat:'Caterpillar',kubotta:'Kubota',italica:'Italika',yamah:'Yamaha',susuki:'Suzuki',mercuri:'Mercury',
  retroescavadora:'Retroexcavadora',retroexcavadora:'Retroexcavadora',retro:'Retroexcavadora',escavadora:'Excavadora',excavadora:'Excavadora',
- unidaddepotencia:'Unidad de potencia',unidadpotencia:'Unidad de potencia',pangas:'Panga',lancha:'Panga',motormarino:'Motor marino',motorfueradeborda:'Motor marino',fueradeborda:'Motor marino'};
+ unidaddepotencia:'Unidad de potencia',revolvedora:'Revolvedora',revolvedoras:'Revolvedora',mezcladora:'Revolvedora',revolvedoradeconcreto:'Revolvedora',unidadpotencia:'Unidad de potencia',pangas:'Panga',lancha:'Panga',motormarino:'Motor marino',motorfueradeborda:'Motor marino',fueradeborda:'Motor marino'};
 let CANON=null;
 function canonBase(){if(CANON)return CANON;CANON={};const add=v=>{const k=nkey(v);if(k&&!CANON[k])CANON[k]=v};
   Object.values(MT0).flat().forEach(add);CAT0.marcas.forEach(add);CAT0.marcasMotor.forEach(add);CAT0.motoresElec.forEach(add);CAT0.marcasPieza.forEach(add);Object.keys(TIPOS).forEach(add);return CANON}
@@ -1021,6 +1026,11 @@ function migrate(){
       for(const k in MOD0)if(k.startsWith(t+'|')){const M=getList('modelos:'+k);MOD0[k].forEach(m=>{if(!M.includes(m))M.push(m)})}});
     PIEZAS_EXTRA3.forEach(x=>{if(!S.cat.piezas.includes(x))S.cat.piezas.push(x)});
     S.v=12;}
+  if(S.v<13){const t='Revolvedora';if(!S.cat.tipos.some(x=>nkey(x)===nkey(t)))S.cat.tipos.push(t);
+    if(!S.comp[t]||!S.comp[t].length)S.comp[t]=COMP0[t].map(r=>({g:r[0],nombre:r[1]}));
+    if(!S.ins[t]||!S.ins[t].length)S.ins[t]=INS0[t].map(insFromRow);
+    const L=getList('marcasTipo:'+t);MT0[t].forEach(m=>{if(!L.some(x=>nkey(x)===nkey(m)))L.push(m)});
+    S.v=13;}
   S.units=S.units.filter(u=>u&&typeof u==='object');
   const LEG={'Operando':'Activo','Operando con detalles':'Activo','En taller':'En mantenimiento','En servicio':'En mantenimiento','Fuera de servicio':'Inactivo','Baja / chatarra':'Baja'};
   S.units.forEach(u=>{if(LEG[u.estado])u.estado=LEG[u.estado];if(!Array.isArray(u.comp)){u.comp=[];(Array.isArray(u.fal)?u.fal:[]).forEach(f=>{if(f&&f.item&&f.est!=='Resuelto')u.comp.push({g:'Otros',nombre:f.item,est:'falta',nota:f.nota||''})})}
@@ -1106,11 +1116,19 @@ function applyGroups(){
 function nextEco(t){const p=TIPOS[t]?TIPOS[t].pre:(t||'EQ').normalize('NFD').replace(/[^A-Za-z]/g,'').slice(0,3).toUpperCase();let mx=0;S.units.forEach(u=>{const m=(u.eco||'').match(new RegExp('^'+p+'-(\\d+)$'));if(m)mx=Math.max(mx,+m[1])});return p+'-'+String(mx+1).padStart(3,'0')}
 function onTipo(){
   const t=$('f-tipo').value;if(t==='__add__')return;
-  readMM();cur.tipo=t;buildMM();applyGroups();setTitle();
+  const prev=cur.tipo;readMM();cur.tipo=t;
+  if(cur.id&&prev&&t&&prev!==t){setTimeout(()=>cambiarTipoComp(prev,t),50)}buildMM();applyGroups();setTitle();
   if(t&&!cur.id&&!$('f-eco').value)$('f-eco').value=nextEco(t);
   if(TIPOS[t]&&!cur.id){$('f-med').value=TIPOS[t].med;cur.med=TIPOS[t].med;lectLbl()}
   if(t&&!cur.id&&!cur.comp.length)loadComp(false);
 }
+/* al corregir el tipo de una unidad ya registrada: ofrecer cambiar su lista de componentes */
+function cambiarTipoComp(prev,t){
+  if(!(S.comp[t]||[]).length){toast('Tipo cambiado a '+t);return}
+  uiAsk('¿Cambiar la lista de componentes?','Esta unidad estaba como «'+prev+'» y ahora es «'+t+'». Puedo poner la lista de componentes de '+t+'. Lo que anotaste a mano y lo que ya marcaste en componentes con el mismo nombre se conserva.',[{t:'Dejar como está'},{t:'Cambiar lista',c:'ok'}]).then(r=>{if(r!==1)return;
+    const old=cur.comp||[];const nueva=S.comp[t].map(x=>{const o=old.find(c=>nkey(c.nombre)===nkey(x.nombre));return {g:x.g,nombre:x.nombre,est:o?o.est:'',nota:o?o.nota:''}});
+    old.forEach(c=>{if(c.g==='Agregado a mano'&&!nueva.some(x=>nkey(x.nombre)===nkey(c.nombre)))nueva.unshift(c)});
+    cur.comp=nueva;renderComp();toast('Lista de componentes de '+t+' cargada · toca Guardar unidad')})}
 function readMM(){['marca','modelo','anio'].forEach(k=>{const el=$('f-'+k);if(el&&el.value!=='__add__'&&!el.disabled)cur[k]=el.value})}
 function buildMM(){
   const t=$('f-tipo').value;
