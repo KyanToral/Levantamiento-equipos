@@ -1,0 +1,1354 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Levantamiento de Equipos y Unidades · Grupo Acuícola Santa Fe</title>
+<script>try{var t=localStorage.getItem('gasf-theme');if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<style>
+:root{
+  --bg:#F4F6F9;--bg-grad:#F4F6F9;--card:#FFFFFF;--bg2:#EEF2F7;--border:#D8E3EE;--input:#FFFFFF;--panel:#FFFFFF;
+  --alt:#FBFCFE;--hover:#F0F7FF;--track:#D8E3EE;--text:#1C2B3A;--muted:#6B859E;--title:#1F4E79;
+  --th-bg:#1F4E79;--th-tx:#C8E0F4;--hdr:linear-gradient(120deg,#1F4E79,#2471A3 55%,#1A3F63);--hdr-tx:#fff;
+  --teal:#007A68;--teal2:#00C9A7;--blue:#1A6EA8;--amber:#D97B1A;--red:#C0303B;
+  --ok-bg:rgba(0,122,104,.1);--ok-tx:#005A4D;--warn-bg:rgba(217,123,26,.1);--warn-tx:#9A5610;--bad-bg:rgba(192,48,59,.1);--bad-tx:#8B1E27;
+  --info-bg:#DEEAF1;--info-tx:#1F4E79;
+  --shadow:0 2px 10px rgba(31,78,121,.07);--radius:12px;--blur:none;
+  --btn:#1F4E79;--btn-tx:#fff;--chip:#EEF2F7;
+}
+html[data-theme="navy"]{
+  --bg:#0B1A2C;--bg-grad:linear-gradient(180deg,#0D1F35,#0A1726);--card:#11253B;--bg2:#17304C;--border:#24415F;--input:#0E2036;--panel:#132A44;
+  --alt:#142B44;--hover:#1A3556;--track:#1E3854;--text:#E6EEF6;--muted:#8FA9C2;--title:#F4F8FC;
+  --th-bg:#0E2A47;--th-tx:#C8E0F4;--hdr:linear-gradient(120deg,#0E2A47,#123A5E 55%,#0A1F35);
+  --teal:#1FBF9C;--teal2:#4FE0BF;--blue:#5DA9E9;--amber:#F4B66A;--red:#F48B94;
+  --ok-bg:rgba(0,201,167,.14);--ok-tx:#4FE0BF;--warn-bg:rgba(242,164,74,.15);--warn-tx:#F4B66A;--bad-bg:rgba(240,90,102,.15);--bad-tx:#F48B94;
+  --info-bg:rgba(93,169,233,.14);--info-tx:#9CCBF2;
+  --shadow:0 4px 16px rgba(0,0,0,.25);--btn:#5DA9E9;--btn-tx:#0B1A2C;--chip:#17304C;
+}
+html[data-theme="arena"]{
+  --bg:#E9DCCB;--bg-grad:radial-gradient(1200px 700px at 10% 0%,#F4EEE6,transparent 60%),radial-gradient(900px 600px at 90% 20%,#C9A982,transparent 60%),radial-gradient(900px 700px at 50% 100%,#8B6A4A55,transparent 60%),#E9DCCB;
+  --card:rgba(255,255,255,.34);--bg2:rgba(255,255,255,.52);--border:rgba(255,255,255,.62);--input:rgba(255,255,255,.70);--panel:rgba(255,255,255,.80);
+  --alt:rgba(255,255,255,.14);--hover:rgba(255,255,255,.45);--track:rgba(60,45,30,.12);--text:#17181A;--muted:#7D776F;--title:#17181A;
+  --th-bg:rgba(255,255,255,.55);--th-tx:#55524E;--hdr:rgba(255,255,255,.38);--hdr-tx:#17181A;
+  --teal:#2E9C83;--teal2:#56C2A6;--blue:#3B7BE0;--amber:#E8603C;--red:#B23A1C;
+  --ok-bg:rgba(46,156,131,.14);--ok-tx:#1F7A65;--warn-bg:rgba(242,179,61,.20);--warn-tx:#8A5A06;--bad-bg:rgba(232,96,60,.15);--bad-tx:#B23A1C;
+  --info-bg:rgba(255,255,255,.55);--info-tx:#17181A;
+  --shadow:0 18px 40px rgba(70,45,20,.16),inset 0 1px 0 rgba(255,255,255,.75);--radius:22px;--blur:blur(14px) saturate(150%);
+  --btn:#1C1C1E;--btn-tx:#fff;--chip:rgba(255,255,255,.55);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Inter,Arial,sans-serif;font-size:14px;color:var(--text);background:var(--bg-grad);background-attachment:fixed;padding-bottom:110px;min-height:100vh}
+h1,h2,h3{font-family:'Barlow Condensed',Inter,sans-serif;letter-spacing:.3px;margin:0;color:var(--title)}
+button{font-family:inherit}
+.blob{position:fixed;border-radius:50%;filter:blur(55px);opacity:.2;pointer-events:none;z-index:0;will-change:transform;transform:translateZ(0)}
+html[data-theme="navy"] .blob{opacity:.16}
+.b1{width:420px;height:420px;background:#00C9A7;top:120px;left:-120px}.b2{width:380px;height:380px;background:#2471A3;top:520px;right:-100px}.b3{width:340px;height:340px;background:#D97B1A;bottom:-60px;left:40%}
+html[data-theme="arena"] .b1{background:#7A5634}html[data-theme="arena"] .b2{background:#F7EFE4;opacity:.5}html[data-theme="arena"] .b3{background:#56C2A6}
+header{position:relative;z-index:2;background:var(--hdr);color:var(--hdr-tx);padding:18px 26px;display:flex;align-items:center;gap:18px;flex-wrap:wrap;box-shadow:0 4px 18px rgba(0,0,0,.12)}
+html[data-theme="arena"] header{margin:14px 16px 0;border-radius:999px;backdrop-filter:var(--blur);-webkit-backdrop-filter:var(--blur);border:1px solid var(--border);padding:12px 22px}
+header h1{color:var(--hdr-tx);font-size:28px;line-height:1}
+header .sub{font-size:12.5px;opacity:.82;margin-top:4px}
+.hdr-right{margin-left:auto;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.saved{font-size:12px;opacity:.85}
+.theme{display:flex;background:rgba(8,22,40,.35);border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:3px}
+.theme button{background:none;border:0;color:#fff;font-weight:700;font-size:13px;padding:6px 14px;border-radius:999px;cursor:pointer}
+.theme button.on{background:#fff;color:#1F4E79}
+html[data-theme="arena"] .theme{background:rgba(255,255,255,.4);border-color:rgba(255,255,255,.7)}
+html[data-theme="arena"] .theme button{color:#17181A}html[data-theme="arena"] .theme button.on{background:#1C1C1E;color:#fff}
+main{position:relative;z-index:1;max-width:1380px;margin:0 auto;padding:18px 18px 0}
+section{scroll-margin-top:16px;margin-bottom:26px}
+html:not([data-theme="arena"]) main section{content-visibility:auto;contain-intrinsic-size:auto 900px}
+.sec-h{display:flex;align-items:center;gap:12px;margin:6px 2px 12px;flex-wrap:wrap}
+.sec-h h2{font-size:26px}
+.sec-h .hint{color:var(--muted);font-size:12.5px}
+.sec-h .act{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
+.card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);backdrop-filter:var(--blur);-webkit-backdrop-filter:var(--blur);padding:16px}
+.grid{display:grid;gap:14px}
+.kpis{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+.kpi{border-left:4px solid var(--acc,var(--title));padding:14px 16px}
+.kpi .lb{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;color:var(--muted)}
+.kpi .v{font-family:'Barlow Condensed',Inter,Arial,sans-serif;font-size:32px;font-weight:700;margin-top:4px;color:var(--text)}
+.kpi .s{font-size:12px;color:var(--muted)}
+.two{grid-template-columns:repeat(auto-fit,minmax(320px,1fr));margin-top:14px}
+.card h3{font-size:19px;margin-bottom:10px}
+.bio{margin:9px 0}
+.bio .row{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);margin-bottom:4px}
+.bio .row b{color:var(--text);font-weight:700}
+.bio .trk{height:6px;border-radius:3px;background:var(--track)}
+.bio .fill{position:relative;height:100%;border-radius:3px;transition:width 1s ease;background:linear-gradient(90deg,var(--c1),var(--c2));box-shadow:0 0 8px 1px var(--glow-color)}
+.bio .fill:after{content:"";position:absolute;inset:0;border-radius:3px;box-shadow:0 0 18px 4px var(--glow-color);opacity:.2;animation:glowop 2.2s ease-in-out infinite;will-change:opacity}
+@keyframes glowop{0%,100%{opacity:.15}50%{opacity:.85}}
+@media (prefers-reduced-motion:reduce){.bio .fill:after{animation:none}}
+.btn{background:var(--btn);color:var(--btn-tx);border:0;border-radius:9px;padding:9px 14px;font-weight:700;font-size:13px;cursor:pointer;white-space:nowrap}
+.btn.sec{background:var(--bg2);color:var(--text);border:1px solid var(--border)}
+.btn.ok{background:var(--teal);color:#fff}.btn.danger{background:var(--red);color:#fff}
+.btn.sm{padding:6px 10px;font-size:12px;border-radius:8px}
+.btn:hover{filter:brightness(1.08)}
+html[data-theme="arena"] .btn{border-radius:999px}
+label.f{display:flex;flex-direction:column;gap:4px;font-size:11.5px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.4px}
+input,select,textarea{font-family:inherit;font-size:14px;color:var(--text);background:var(--input);border:1px solid var(--border);border-radius:8px;padding:8px 10px;width:100%;min-width:0}
+html[data-theme="arena"] input,html[data-theme="arena"] select,html[data-theme="arena"] textarea{border-color:rgba(60,45,30,.15)}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--blue);outline-offset:-1px}
+select option{background:var(--panel);color:var(--text)}
+textarea{resize:vertical;min-height:60px}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;border-bottom:1px solid var(--border);margin:-4px -4px 14px;padding:0 4px 10px}
+.tab{background:none;border:1px solid transparent;color:var(--muted);font-weight:700;font-size:13px;padding:8px 13px;border-radius:999px;cursor:pointer}
+.tab.on{background:var(--btn);color:var(--btn-tx)}
+.tab .cnt{display:inline-block;min-width:18px;padding:0 5px;border-radius:9px;background:var(--bad-bg);color:var(--bad-tx);font-size:11px;margin-left:4px}
+.tab.on .cnt{background:rgba(255,255,255,.25);color:inherit}
+.pane{display:none}.pane.on{display:block}
+.grp-t{font-size:12px;font-weight:800;color:var(--title);text-transform:uppercase;letter-spacing:.7px;margin:16px 0 8px;display:flex;align-items:center;gap:8px}
+.grp-t:after{content:"";flex:1;height:1px;background:var(--border)}
+.form-top{display:flex;align-items:center;gap:10px;margin-bottom:12px;flex-wrap:wrap}
+.form-top .ttl{font-family:'Barlow Condensed',Inter,Arial,sans-serif;font-size:22px;font-weight:700;color:var(--title)}
+.form-top .act{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px;align-items:flex-end}
+.filters>*{flex:1 1 150px;max-width:230px}
+.filters .grow{max-width:none;flex:2 1 220px}
+.tbl-wrap{overflow:auto;border-radius:10px;border:1px solid var(--border);max-height:620px}
+table{border-collapse:collapse;width:100%;font-size:13px}
+th{position:sticky;top:0;background:var(--th-bg);color:var(--th-tx);text-align:left;font-size:11.5px;text-transform:uppercase;letter-spacing:.4px;padding:9px 10px;white-space:nowrap;z-index:1}
+html[data-theme="arena"] th{background:rgba(250,245,238,.92)}
+td{padding:8px 10px;border-top:1px solid var(--border);vertical-align:middle}
+html[data-theme="arena"] td{border-top-color:rgba(60,45,30,.10)}
+tbody tr:nth-child(even) td{background:var(--alt)}
+tbody tr:hover td{background:var(--hover)}
+tr.click{cursor:pointer}
+td.num{text-align:right;font-variant-numeric:tabular-nums}
+.edit-tbl td{padding:5px 6px}.edit-tbl input,.edit-tbl select{padding:6px 8px;font-size:13px}
+.pill{display:inline-block;padding:3px 9px;border-radius:999px;font-size:11.5px;font-weight:700;white-space:nowrap}
+.p-ok{background:var(--ok-bg);color:var(--ok-tx)}.p-warn{background:var(--warn-bg);color:var(--warn-tx)}.p-bad{background:var(--bad-bg);color:var(--bad-tx)}.p-info{background:var(--info-bg);color:var(--info-tx)}.p-mut{background:var(--bg2);color:var(--muted)}
+.empty{text-align:center;color:var(--muted);padding:30px 10px}
+.x{background:none;border:0;color:var(--red);font-size:18px;cursor:pointer;padding:2px 6px;line-height:1}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;max-height:220px;overflow:auto}
+.chip{background:var(--chip);border:1px solid var(--border);border-radius:999px;padding:4px 6px 4px 11px;font-size:12.5px;display:flex;align-items:center;gap:2px}
+.chip .x{font-size:14px}
+.cats{grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
+.addrow{display:flex;gap:6px;margin-top:8px}
+.note{font-size:12px;color:var(--muted);margin-top:8px;line-height:1.45}
+#fbCfg{width:100%;font:12px/1.4 ui-monospace,Consolas,monospace;padding:10px;border-radius:10px;border:1px solid var(--border);background:var(--panel);color:var(--text);resize:vertical}
+.fbst{font-size:13px;font-weight:600;margin:2px 0 10px;padding:8px 12px;border-radius:10px;background:rgba(138,133,128,.12)}
+.fbst.ok{background:rgba(46,156,131,.14);color:#1f7a66}.fbst.warn{background:rgba(232,96,60,.13);color:#b5462a}
+#fbCard:not(.con) #fbAcc{display:none}#fbCard.con #fbForm{display:none}
+.hist{font-size:12.5px;margin-top:10px}
+.hist div{padding:5px 0;border-top:1px dashed var(--border)}
+/* dock */
+.dock{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);z-index:50;display:flex;gap:4px;padding:6px;border-radius:999px;background:rgba(255,255,255,.55);border:1px solid rgba(255,255,255,.7);backdrop-filter:blur(18px) saturate(160%);-webkit-backdrop-filter:blur(18px) saturate(160%);box-shadow:0 10px 30px rgba(20,40,70,.18);max-width:calc(100vw - 20px);overflow-x:auto}
+html[data-theme="navy"] .dock{background:rgba(17,37,59,.6);border-color:rgba(143,169,194,.3)}
+.dock button{background:none;border:0;border-radius:999px;padding:9px 14px;font-weight:700;font-size:13px;color:var(--text);cursor:pointer;white-space:nowrap;display:flex;align-items:center;gap:6px}
+.dock button.on{background:var(--btn);color:var(--btn-tx)}
+.dock .up{border-left:1px solid var(--border);border-radius:0 999px 999px 0;margin-left:2px}
+/* modal */
+.modal{position:fixed;inset:0;background:rgba(10,20,35,.45);z-index:100;display:none;align-items:center;justify-content:center;padding:12px}
+.modal.on{display:flex}
+.mbox{background:var(--panel);color:var(--text);border:1px solid var(--border);border-radius:16px;box-shadow:0 20px 50px rgba(0,0,0,.3);padding:18px;width:min(420px,100%);backdrop-filter:var(--blur)}
+html[data-theme="arena"] .mbox{background:rgba(250,245,238,.92)}
+.mbox h3{font-size:21px;margin-bottom:12px}
+.mbox .act{display:flex;justify-content:flex-end;gap:8px;margin-top:14px}
+.big{width:98vw;height:95vh;display:flex;flex-direction:column}
+.big .tbl-wrap{flex:1;max-height:none}
+.big table{font-size:12px}
+.big td:first-child,.big th:first-child{position:sticky;left:0;z-index:2}
+.big td:first-child{background:var(--panel)}
+.big th:first-child{z-index:3}
+.hbtn{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);color:var(--hdr-tx);border-radius:999px;padding:7px 13px;font-weight:700;font-size:13px;cursor:pointer}
+.hbtn:hover{background:rgba(255,255,255,.28)}
+html[data-theme="arena"] .hbtn{background:rgba(255,255,255,.45);border-color:rgba(255,255,255,.7)}
+.cfg{align-items:flex-start;overflow:auto}
+.cfgbox{width:min(1200px,100%);max-height:none;margin:10px auto 30px;padding:18px}
+html[data-theme="arena"] .cfgbox{background:rgba(250,245,238,.94)}
+.toast{position:fixed;top:18px;left:50%;transform:translateX(-50%) translateY(-80px);background:#1C2B3A;color:#fff;padding:10px 18px;border-radius:999px;font-weight:600;font-size:13px;z-index:200;transition:transform .3s}
+.toast.on{transform:translateX(-50%) translateY(0)}
+#printArea{display:none}
+@media print{
+  body{background:#fff;padding:0}
+  body>*:not(#printArea){display:none!important}
+  #printArea{display:block;color:#000;font-family:Arial;font-size:12px}
+  #printArea h1{font-size:22px;color:#1F4E79}#printArea h2{font-size:15px;color:#1F4E79;margin:14px 0 6px}
+  #printArea table{width:100%;border-collapse:collapse}#printArea th{background:#1F4E79!important;color:#fff!important;position:static;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  #printArea td,#printArea th{border:1px solid #bbb;padding:4px 6px}
+}
+/* pickers */
+.pk-t{font-size:12px;font-weight:800;color:var(--title);text-transform:uppercase;letter-spacing:.7px;margin:4px 0 8px}
+.pk-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:8px;margin-bottom:14px}
+.pk-grid.area{grid-template-columns:repeat(auto-fill,minmax(130px,1fr))}
+.pk{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:10px 6px;font-weight:700;font-size:12px;color:var(--text);cursor:pointer;text-align:center;box-shadow:var(--shadow);line-height:1.2;transition:transform .12s}
+.pk .e{display:block;font-size:24px;margin-bottom:4px}
+.pk:active{transform:scale(.96)}
+.pk.on{background:var(--btn);color:var(--btn-tx);border-color:var(--btn)}
+.pk.add{border-style:dashed;box-shadow:none;color:var(--muted)}
+.pk-sem{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-bottom:6px}
+.sm{display:flex;align-items:center;gap:8px;padding:11px 12px;border-radius:14px;border:1px solid var(--border);background:var(--card);color:var(--text);font-weight:700;font-size:12.5px;cursor:pointer;text-align:left}
+.sm.on{background:var(--btn);color:var(--btn-tx);border-color:var(--btn)}
+.dot{width:11px;height:11px;border-radius:50%;flex:none;box-shadow:0 0 0 3px rgba(255,255,255,.35)}
+/* áreas */
+.areas{grid-template-columns:repeat(auto-fit,minmax(190px,1fr));margin-top:14px}
+.at{cursor:pointer;padding:14px;transition:transform .12s}.at:hover{transform:translateY(-2px)}
+.at .hd{display:flex;align-items:center;gap:10px}
+.at .ic{width:40px;height:40px;border-radius:13px;display:flex;align-items:center;justify-content:center;font-size:21px;background:var(--bg2)}
+.at .nm{font-weight:800;font-size:14px}.at .ct{font-size:11.5px;color:var(--muted)}
+.at .anum{margin-left:auto;font-family:'Barlow Condensed',Inter,sans-serif;font-size:30px;font-weight:700}
+.at .pl{display:flex;gap:5px;flex-wrap:wrap;margin-top:10px}
+.at.on{outline:2px solid var(--btn)}
+.achips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.achip{border:1px solid var(--border);background:var(--bg2);color:var(--text);border-radius:999px;padding:7px 13px;font-weight:700;font-size:12.5px;cursor:pointer}
+.achip.on{background:var(--btn);color:var(--btn-tx);border-color:var(--btn)}
+.achip b{opacity:.65;margin-left:4px}
+tr.grp td{background:var(--info-bg)!important;color:var(--info-tx);font-weight:800;font-size:12.5px;letter-spacing:.3px}
+/* tarjetas de unidad (celular) */
+#unitCards{display:none}
+.agh{font-weight:800;font-size:13px;color:var(--title);margin:14px 2px 8px;display:flex;align-items:center;gap:6px}
+.agh span{font-weight:600;color:var(--muted);font-size:11.5px}
+.uc{padding:12px;margin-bottom:10px}
+.uc .r1{display:flex;align-items:center;gap:10px}
+.uc .ico{width:42px;height:42px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:21px;background:var(--bg2);flex:none}
+.uc .eco{font-weight:800;font-size:16px}.uc .mm{font-size:11.5px;color:var(--muted)}
+.uc .r1 .pill{margin-left:auto}
+.uc .chs{display:flex;gap:5px;flex-wrap:wrap;margin-top:9px}
+.uc .brow{display:flex;justify-content:space-between;font-size:10.5px;color:var(--muted);margin-top:9px}
+.uc .bar{height:6px;border-radius:3px;background:var(--track);margin-top:5px}.uc .bar i{display:block;height:100%;border-radius:3px}
+@media (max-width:700px){#unitCards{display:block}#unitsTblWrap{display:none}}
+#mAdd{z-index:130}
+.unitbox .form-top{position:sticky;top:-18px;z-index:5;background:var(--panel);margin:-18px -18px 12px;padding:14px 18px;border-bottom:1px solid var(--border);border-radius:16px 16px 0 0}
+html[data-theme="arena"] .unitbox .form-top{background:rgba(250,245,238,.97)}
+.fic{width:46px;height:46px;border-radius:15px;background:var(--bg2);display:flex;align-items:center;justify-content:center;font-size:25px;flex:none}
+.unitbox .form-top>div:not(.act){flex:1 1 200px;min-width:0}
+.fsub{font-size:12px;color:var(--muted);margin-top:2px}
+.pk-grid.tipo{grid-template-columns:repeat(auto-fill,minmax(130px,1fr));margin:0;gap:10px}
+.pk-grid.tipo .pk{padding:16px 8px;font-size:13px}.pk-grid.tipo .pk .e{font-size:30px;margin-bottom:6px}
+.estsel{font-weight:700;font-size:12.5px}.estsel.l{background:var(--ok-bg);color:var(--ok-tx)}.estsel.f{background:var(--bad-bg);color:var(--bad-tx)}
+tr.irow-falta td{background:var(--bad-bg)!important}
+.iunit{display:flex;gap:8px;flex-wrap:wrap;max-height:190px;overflow:auto;margin-bottom:12px}
+.iunit button{display:flex;align-items:center;gap:7px;border:1px solid var(--border);background:var(--card);color:var(--text);border-radius:14px;padding:8px 12px;font-size:12.5px;font-weight:700;cursor:pointer;text-align:left}
+.iunit button span{font-weight:500;color:var(--muted);font-size:11.5px}
+.iunit button.on{background:var(--btn);color:var(--btn-tx);border-color:var(--btn)}.iunit button.on span{color:inherit;opacity:.8}
+.fotogrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.ph{position:relative;aspect-ratio:4/3;border-radius:14px;overflow:hidden;background:var(--bg2);border:1px solid var(--border)}
+.ph img{width:100%;height:100%;object-fit:cover;cursor:zoom-in;display:block}
+.ph.cover{outline:3px solid var(--teal)}
+.ph.ph-err:after{content:"Foto no disponible";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:12px;color:var(--muted)}
+.phx,.phc{position:absolute;top:6px;width:30px;height:30px;border-radius:50%;border:0;background:rgba(0,0,0,.55);color:#fff;font-size:18px;line-height:1;cursor:pointer}
+.phx{right:6px}.phc{left:6px;font-size:15px}
+.phb{position:absolute;left:6px;top:6px;background:var(--teal);color:#fff;font-size:11px;font-weight:800;padding:3px 9px;border-radius:999px}
+#mFoto{background:rgba(5,10,18,.88);z-index:140}
+.vf{position:relative;width:min(1100px,100%);height:min(86vh,100%);display:flex;align-items:center;justify-content:center}
+.vf img{max-width:100%;max-height:calc(100% - 50px);border-radius:12px;box-shadow:0 20px 50px rgba(0,0,0,.5)}
+.vfb{position:absolute;top:45%;width:46px;height:46px;border-radius:50%;border:0;background:rgba(255,255,255,.18);color:#fff;font-size:30px;cursor:pointer}
+.vfb.l{left:6px}.vfb.r{right:6px}
+.vfbar{position:absolute;bottom:0;left:0;right:0;display:flex;justify-content:center;align-items:center;gap:14px;color:#fff;font-weight:700}
+img.tthumb{width:38px;height:30px;object-fit:cover;border-radius:7px;vertical-align:middle;margin-right:6px;background:var(--bg2)}
+.uc .ico img{width:100%;height:100%;object-fit:cover;border-radius:14px}
+html[data-theme="arena"] .pk:not(.on),html[data-theme="arena"] .sm:not(.on),html[data-theme="arena"] .crow:not(.falta):not(.danado):not(.tiene),html[data-theme="arena"] .iunit button:not(.on),html[data-theme="arena"] .cchip{background:rgba(255,255,255,.62)}
+html[data-theme="arena"] .card .card{backdrop-filter:none;-webkit-backdrop-filter:none}
+body.modal-open main,body.modal-open header,body.modal-open .dock,body.modal-open .blob{visibility:hidden}
+.acts{display:flex;gap:5px;justify-content:flex-end;white-space:nowrap}
+.ab{border:1px solid var(--border);background:var(--card);color:var(--text);border-radius:8px;padding:6px 9px;font-size:12px;font-weight:700;cursor:pointer;font-family:inherit}
+.ab:hover{filter:brightness(.97)}
+.ab.ins{background:var(--bg2)}.ab.ins.on{background:var(--btn);color:var(--btn-tx);border-color:var(--btn)}
+.ab.del{color:var(--red)}
+th.actcol,td.actcol{position:sticky;right:0}
+td.actcol{background:var(--panel)}
+html[data-theme="arena"] td.actcol{background:rgba(250,245,238,.95)}
+tr.u.open td{background:var(--hover)}
+tr.det>td{padding:0!important;background:var(--bg2)!important}
+.det-in{padding:12px 14px 14px 40px;border-left:4px solid var(--btn)}
+.det-h{display:flex;align-items:center;gap:8px;margin-bottom:8px;flex-wrap:wrap}.det-h .sp{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap}
+@media (max-width:1300px){.acts .ab .t{display:none}}
+.uc .bt{display:grid;grid-template-columns:1.3fr 1.2fr .6fr;gap:6px;margin-top:9px}
+.uc .bt .ab,.uc .bt2 .ab{text-align:center;padding:8px 4px}
+.uc .bt2{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.uc .r1{cursor:pointer}
+.ucins{margin-top:9px;border-top:1px dashed var(--border);padding-top:8px}
+.ir{display:flex;align-items:center;gap:7px;padding:7px 8px;border:1px solid var(--border);border-radius:10px;margin-bottom:6px;font-size:12px;background:var(--card)}
+.ir>div{flex:1;min-width:0}.ir b{display:block;font-size:12.5px}.ir span{color:var(--muted)}
+.ir.fa{background:var(--bad-bg);border-color:var(--bad-tx)}
+.ir button.pill{border:0;cursor:pointer;font-family:inherit}
+.manbox{border:1.5px dashed var(--red);background:var(--bad-bg);border-radius:14px;padding:12px;margin-bottom:12px}
+.manbox .mbt{font-weight:800;font-size:13px;color:var(--bad-tx);margin-bottom:8px}
+.manbox .mrow{display:flex;gap:6px;flex-wrap:wrap}.manbox .mrow input{flex:1 1 220px}
+/* componentes */
+.cgrp{font-size:12px;font-weight:800;color:var(--title);text-transform:uppercase;letter-spacing:.6px;margin:12px 2px 6px}
+.crow{display:flex;align-items:center;gap:8px;padding:7px 10px;border:1px solid var(--border);border-radius:12px;background:var(--card);margin-bottom:6px;flex-wrap:wrap}
+.crow .cn{flex:1 1 180px;font-weight:600;font-size:13.5px}
+.crow.falta{border-color:var(--bad-tx);background:var(--bad-bg)}.crow.danado{border-color:var(--warn-tx);background:var(--warn-bg)}.crow.tiene{background:var(--ok-bg)}
+.seg{display:flex;gap:4px}
+.seg button{border:1px solid var(--border);background:var(--bg2);color:var(--text);border-radius:999px;padding:6px 11px;font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap}
+.seg button.on.t{background:var(--teal);color:#fff;border-color:var(--teal)}
+.seg button.on.f{background:var(--red);color:#fff;border-color:var(--red)}
+.seg button.on.d{background:#D97B1A;color:#fff;border-color:#D97B1A}
+.crow input{flex:1 1 160px;max-width:260px;padding:6px 9px;font-size:12.5px}
+.cchip{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:8px 12px;font-size:12.5px;cursor:default}
+.cchip b{font-size:16px;margin-right:4px}
+@media (max-width:640px){.crow input{max-width:none}.seg button{padding:7px 9px}}
+@media (max-width:640px){#mUnit{padding:0}.unitbox{margin:0;border-radius:0;min-height:100vh;width:100%}.unitbox .form-top{border-radius:0}.unitbox .form-top .act{width:100%}.unitbox .form-top .act .btn{flex:1 1 auto}.pk-grid.tipo{grid-template-columns:repeat(3,1fr);gap:7px}.pk-grid.tipo .pk{padding:12px 4px;font-size:11px}.pk-grid.tipo .pk .e{font-size:26px}}
+@media (max-width:640px){
+  .pk-grid,.pk-grid.area{grid-template-columns:repeat(3,1fr);gap:6px}.pk{font-size:10.5px;padding:8px 3px;border-radius:14px}.pk .e{font-size:21px}
+  .pk-sem{grid-template-columns:1fr 1fr}.sm{font-size:11.5px;padding:10px}
+  header{padding:14px}header h1{font-size:23px}
+  main{padding:12px 10px 0}
+  .dock button span.t{display:none}
+  .fgrid{grid-template-columns:1fr 1fr}
+}
+</style>
+</head>
+<body>
+<div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+
+<header>
+  <div>
+    <h1>Levantamiento de Equipos y Unidades</h1>
+    <div class="sub">Grupo Acuícola Santa Fe · Maquinaria, vehículos y equipos por sitio y área</div>
+  </div>
+  <div class="hdr-right">
+    <span class="saved" id="savedLbl">Guardado en este equipo</span>
+    <button class="hbtn" onclick="exportXlsx()" title="Exportar a Excel">⬇ Excel</button>
+    <button class="hbtn" onclick="openCfg()" title="Catálogos y respaldo">⚙️</button>
+    <div class="theme" id="themeSel">
+      <button data-t="blanco">Blanco</button><button data-t="arena">Arena</button><button data-t="navy">Navy</button>
+    </div>
+  </div>
+</header>
+
+<main>
+<!-- RESUMEN -->
+<section id="s-resumen">
+  <div class="sec-h"><h2>Resumen</h2><span class="hint">Se actualiza conforme capturas unidades</span></div>
+  <div class="grid kpis" id="kpis"></div>
+  <div class="grid areas" id="byArea"></div>
+  <div class="grid two">
+    <div class="card"><h3>Unidades por tipo</h3><div id="byTipo"></div></div>
+    <div class="card"><h3>Unidades por sitio</h3><div id="bySitio"></div><h3 style="margin-top:16px">Estado de las unidades</h3><div id="byEstado"></div></div>
+  </div>
+</section>
+
+<!-- CAPTURA -->
+<section id="s-captura">
+  <div class="sec-h"><h2>Registrar unidad</h2><span class="hint">Toca el tipo de unidad y se abre su cuadro de registro</span></div>
+  <div class="card"><div class="pk-grid tipo" id="pk-tipo"></div></div>
+</section>
+
+<!-- UNIDADES -->
+<section id="s-unidades">
+  <div class="sec-h"><h2>Unidades</h2><span class="hint">Edita, elimina o abre los insumos de cada unidad desde aquí mismo</span>
+    <div class="act"><button class="btn sec" onclick="bigTable('tblUnits','Unidades registradas')">Ver en grande</button></div></div>
+  <div class="card">
+    <div class="filters">
+      <input class="grow" id="q" placeholder="Buscar: económico, marca, modelo, serie, responsable…">
+      <select id="fx-sitio"></select><select id="fx-area"></select><select id="fx-tipo"></select><select id="fx-estado"></select>
+    </div>
+    <div class="achips" id="areaChips"></div>
+    <div class="achips" id="estChips"></div>
+    <div id="unitCards"></div>
+    <div class="tbl-wrap" id="unitsTblWrap" style="max-height:none"><table id="tblUnits"><thead><tr><th>Eco / ID</th><th>Tipo</th><th>Marca / modelo</th><th>Año</th><th>Sitio · área · módulo</th><th>Estado</th><th>Insumos</th><th>Le falta</th><th class="actcol" style="text-align:right">Acciones</th></tr></thead><tbody></tbody></table></div>
+    <div class="note" id="unitsCount"></div>
+  </div>
+</section>
+
+
+
+<!-- LE FALTA -->
+<section id="s-faltan">
+  <div class="sec-h"><h2>Estado de cada unidad</h2><span class="hint">Lo que tiene, en qué estado está y lo que le falta</span>
+    <div class="act"><button class="btn sec" onclick="bigTable('tblFaltan','Estado de cada unidad')">Ver en grande</button></div></div>
+  <div class="card" style="margin-bottom:14px">
+    <div class="filters"><select id="fl-sitio"></select><select id="fl-area"></select><select id="fl-tipo"></select><select id="fl-estU"></select></div>
+    <div class="achips" id="flChips"></div>
+    <h3 style="font-size:17px;margin:8px 0 8px">Lo que más falta</h3>
+    <div class="chips" id="flComp" style="max-height:none;margin-bottom:6px"></div>
+  </div>
+  <div class="card">
+    <div class="tbl-wrap"><table id="tblFaltan"><thead><tr><th>Eco / ID</th><th>Tipo</th><th>Marca / modelo</th><th>Sitio · área</th><th>Estado</th><th>Lo que tiene</th><th>Le falta</th><th>Dañado</th><th>Revisión</th></tr></thead><tbody></tbody></table></div>
+    <div class="note" id="flCount"></div>
+  </div>
+</section>
+
+<!-- CATALOGOS -->
+</main>
+<div class="modal cfg" id="mCfg"><div class="mbox cfgbox">
+  <div class="sec-h" style="position:sticky;top:-18px;z-index:3;background:var(--panel);margin:-18px -18px 12px;padding:14px 18px;border-bottom:1px solid var(--border)"><h2>⚙️ Catálogos y respaldo</h2><span class="hint">Configuración: listas desplegables, componentes y respaldo</span><div class="act"><button class="btn" onclick="closeCfg()">Cerrar</button></div></div>
+  <div class="card" style="margin-bottom:14px" id="fbCard">
+    <h3>☁️ Firebase · misma información en celular y computadora</h3>
+    <div class="fbst" id="fbEstado">Sin conectar: todo se guarda solo en este equipo.</div>
+    <div id="fbForm">
+      <textarea id="fbCfg" rows="5" spellcheck="false" placeholder="Pega aquí el firebaseConfig de tu proyecto (Configuración del proyecto → Tus apps → Configuración del SDK). Ejemplo:&#10;const firebaseConfig = { apiKey: &quot;…&quot;, authDomain: &quot;…&quot;, databaseURL: &quot;https://….firebaseio.com&quot;, projectId: &quot;…&quot;, … };"></textarea>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px"><button class="btn ok" onclick="fbConectarDesdeForm()">Conectar</button></div>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px" id="fbAcc"><button class="btn sec sm" onclick="fbSubirTodo()">Subir todo ahora</button></div>
+    <div class="note">Se guarda en la base de datos en tiempo real, en la ruta <b>levantamientoEquipos</b> (no toca tus otras apps). Las fotos se suben también. Sin internet sigues capturando normal y se sube solo al volver la señal.</div>
+  </div>
+  <div class="card" style="margin-bottom:14px">
+    <h3>Respaldo y exportación</h3>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <button class="btn ok" onclick="exportXlsx()">Exportar a Excel</button>
+      <button class="btn sec" onclick="exportJson()">Descargar respaldo (.json)</button>
+      <button class="btn sec" onclick="document.getElementById('impFile').click()">Cargar respaldo</button>
+      <input type="file" id="impFile" accept=".json" style="display:none">
+    </div>
+    <div class="note" id="fotoInfo"></div>
+    <div class="note">La información se guarda en el navegador de este equipo. Descarga un respaldo seguido y cárgalo en otra computadora o celular para seguir capturando ahí.</div>
+  </div>
+  <div class="card" style="margin-bottom:14px">
+    <h3>Insumos sugeridos por tipo de unidad <span style="font-family:Inter;font-size:12px;color:var(--muted)">(opcional)</span></h3>
+    <div class="achips" id="insChips"></div>
+    <div class="form-top" style="margin:4px 0 10px"><span class="fic" id="insIcon">🚜</span><div><span class="ttl" id="insTitle">Tractor</span><div class="fsub" id="insSub"></div></div>
+      <div class="act"><button class="btn sec" onclick="bigTable('tblIns','Plantilla de insumos · '+insTipo)">Ver en grande</button></div></div>
+    <div class="tbl-wrap" style="max-height:none"><table class="edit-tbl" id="tblIns">
+      <thead><tr><th style="min-width:150px">Categoría</th><th style="min-width:190px">Insumo / pieza</th><th style="min-width:185px">Medida / especificación</th><th style="min-width:150px">Marca</th><th style="min-width:120px">No. de parte</th><th style="width:75px">Cant.</th><th style="width:90px">Unidad</th><th style="min-width:130px">Nota</th><th></th></tr></thead>
+      <tbody id="insBody"></tbody></table></div>
+    <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap"><button class="btn sec sm" onclick="insAdd()">+ Agregar insumo</button><button class="btn sec sm" onclick="insReset()">Restaurar lista original</button></div>
+    <div class="note">Lista de apoyo: solo se usa si en el registro de una unidad tocas «Cargar sugeridos del tipo». No se carga sola. Los cambios aquí se guardan solos.</div>
+  </div>
+  <div class="card" style="margin-bottom:14px">
+    <h3>Componentes por tipo de unidad</h3>
+    <div class="filters" style="margin-bottom:8px"><select id="cpTipo"></select></div>
+    <div class="tbl-wrap" style="max-height:none"><table class="edit-tbl"><thead><tr><th style="width:220px">Grupo</th><th>Componente</th><th style="width:40px"></th></tr></thead><tbody id="cpBody"></tbody></table></div>
+    <button class="btn sec sm" style="margin-top:10px" onclick="cpAdd()">+ Agregar componente</button>
+    <div class="note">Esta lista se carga al registrar una unidad nueva de ese tipo para revisar qué tiene y qué le falta. Cambiarla no modifica las unidades ya capturadas.</div>
+  </div>
+  <div class="card" style="margin-bottom:14px">
+    <h3>Marcas y modelos por tipo de unidad</h3>
+    <div class="filters" style="margin-bottom:6px"><select id="mmTipo"></select><select id="mmMarca"></select></div>
+    <div class="grid two" style="margin-top:0">
+      <div><b>Marcas de <span id="mmTL"></span></b><div class="addrow"><input id="mmAddM" placeholder="Agregar marca…" onkeydown="if(event.key==='Enter')mmAdd('m')"><button class="btn sec sm" onclick="mmAdd('m')">Agregar</button></div><div class="chips" id="mmMarcas"></div></div>
+      <div><b>Modelos de <span id="mmML"></span></b><div class="addrow"><input id="mmAddO" placeholder="Agregar modelo…" onkeydown="if(event.key==='Enter')mmAdd('o')"><button class="btn sec sm" onclick="mmAdd('o')">Agregar</button></div><div class="chips" id="mmModelos"></div></div>
+    </div>
+    <div class="note">Al registrar una unidad, la lista de marcas cambia según el tipo, y la de modelos según la marca. Lo que añadas desde el registro también aparece aquí.</div>
+  </div>
+  <div class="grid cats" id="catGrid"></div>
+</div></div>
+
+<div class="modal cfg" id="mUnit"><div class="mbox cfgbox unitbox">
+    <div class="form-top">
+      <span class="fic" id="formIcon">🔧</span><div><span class="ttl" id="formTitle">Nueva unidad</span><div class="fsub" id="formSub"></div></div>
+      <div class="act">
+        <button class="btn sec" onclick="closeUnit()">Cerrar</button>
+        <button class="btn sec" id="btnDup" onclick="dupUnit()" style="display:none">Duplicar</button>
+        <button class="btn sec" id="btnFicha" onclick="printFicha(cur)" style="display:none">Imprimir ficha</button>
+        <button class="btn danger" id="btnDel" onclick="delUnit()" style="display:none">Eliminar</button>
+        <button class="btn ok" onclick="saveUnit()">Guardar unidad</button>
+      </div>
+    </div>
+    <div class="tabs" id="ftabs">
+      <button class="tab on" data-p="p-gen">General</button>
+      <button class="tab" data-p="p-tec">Datos técnicos</button>
+      <button class="tab" data-p="p-ref">Insumos y refacciones <span class="cnt" id="cRef" style="background:var(--info-bg);color:var(--info-tx)">0</span></button>
+      <button class="tab" data-p="p-fot">📷 Fotos <span class="cnt" id="cFot" style="background:var(--info-bg);color:var(--info-tx)">0</span></button>
+      <button class="tab" data-p="p-comp">Componentes · qué le falta <span class="cnt" id="cComp">0</span></button>
+    </div>
+
+    <div class="pane on" id="p-gen">
+      <div style="display:none"><span id="w-area"></span></div>
+      <div class="pk-t">Área</div><div class="pk-grid area" id="pk-area"></div>
+      <div class="grp-t">Datos de la unidad</div>
+      <div class="fgrid">
+        <label class="f">Tipo de unidad<span id="w-tipo"></span></label>
+        <label class="f">Estado<span id="w-estado"></span></label>
+        <label class="f">Color<span id="w-color"></span></label>
+        <label class="f">No. económico / ID<input id="f-eco" placeholder="Ej. TR-001"></label>
+        <label class="f">Marca<span id="w-marca"></span></label>
+        <label class="f">Modelo<span id="w-modelo"></span></label>
+        <label class="f">Año<span id="w-anio"></span></label>
+        <label class="f">No. de serie / VIN<input id="f-serie"></label>
+        <label class="f">Sitio<span id="w-sitio"></span></label>
+        <label class="f">Módulo / ubicación<span id="w-modulo"></span></label>
+        <label class="f">Responsable / operador<span id="w-resp"></span></label>
+        <label class="f">Medición de uso<select id="f-med"><option value="h">Horómetro (horas)</option><option value="km">Odómetro (km)</option><option value="">No aplica</option></select></label>
+        <label class="f" id="lbl-lect">Lectura actual<input id="f-lectura" type="number" min="0"></label>
+        <label class="f">Fecha de levantamiento<input id="f-fecha" type="date"></label>
+      </div>
+      <label class="f" style="margin-top:12px">Observaciones generales<textarea id="f-notas" placeholder="Condición general, ruidos, fugas, golpes, etc."></textarea></label>
+    </div>
+
+    <div class="pane" id="p-tec">
+      <div class="note" id="tecHint" style="margin:0 0 6px"></div>
+      <div class="grp-t" data-g="motor electrico">Potencia</div>
+      <div class="fgrid" data-g="motor electrico">
+        <label class="f">Potencia (HP)<input id="t-hp" type="number" step="0.1" min="0"></label>
+        <label class="f" data-g="electrico">Potencia (kW)<input id="t-kw" type="number" step="0.1" min="0"></label>
+        <label class="f">RPM<input id="t-rpm" type="number" min="0"></label>
+      </div>
+      <div class="grp-t" data-g="motor">Motor y transmisión</div>
+      <div class="fgrid" data-g="motor">
+        <label class="f">Marca de motor<span id="w-motorMarca"></span></label>
+        <label class="f">Modelo de motor<input id="t-motorModelo"></label>
+        <label class="f">Serie de motor<input id="t-motorSerie"></label>
+        <label class="f">Cilindros<input id="t-cil" type="number" min="1" max="16"></label>
+        <label class="f">Combustible<span id="w-comb"></span></label>
+        <label class="f">Transmisión<span id="w-trans"></span></label>
+        <label class="f">Tracción<span id="w-trac"></span></label>
+        <label class="f">Capacidad de aceite motor (L)<input id="t-litros" type="number" step="0.1" min="0"></label>
+      </div>
+      <div class="grp-t" data-g="electrico">Eléctrico</div>
+      <div class="fgrid" data-g="electrico">
+        <label class="f">Voltaje (V)<span id="w-volt"></span></label>
+        <label class="f">Fases<select id="t-fase"><option value=""></option><option>Monofásico</option><option>Bifásico</option><option>Trifásico</option><option>CD (batería)</option></select></label>
+        <label class="f">Amperaje placa (A)<input id="t-amp" type="number" step="0.1" min="0"></label>
+        <label class="f">Marca motor eléctrico<span id="w-motorElec"></span></label>
+      </div>
+      <div class="grp-t" data-g="blower">Blower</div>
+      <div class="fgrid" data-g="blower">
+        <label class="f">Marca de blower<span id="w-blowerMarca"></span></label>
+        <label class="f">Modelo de blower<input id="t-blowerModelo"></label>
+        <label class="f">Tipo de blower<select id="t-blowerTipo"><option value=""></option><option>Lobular (desplazamiento positivo)</option><option>Regenerativo</option><option>Centrífugo</option></select></label>
+        <label class="f">Flujo (CFM)<input id="t-cfm" type="number" min="0"></label>
+        <label class="f">Presión (PSI)<input id="t-psi" type="number" step="0.1" min="0"></label>
+        <label class="f">Transmisión al blower<select id="t-blowerTrans"><option value=""></option><option>Bandas</option><option>Directo / cople</option><option>Toma de fuerza (TDF)</option></select></label>
+      </div>
+      <div class="grp-t" data-g="solar">Alimentador automático</div>
+      <div class="fgrid" data-g="solar">
+        <label class="f">Capacidad de tolva (kg)<input id="t-tolva" type="number" min="0"></label>
+        <label class="f">Panel solar (W)<input id="t-panel" type="number" min="0"></label>
+        <label class="f">Batería<input id="t-bateria" placeholder="Ej. 12V 100Ah"></label>
+        <label class="f">Controlador / sistema<input id="t-control" placeholder="Ej. acústico, por horario"></label>
+      </div>
+      <div class="grp-t" data-g="remolque">Remolque</div>
+      <div class="fgrid" data-g="remolque">
+        <label class="f">No. de ejes<input id="t-ejes" type="number" min="1" max="4"></label>
+        <label class="f">Capacidad (ton)<input id="t-capTon" type="number" step="0.1" min="0"></label>
+        <label class="f">Medida de llanta / rodada<input id="t-rodada" placeholder="Ej. 7.50-16"></label>
+        <label class="f">Tipo de enganche<input id="t-enganche" placeholder="Ej. perno, bola 2 5/16"></label>
+      </div>
+      <div class="grp-t" data-g="vehiculo">Vehículo</div>
+      <div class="fgrid" data-g="vehiculo">
+        <label class="f">Placas<input id="t-placas"></label>
+        <label class="f">Medida de llantas<input id="t-llantas" placeholder="Ej. 245/75 R16"></label>
+        <label class="f">Vencimiento seguro<input id="t-seguro" type="date"></label>
+      </div>
+      <div class="grp-t">Otros</div>
+      <div class="fgrid">
+        <label class="f">Capacidad / tamaño<input id="t-capacidad" placeholder="Ej. 2 ton, 8 pulg, 500 L"></label>
+        <label class="f">Implementos que trae<input id="t-implementos" placeholder="Ej. rastra, alimentadora"></label>
+      </div>
+    </div>
+
+    <div class="pane" id="p-ref">
+      <div class="note" style="margin:0 0 10px">Agrega aquí los insumos que lleva <b>esta unidad</b> (filtros, aceites, valeros, bandas, llantas…) con su medida, marca y número de parte. Si quieres ahorrar tiempo, «Cargar sugeridos del tipo» pone una lista base que puedes editar o quitar con ×.</div>
+      <div class="tbl-wrap" style="max-height:none"><table class="edit-tbl">
+        <thead><tr><th style="min-width:150px">¿Lleva o le falta?</th><th style="min-width:150px">Categoría</th><th style="min-width:190px">Insumo / pieza</th><th style="min-width:185px">Medida / especificación</th><th style="min-width:150px">Marca</th><th style="min-width:120px">No. de parte</th><th style="width:75px">Cant.</th><th style="width:90px">Unidad</th><th style="min-width:130px">Nota</th><th></th></tr></thead>
+        <tbody id="refBody"></tbody></table></div>
+      <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap">
+        <button class="btn sec sm" onclick="addRef()">+ Agregar insumo</button>
+        <button class="btn sec sm" onclick="addRefSet(true)">Cargar sugeridos del tipo</button>
+      </div>
+    </div>
+
+    <div class="pane" id="p-fot">
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px">
+        <label class="btn ok" style="cursor:pointer">📷 Tomar foto<input type="file" accept="image/*" capture="environment" style="display:none" onchange="addFotos(this.files);this.value=''"></label>
+        <label class="btn sec" style="cursor:pointer">🖼️ Elegir de la galería<input type="file" accept="image/*" multiple style="display:none" onchange="addFotos(this.files);this.value=''"></label>
+      </div>
+      <div class="fotogrid" id="fotoGrid"></div>
+      <div class="note">Puedes agregar varias fotos (placa, motor, daños, número de serie…). Toca una foto para verla en grande; ★ la hace portada y × la quita. Las fotos se reducen automáticamente para que no pesen y se guardan al tocar «Guardar unidad».</div>
+    </div>
+    <div class="pane" id="p-comp">
+      <div class="note" style="margin:0 0 10px">Revisa cada componente de la unidad y marca si lo <b>tiene</b>, si le <b>falta</b> o si está <b>dañado</b>. Lo que marques como faltante o dañado aparece en la sección «Estado».</div>
+      <div style="display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap">
+        <button class="btn sec sm" onclick="compAll('tiene')">✓ Marcar todo como «Tiene»</button>
+        <button class="btn sec sm" onclick="loadComp(true)">Cargar componentes del tipo</button>
+      </div>
+      <div class="manbox">
+        <div class="mbt">¿Le falta algo que no está en la lista? Escríbelo aquí</div>
+        <div class="mrow"><input id="compNew" list="dlComp" placeholder="Ej. Parrilla, cadena, luces, fierro del enganche…" onkeydown="if(event.key==='Enter')addComp('falta')">
+          <button class="btn danger sm" onclick="addComp('falta')">✗ Falta</button><button class="btn sm" style="background:#D97B1A;color:#fff" onclick="addComp('danado')">⚠ Dañado</button><button class="btn ok sm" onclick="addComp('tiene')">✓ Tiene</button></div>
+        <input id="compNewNota" placeholder="Nota opcional (medida, lado, detalle…)" style="margin-top:6px">
+      </div>
+      <div id="compBody"></div>
+
+    </div>
+  </div></div>
+
+<nav class="dock" id="dock">
+  <button data-s="s-resumen">📊 <span class="t">Resumen</span></button>
+  <button data-s="s-captura">✏️ <span class="t">Captura</span></button>
+  <button data-s="s-unidades">🚜 <span class="t">Unidades</span></button>
+  <button data-s="s-faltan">📋 <span class="t">Estado</span></button>
+  <button class="up" onclick="scrollTo({top:0,behavior:'smooth'})" title="Subir">↑</button>
+</nav>
+
+<div class="modal" id="mAdd"><div class="mbox">
+  <h3 id="mAddT">Añadir opción</h3>
+  <input id="mAddIn" placeholder="Escribe la nueva opción">
+  <div class="act"><button class="btn sec" onclick="closeAdd()">Cancelar</button><button class="btn ok" onclick="confirmAdd()">Añadir</button></div>
+</div></div>
+<div class="modal" id="mFoto" onclick="if(event.target.id==='mFoto')cerrarVisor()"><div class="vf">
+  <img id="vfImg" alt="Foto">
+  <button class="vfb l" onclick="vfMove(-1)" aria-label="Anterior">‹</button><button class="vfb r" onclick="vfMove(1)" aria-label="Siguiente">›</button>
+  <div class="vfbar"><span id="vfCnt"></span><button class="btn sec sm" onclick="cerrarVisor()">Cerrar</button></div>
+</div></div>
+<datalist id="dlComp"></datalist>
+<div class="modal" id="mQF" style="z-index:155" onclick="if(event.target.id==='mQF')cerrarQF()"><div class="mbox" style="width:min(460px,100%)">
+  <h3 id="qfT">Anotar lo que le falta</h3>
+  <div class="note" id="qfSub" style="margin:-6px 0 10px"></div>
+  <input id="qfIn" list="dlComp" placeholder="Ej. Parrilla, cadena, luces, fierro…" onkeydown="if(event.key==='Enter')guardarQF('falta')">
+  <input id="qfNota" placeholder="Nota opcional (medida, lado, detalle…)" style="margin-top:8px">
+  <div class="act" style="flex-wrap:wrap"><button class="btn sec" onclick="cerrarQF()">Cancelar</button><button class="btn" style="background:#D97B1A;color:#fff" onclick="guardarQF('danado')">⚠ Dañado</button><button class="btn danger" onclick="guardarQF('falta')">✗ Le falta</button></div>
+  <div class="note" id="qfList" style="margin-top:10px"></div>
+</div></div>
+<div class="modal" id="mAsk" style="z-index:160"><div class="mbox" style="width:min(440px,100%)">
+  <h3 id="askT">¿Salir sin guardar?</h3><div id="askM" style="color:var(--muted);font-size:14px;line-height:1.5"></div>
+  <div class="act" id="askB" style="flex-wrap:wrap"></div>
+</div></div>
+<div class="modal" id="mBig"><div class="mbox big">
+  <div style="display:flex;align-items:center;margin-bottom:10px"><h3 id="mBigT" style="margin:0"></h3><button class="btn sec" style="margin-left:auto" onclick="document.getElementById('mBig').classList.remove('on')">Cerrar</button></div>
+  <div class="tbl-wrap" id="mBigBody"></div>
+</div></div>
+<div class="toast" id="toast"></div>
+<div id="printArea"></div>
+
+<script>
+/* ===================== DATOS BASE ===================== */
+const LS='gasf-equipos-v1';
+const TIPOS={
+ 'Tractor':{med:'h',g:['motor'],pre:'TR'},
+ 'Camioneta':{med:'km',g:['motor','vehiculo'],pre:'CA'},
+ 'Motocicleta':{med:'km',g:['motor','vehiculo'],pre:'MO'},
+ 'Cosechadora':{med:'h',g:['motor'],pre:'CO'},
+ 'Alimentadora con blower':{med:'h',g:['motor','blower'],pre:'AB'},
+ 'Remolque':{med:'',g:['remolque','vehiculo'],pre:'RE'},
+ 'Alimentador automático':{med:'',g:['solar','electrico'],pre:'AA'},
+ 'Blower (maternidad)':{med:'h',g:['electrico','blower'],pre:'BM'},
+ 'Bomba':{med:'h',g:['motor','electrico'],pre:'BO'},
+ 'Motor estacionario':{med:'h',g:['motor'],pre:'ME'},
+ 'Planta de luz / generador':{med:'h',g:['motor','electrico'],pre:'PL'},
+ 'Aireador':{med:'h',g:['electrico'],pre:'AI'}
+};
+const ALLG=['motor','electrico','blower','solar','remolque','vehiculo'];
+const CAT0={
+ tipos:Object.keys(TIPOS),
+ sitios:['Santa Fe','Owen 1','Owen 2','Maternidad','Taller central','Oficinas'],
+ areas:['Producción','Maternidades','Mantenimiento','Cárcamos','Cosechas'],
+ modulos:['A-1','A-2','B-1','B-2','C-1','C-2','D-1','MT','Owen 1 A','Owen 1 B','Owen 2 C','Owen 2 D','Taller','Bodega','Cárcamo 1','Cárcamo 2','Cárcamo 3'],
+ responsables:['Eduardo Parra','Javier Apodaca','Silvestre Pacheco','Antonio Gutiérrez','Luis Gutiérrez','Luis Pineda','Miguel González'],
+ estados:['Activo','Inactivo','En mantenimiento','Baja'],
+ marcas:['John Deere','Massey Ferguson','New Holland','Case IH','Kubota','Ford','Chevrolet','Nissan','Toyota','RAM','Volkswagen','Honda','Yamaha','Italika','Suzuki','Kohler','Briggs & Stratton','Perkins','Cummins','Caterpillar','Siemens','WEG','Baldor','Roots','Gardner Denver','Kaeser','Sweetwater','Aquatec','AQ1','eFishery','Hechizo / fabricación local'],
+ marcasMotor:['John Deere','Perkins','Cummins','Caterpillar','Kubota','Deutz','Yanmar','Lister','Kohler','Honda','Briggs & Stratton','Ford','GM / Chevrolet','Nissan','Toyota','Yamaha'],
+ motoresElec:['WEG','Siemens','Baldor','US Motors','Marathon','ABB','Leeson','Toshiba'],
+ combustibles:['Diésel','Gasolina','Eléctrico','Solar','Gas LP','No aplica'],
+ transmisiones:['Mecánica / estándar','Sincronizada','Power Shift','Hidrostática','Automática','CVT','Directa','Por bandas','No aplica'],
+ tracciones:['4x2','4x4','Doble tracción (MFWD)','Orugas','No aplica'],
+ voltajes:['12','24','127','220','440','480'],
+ piezas:['Filtro de aceite','Filtro de aire primario','Filtro de aire secundario','Filtro de combustible','Filtro separador de agua','Filtro hidráulico','Filtro de transmisión','Filtro de cabina','Filtro de aire del blower','Aceite de motor','Aceite hidráulico / transmisión','Aceite de engranes / reductor','Aceite para blower','Grasa','Refrigerante','Valero / rodamiento','Balero de rueda','Chumacera','Retén / sello','Banda','Bujía','Batería','Llanta','Cámara','Balatas / pastillas','Kit de arrastre (cadena)','Manguera','Impulsor','Cople','Empaque','Foco / luz'],
+ marcasPieza:['Fleetguard','Baldwin','Donaldson','Wix','Fram','Mann-Filter','Gonher','Interfil','ACDelco','Motorcraft','John Deere','Case IH','New Holland','Massey Ferguson','Kubota','Perkins','Caterpillar','Cummins','Honda','Yamaha','SKF','Timken','NSK','FAG','NTN','Koyo','INA','Gates','Dayco','Optibelt','Mobil','Shell','Castrol','Chevron / Texaco','Quaker State','Roshfrans','Akron','Bardahl','LTH','Optima','NGK','Champion','Bosch','Firestone','Goodyear','Michelin','BKT','Titan','Genérica'],
+ catIns:['Filtros','Lubricantes','Valeros / rodamientos','Bandas','Bujías','Llantas','Frenos','Eléctrico','Repuestos'],
+ unidades:['pza','L','kg','juego','m','galón','cubeta']
+};
+const CATLBL={colores:'Colores',tipos:'Tipos de unidad',sitios:'Sitios',areas:'Áreas',modulos:'Módulos / ubicaciones',responsables:'Responsables / operadores',estados:'Estados',marcas:'Marcas de equipo',marcasMotor:'Marcas de motor',motoresElec:'Marcas de motor eléctrico',combustibles:'Combustibles',transmisiones:'Transmisiones',tracciones:'Tracciones',voltajes:'Voltajes',piezas:'Piezas y consumibles',marcasPieza:'Marcas de piezas (filtros, valeros, aceites…)',catIns:'Categorías de insumos',unidades:'Unidades de medida'};
+
+/* ===================== ESTADO ===================== */
+function clone(o){return JSON.parse(JSON.stringify(o))}
+function defaults(){return {units:[],cat:clone(CAT0)}}
+let S;
+let storageOK=true;
+const FB_PATH='levantamientoEquipos';
+const FB={on:false,db:null,con:false,pushT:null,dev:'',ready:false,err:''};
+try{FB.dev=localStorage.getItem('gasf-dev')||('d'+Math.random().toString(36).slice(2,9));localStorage.setItem('gasf-dev',FB.dev)}catch(e){FB.dev='d'+Math.random().toString(36).slice(2,9)}
+try{S=JSON.parse(localStorage.getItem(LS))}catch(e){S=null}
+
+const INS0={
+ 'Tractor':[['Filtros','Filtro de aceite','',1,'pza'],['Filtros','Filtro de aire primario','',1,'pza'],['Filtros','Filtro de aire secundario','',1,'pza'],['Filtros','Filtro de combustible','',1,'pza'],['Filtros','Filtro separador de agua','',1,'pza'],['Filtros','Filtro hidráulico','',1,'pza'],['Lubricantes','Aceite de motor','15W-40','','L'],['Lubricantes','Aceite hidráulico / transmisión','','','L'],['Lubricantes','Refrigerante','','','L'],['Lubricantes','Grasa','Multiusos EP2','','kg'],['Bandas','Banda alternador / ventilador','',1,'pza'],['Valeros / rodamientos','Balero de rueda','',2,'pza'],['Llantas','Llanta delantera','',2,'pza'],['Llantas','Llanta trasera','',2,'pza'],['Eléctrico','Batería','',1,'pza']],
+ 'Motocicleta':[['Filtros','Filtro de aceite','',1,'pza'],['Filtros','Filtro de aire primario','',1,'pza'],['Bujías','Bujía','',1,'pza'],['Lubricantes','Aceite de motor','20W-50','','L'],['Lubricantes','Lubricante de cadena','','',  'pza'],['Repuestos','Kit de arrastre (cadena)','',1,'juego'],['Frenos','Balatas / pastillas','',1,'juego'],['Llantas','Llanta delantera','',1,'pza'],['Llantas','Llanta trasera','',1,'pza'],['Llantas','Cámara','',2,'pza'],['Eléctrico','Batería','',1,'pza']],
+ 'Camioneta':[['Filtros','Filtro de aceite','',1,'pza'],['Filtros','Filtro de aire primario','',1,'pza'],['Filtros','Filtro de combustible','',1,'pza'],['Filtros','Filtro de cabina','',1,'pza'],['Lubricantes','Aceite de motor','5W-30','','L'],['Lubricantes','Aceite de transmisión / diferencial','75W-90','','L'],['Lubricantes','Refrigerante','','','L'],['Bujías','Bujía','',4,'pza'],['Bandas','Banda serpentín','',1,'pza'],['Frenos','Balatas / pastillas','',2,'juego'],['Llantas','Llanta','',4,'pza'],['Eléctrico','Batería','',1,'pza']],
+ 'Blower (maternidad)':[['Filtros','Filtro de aire del blower','',1,'pza'],['Valeros / rodamientos','Valero / rodamiento lado acople','',1,'pza'],['Valeros / rodamientos','Valero / rodamiento lado ventilador','',1,'pza'],['Bandas','Banda del blower','',2,'pza'],['Lubricantes','Aceite para blower','','','L'],['Lubricantes','Grasa','','','kg'],['Repuestos','Válvula de alivio','',1,'pza'],['Repuestos','Silenciador','',1,'pza']],
+ 'Alimentadora con blower':[['Filtros','Filtro de aire del blower','',1,'pza'],['Valeros / rodamientos','Valero / rodamiento','',2,'pza'],['Valeros / rodamientos','Chumacera','',2,'pza'],['Bandas','Banda del blower','',2,'pza'],['Lubricantes','Aceite para blower','','','L'],['Lubricantes','Grasa','','','kg'],['Repuestos','Manguera','','','m'],['Llantas','Llanta','',2,'pza']],
+ 'Cosechadora':[['Filtros','Filtro de aceite','',1,'pza'],['Filtros','Filtro de aire primario','',1,'pza'],['Filtros','Filtro de combustible','',1,'pza'],['Lubricantes','Aceite de motor','15W-40','','L'],['Lubricantes','Grasa','','','kg'],['Valeros / rodamientos','Chumacera','',2,'pza'],['Repuestos','Impulsor','',1,'pza'],['Repuestos','Retén / sello','',2,'pza'],['Repuestos','Manguera','','','m'],['Repuestos','Abrazaderas','',4,'pza']],
+ 'Remolque':[['Valeros / rodamientos','Balero de rueda interior','',2,'pza'],['Valeros / rodamientos','Balero de rueda exterior','',2,'pza'],['Repuestos','Retén / sello','',2,'pza'],['Lubricantes','Grasa','','','kg'],['Llantas','Llanta','',2,'pza'],['Eléctrico','Foco / luz','',2,'pza']],
+ 'Alimentador automático':[['Eléctrico','Batería','',1,'pza'],['Eléctrico','Panel solar','',1,'pza'],['Eléctrico','Motor dosificador','',1,'pza'],['Valeros / rodamientos','Valero / rodamiento','',1,'pza'],['Repuestos','Cople','',1,'pza']],
+ 'Bomba':[['Valeros / rodamientos','Valero / rodamiento','',2,'pza'],['Valeros / rodamientos','Chumacera','',2,'pza'],['Repuestos','Estopero / empaque','',1,'juego'],['Repuestos','Impulsor','',1,'pza'],['Lubricantes','Grasa','','','kg'],['Lubricantes','Aceite de motor','15W-40','','L']],
+ 'Motor estacionario':[['Filtros','Filtro de aceite','',1,'pza'],['Filtros','Filtro de aire primario','',1,'pza'],['Filtros','Filtro de combustible','',1,'pza'],['Lubricantes','Aceite de motor','15W-40','','L'],['Lubricantes','Refrigerante','','','L'],['Bandas','Banda alternador / ventilador','',1,'pza'],['Eléctrico','Batería','',1,'pza']],
+ 'Planta de luz / generador':[['Filtros','Filtro de aceite','',1,'pza'],['Filtros','Filtro de aire primario','',1,'pza'],['Filtros','Filtro de combustible','',1,'pza'],['Lubricantes','Aceite de motor','15W-40','','L'],['Lubricantes','Refrigerante','','','L'],['Bandas','Banda alternador / ventilador','',1,'pza'],['Eléctrico','Batería','',1,'pza']],
+ 'Aireador':[['Lubricantes','Aceite de engranes / reductor','','','L'],['Valeros / rodamientos','Valero / rodamiento','',2,'pza'],['Repuestos','Flotador','',2,'pza'],['Repuestos','Paleta','','','pza'],['Eléctrico','Cable','','','m']]
+};
+const PIEZAS_EXTRA=['Banda alternador / ventilador','Banda serpentín','Banda del blower','Valero / rodamiento lado acople','Valero / rodamiento lado ventilador','Balero de rueda interior','Balero de rueda exterior','Llanta delantera','Llanta trasera','Lubricante de cadena','Aceite de transmisión / diferencial','Válvula de alivio','Silenciador','Abrazaderas','Estopero / empaque','Panel solar','Motor dosificador','Flotador','Paleta','Cable'];
+const MED_PH={'Filtros':'Ej. rosca 3/4-16','Lubricantes':'Ej. 15W-40','Valeros / rodamientos':'Ej. 6205-2RS','Bandas':'Ej. B-48, A-52','Bujías':'Ej. NGK CR7HSA','Llantas':'Ej. 18.4-34','Frenos':'Ej. delanteras','Eléctrico':'Ej. 12V 100Ah','Repuestos':'Medida / especificación'};
+function insFromRow(r){return {cat:r[0],pieza:r[1],medida:r[2],marca:'',parte:'',cant:r[3],uni:r[4],nota:''}}
+function guessCat(p){p=p||'';return /Filtro/.test(p)?'Filtros':/Aceite|Grasa|Refrigerante|Lubric/.test(p)?'Lubricantes':/Valero|Balero|Chumacera|rodamiento/i.test(p)?'Valeros / rodamientos':/Banda/.test(p)?'Bandas':/Bujía/.test(p)?'Bujías':/Llanta|Cámara/.test(p)?'Llantas':/Balata|freno/i.test(p)?'Frenos':/Batería|Foco|Cable|Panel|Motor/.test(p)?'Eléctrico':'Repuestos'}
+function normRef(r){return {est:r.est||'lleva',cat:r.cat||guessCat(r.pieza),pieza:r.pieza||'',medida:r.medida||'',marca:r.marca||'',parte:r.parte||'',cant:r.cant??'',uni:r.uni||'pza',nota:r.nota||''}}
+
+const MT0={
+ 'Tractor':['John Deere','Massey Ferguson','New Holland','Case IH','Kubota','Mahindra','Ford','McCormick','Landini','Valtra','Deutz-Fahr','Fendt','Sonalika','Solis','Zetor','Same','Caterpillar'],
+ 'Camioneta':['Nissan','Ford','Chevrolet','RAM','Toyota','Mitsubishi','Volkswagen','Isuzu','GMC','Dodge','Mazda','JAC'],
+ 'Motocicleta':['Italika','Honda','Yamaha','Suzuki','Bajaj','Vento','Dinamo','Kawasaki','Hero','TVS','Carabela','Veloci','Benelli','KTM'],
+ 'Cosechadora':['Hechizo / fabricación local','IOSA','Cummins','John Deere','Perkins','Caterpillar','Deutz','Kohler','Honda','Lister'],
+ 'Alimentadora con blower':['IOSA','Hechizo / fabricación local','Aquatec','IAS AeroSpreader'],
+ 'Remolque':['Hechizo / fabricación local','IOSA','John Deere'],
+ 'Alimentador automático':['AQ1 Systems','JetFeeder','eFishery','Aquatec','Hechizo / fabricación local'],
+ 'Blower (maternidad)':['Sweetwater','Rotron (AMETEK)','Gast','FPZ','Becker','Republic','Elektror','Hyperspin','Roots','Gardner Denver','Aerzen','Kaeser','Atlas Copco','Elmo Rietschle','Busch'],
+ 'Bomba':['Warson','Flygt (Xylem)','KSB','Grundfos','Goulds','Ruhrpumpen','Pentair Aurora','Barnes','Worthington','Fairbanks Morse','Hechizo / fabricación local'],
+ 'Motor estacionario':['Cummins','John Deere','Perkins','Caterpillar','Deutz','Detroit Diesel','Kubota','Yanmar','Lister','Ford','GM'],
+ 'Planta de luz / generador':['Caterpillar','Cummins','Generac','Kohler','Perkins','Ottomotores','IGSA','Selmec','Honda','Evans'],
+ 'Aireador':['Aquatec','Pentair','Hechizo / fabricación local']
+};
+const MOD0={
+ 'Tractor|John Deere':['5045E','5055E','5065E','5075E','5090E','5715','6110J','6125J','6155J','6403','6603','7515'],
+ 'Tractor|Massey Ferguson':['290','292','4290','4292','4297','4708','5711','7180'],
+ 'Tractor|New Holland':['TT75','TT4.75','TD5.90','TD95D','5610S','6610S','7630','TS6'],
+ 'Tractor|Case IH':['Farmall 80','Farmall 95','Maxxum 135','Puma 155'],
+ 'Tractor|Kubota':['L4701','M5-091','M7040','M9540','MX5200'],
+ 'Tractor|Mahindra':['4025','4540','5005','6075'],
+ 'Tractor|Ford':['5610','6600','6610','7610'],
+ 'Camioneta|Nissan':['NP300 Estacas','NP300 Chasis','NP300 Doble cabina','Frontier','Titan'],
+ 'Camioneta|Ford':['Ranger','Lobo','F-150','F-250','F-350','Maverick'],
+ 'Camioneta|Chevrolet':['S10','Tornado','Colorado','Silverado 1500','Silverado 2500','Silverado 3500'],
+ 'Camioneta|RAM':['700','1500','2500','4000'],
+ 'Camioneta|Toyota':['Hilux','Tacoma','Tundra'],
+ 'Camioneta|Mitsubishi':['L200'],
+ 'Camioneta|Volkswagen':['Saveiro','Amarok'],
+ 'Camioneta|Isuzu':['D-Max','ELF 300','ELF 400'],
+ 'Motocicleta|Italika':['FT125','FT150','DM150','DT150','AT110','WS150','125Z','Vort-X 200'],
+ 'Motocicleta|Honda':['Cargo 150','Tool 125','CGL 125','XR150L','XR190L','Dio 110','Navi'],
+ 'Motocicleta|Yamaha':['YBR125','FZ 2.0','XTZ 125','XTZ 150','Crypton'],
+ 'Motocicleta|Suzuki':['GN125','GSX150','DR150','AX100'],
+ 'Motocicleta|Bajaj':['Boxer 150','Platina 125','Pulsar NS160'],
+ 'Alimentador automático|AQ1 Systems':['SD100','SF200','SD100 + SF200'],
+ 'Blower (maternidad)|Sweetwater':['S11','S31','S41','S51','S55','S63'],
+ 'Blower (maternidad)|Gast':['R4','R5','R6','R7'],
+ 'Blower (maternidad)|FPZ':['SCL K03','SCL K04','SCL K05','SCL K06','SCL K07'],
+ 'Blower (maternidad)|Rotron (AMETEK)':['DR404','DR505','DR606','DR707','DR858'],
+ 'Blower (maternidad)|Hyperspin':['HSB-2.5HP','HSB-4.5HP','HSB-6.5HP']
+};
+function aniosList(){const y=new Date().getFullYear()+1,a=[];for(let i=y;i>=1980;i--)a.push(String(i));return a}
+function getList(cat){if(!cat.includes(':'))return S.cat[cat]||(S.cat[cat]=[]);const i=cat.indexOf(':'),k=cat.slice(0,i),sub=cat.slice(i+1);if(!S.cat[k]||Array.isArray(S.cat[k]))S.cat[k]={};return S.cat[k][sub]||(S.cat[k][sub]=[])}
+function catLabel(cat){if(cat.startsWith('medidas:'))return 'Medidas de '+cat.slice(8);if(cat.startsWith('marcasTipo:'))return 'Marcas de '+cat.slice(11);if(cat.startsWith('modelos:')){const [t,m]=cat.slice(8).split('|');return 'Modelos '+m+' ('+t+')'}return CATLBL[cat]||cat}
+
+const COMP0={
+ 'Alimentador automático':[['Estructura','Tolva'],['Estructura','Tapa de tolva'],['Estructura','Base / poste / plataforma'],['Energía','Panel solar'],['Energía','Batería'],['Energía','Controlador de carga solar'],['Energía','Cableado y conectores'],['Control','Tarjeta lógica / controlador'],['Control','Gabinete / caja de control'],['Control','Módulo de comunicación / antena'],['Control','Hidrófono (sensor acústico)'],['Control','Programador / timer'],['Dosificación','Motor dosificador'],['Dosificación','Motor lanzador / esparcidor'],['Dosificación','Disco / plato esparcidor'],['Dosificación','Boquilla / tubo de salida']],
+ 'Tractor':[['Motor','Batería'],['Motor','Alternador'],['Motor','Marcha'],['Motor','Radiador'],['Operación','Tablero / horómetro'],['Operación','Llave de encendido'],['Operación','Toma de fuerza (TDF)'],['Operación','Enganche de 3 puntos'],['Operación','Barra de tiro'],['Operación','Sistema hidráulico'],['Llantas','Llantas delanteras'],['Llantas','Llantas traseras'],['Seguridad','Luces'],['Seguridad','Espejos'],['Seguridad','Asiento'],['Seguridad','Guardas / protecciones'],['Seguridad','Extintor']],
+ 'Camioneta':[['Mecánico','Batería'],['Mecánico','Llantas'],['Herramienta','Llanta de refacción'],['Herramienta','Gato'],['Herramienta','Llave de cruz'],['Exterior','Espejos'],['Exterior','Luces'],['Exterior','Limpiaparabrisas'],['Interior','Radio'],['Interior','Asientos'],['Documentos','Placas'],['Documentos','Tarjeta de circulación'],['Documentos','Póliza de seguro'],['Seguridad','Extintor'],['Seguridad','Triángulos de seguridad'],['Seguridad','Llaves']],
+ 'Motocicleta':[['Mecánico','Batería'],['Mecánico','Llantas'],['Exterior','Espejos'],['Exterior','Luces / direccionales'],['Exterior','Asiento'],['Exterior','Pata lateral'],['Documentos','Placa'],['Documentos','Tarjeta de circulación'],['Accesorios','Kit de herramienta'],['Accesorios','Casco'],['Accesorios','Llaves'],['Accesorios','Parrilla'],['Mecánico','Cadena'],['Exterior','Salpicaderas']],
+ 'Blower (maternidad)':[['Equipo','Motor eléctrico'],['Equipo','Cuerpo del blower'],['Equipo','Filtro de entrada'],['Equipo','Válvula de alivio'],['Equipo','Silenciador'],['Equipo','Manómetro'],['Equipo','Bandas y guarda'],['Eléctrico','Arrancador / guardamotor'],['Eléctrico','Cableado'],['Instalación','Base / anclaje'],['Instalación','Tubería de descarga']],
+ 'Alimentadora con blower':[['Blower','Blower'],['Blower','Filtro de aire del blower'],['Blower','Bandas'],['Blower','Guardas'],['Alimentación','Tolva'],['Alimentación','Tapa de tolva'],['Alimentación','Dosificador / compuerta'],['Alimentación','Cañón / manguera de descarga'],['Mando','Motor o toma de fuerza'],['Mando','Controles / palancas'],['Chasis','Chasis'],['Chasis','Llantas'],['Chasis','Enganche'],['Chasis','Luces']],
+ 'Cosechadora':[['Motor','Motor'],['Motor','Batería'],['Motor','Tanque de combustible'],['Motor','Tablero / controles'],['Bomba','Bomba / caracol'],['Bomba','Impulsor'],['Bomba','Manguera de succión'],['Bomba','Manguera de descarga'],['Bomba','Malla / canasta'],['Chasis','Chasis / remolque'],['Chasis','Llantas']],
+ 'Bomba':[['Bomba','Cuerpo / columna'],['Bomba','Impulsor / propela'],['Bomba','Flecha'],['Bomba','Chumaceras'],['Bomba','Válvula / compuerta'],['Bomba','Manómetro'],['Motor','Motor'],['Eléctrico','Arrancador'],['Eléctrico','Tablero eléctrico'],['Eléctrico','Cableado']],
+ 'Remolque':[['Chasis','Llantas'],['Chasis','Enganche'],['Chasis','Cadenas de seguridad'],['Chasis','Gato de apoyo'],['Chasis','Redilas / caja'],['Chasis','Fierros / estructura'],['Chasis','Tornillería / pasadores'],['Chasis','Tablas / piso'],['Exterior','Luces'],['Documentos','Placas']],
+ 'Motor estacionario':[['Motor','Batería'],['Motor','Alternador'],['Motor','Marcha'],['Motor','Radiador'],['Motor','Tablero'],['Motor','Tanque de combustible'],['Instalación','Base']],
+ 'Planta de luz / generador':[['Motor','Batería'],['Motor','Radiador'],['Motor','Tanque de combustible'],['Control','Tablero / controlador'],['Control','Transferencia'],['Eléctrico','Interruptor principal'],['Eléctrico','Cableado']],
+ 'Aireador':[['Equipo','Motor'],['Equipo','Reductor'],['Equipo','Paletas / rotor'],['Equipo','Flotadores'],['Equipo','Estructura'],['Eléctrico','Cable eléctrico'],['Eléctrico','Arrancador']]
+};
+
+const MED0={
+ 'Lubricantes':['SAE 15W-40 (motor diésel)','SAE 10W-30','SAE 10W-40','SAE 20W-50','SAE 5W-30','SAE 25W-60','SAE 40 monogrado','10W-30 JASO MA (moto 4T)','20W-50 JASO MA (moto 4T)','UTTO transmisión-hidráulico (MF M1145)','STOU 15W-40 universal agrícola','Hidráulico ISO 46','Hidráulico ISO 68','Engranes 80W-90 GL-5','Engranes 85W-140 GL-5','Transmisión 75W-90','ATF Dexron III','Aceite para blower ISO 100','Aceite para blower ISO 150','Grasa multiusos EP2 (litio)','Grasa chasis NLGI 2','Anticongelante 50/50','Líquido de frenos DOT 3','Lubricante para cadena'],
+ 'Filtros':['Rosca 3/4-16 UNF','Rosca 13/16-16 UNF','Rosca 1-12 UNF','Rosca M20 x 1.5','Elemento / cartucho','Filtro en línea 1/4"','Filtro en línea 5/16"','Filtro en línea 3/8"','Malla / colador'],
+ 'Valeros / rodamientos':['6201-2RS','6202-2RS','6203-2RS','6204-2RS','6205-2RS','6206-2RS','6207-2RS','6208-2RS','6305-2RS','6306-2RS','6308-2RS','Cónico 30205','Cónico 30206','Chumacera UCP205','Chumacera UCP206','Chumacera UCP207'],
+ 'Bandas':['A-38','A-42','A-46','A-48','A-52','A-56','B-42','B-46','B-48','B-52','B-56','B-60','B-68','3V-500','5V-800','Serpentín (poly-V)'],
+ 'Bujías':['NGK CPR6EA-9','NGK CR7HSA','NGK C7HSA','NGK D8EA','NGK BPR6ES','Champion RN9YC'],
+ 'Llantas':['2.75-18 (moto)','3.00-18 (moto)','90/90-18 (moto)','6.50-16','7.50-16','11.2-24','12.4-24','14.9-24','16.9-24','16.9-30','18.4-30','18.4-34','185R14','205/70R15','245/75R16','265/70R17'],
+ 'Frenos':['Delanteras','Traseras','Zapatas (tambor)'],
+ 'Eléctrico':['Batería 12V 45Ah','Batería 12V 75Ah','Batería 12V 100Ah','Batería moto 12V 5Ah (YTX5L)','Batería moto 12V 7Ah (YTX7L)','Panel solar 50 W','Panel solar 100 W','Panel solar 150 W'],
+ 'Repuestos':[]
+};
+const COL0=['Blanco','Negro','Gris','Plata','Rojo','Azul','Verde','Amarillo','Naranja','Café','Rojo Massey Ferguson','Verde John Deere','Azul New Holland','Sin pintura / galvanizado'];
+const INSX={
+ 'Motocicleta|Honda':[['Lubricantes','Aceite de motor','10W-30 JASO MA (moto 4T)',1,'L','Honda 125: SAE 10W-30, JASO MA, API SG o superior'],['Filtros','Filtro de aire primario','',1,'pza',''],['Bujías','Bujía','',1,'pza',''],['Repuestos','Kit de arrastre (cadena)','',1,'juego',''],['Lubricantes','Lubricante de cadena','Lubricante para cadena','','pza',''],['Frenos','Balatas / pastillas','',1,'juego',''],['Llantas','Llanta delantera','',1,'pza',''],['Llantas','Llanta trasera','',1,'pza',''],['Eléctrico','Batería','',1,'pza','']],
+ 'Tractor|Massey Ferguson':[['Filtros','Filtro de aceite','',1,'pza',''],['Filtros','Filtro de aire primario','Elemento / cartucho',1,'pza',''],['Filtros','Filtro de aire secundario','Elemento / cartucho',1,'pza',''],['Filtros','Filtro de combustible','',1,'pza',''],['Filtros','Filtro separador de agua','',1,'pza',''],['Filtros','Filtro hidráulico','',1,'pza',''],['Lubricantes','Aceite de motor','SAE 15W-40 (motor diésel)','','L','Diésel API CI-4 o superior'],['Lubricantes','Aceite hidráulico / transmisión','UTTO transmisión-hidráulico (MF M1145)','','L','Especificación Massey Ferguson M1145'],['Lubricantes','Refrigerante','Anticongelante 50/50','','L',''],['Lubricantes','Grasa','Grasa multiusos EP2 (litio)','','kg',''],['Bandas','Banda alternador / ventilador','',1,'pza',''],['Llantas','Llanta delantera','',2,'pza',''],['Llantas','Llanta trasera','',2,'pza',''],['Eléctrico','Batería','',1,'pza','']],
+ 'Tractor|Massey Ferguson|290':[['Lubricantes','Aceite hidráulico / transmisión','UTTO transmisión-hidráulico (MF M1145)',41.6,'L','Sistema hidráulico 41.6 L (MF 290)'],['Llantas','Llanta delantera','6.50-16',2,'pza','MF 290 2WD'],['Llantas','Llanta trasera','16.9-24',2,'pza','MF 290 2WD']],
+ 'Tractor|Massey Ferguson|4290':[['Lubricantes','Aceite hidráulico / transmisión','UTTO transmisión-hidráulico (MF M1145)',45,'L','Sistema hidráulico 45 L (MF 4290)'],['Llantas','Llanta delantera','14.9-24',2,'pza','MF 4290'],['Llantas','Llanta trasera','18.4-34',2,'pza','MF 4290']]
+};
+function insX(r){return {cat:r[0],pieza:r[1],medida:r[2],marca:'',parte:'',cant:r[3],uni:r[4],nota:r[5]||''}}
+function sugeridos(t,m,mo){const base=(S.ins[t]||[]).map(clone);const ap=k=>{(S.ins[k]||[]).forEach(x=>{const i=base.findIndex(b=>b.pieza===x.pieza);if(i>=0)base[i]={...base[i],...Object.fromEntries(Object.entries(x).filter(([kk,v])=>v!==''&&v!=null))};else base.push(clone(x))})};
+  if(m)ap(t+'|'+m);if(m&&mo)ap(t+'|'+m+'|'+mo);return base}
+const TIPO_IC={'Tractor':'🚜','Camioneta':'🛻','Motocicleta':'🏍️','Cuatrimoto':'🛞','Cosechadora':'🦐','Alimentadora con blower':'🌀','Remolque':'🛒','Alimentador automático':'☀️','Blower (maternidad)':'💨','Bomba':'💧','Motor estacionario':'⚙️','Planta de luz / generador':'⚡','Aireador':'🌊','Desbrozadora / desmalezadora':'🌿'};
+const AREA_IC={'Producción':'🦐','Maternidades':'🐣','Mantenimiento':'🛠️','Cárcamos':'💧','Cosechas':'🧺'};
+const EST_C={'Activo':'#2E9C83','Inactivo':'#E8603C','En mantenimiento':'#3B7BE0','Baja':'#8A8580'};
+const icT=t=>TIPO_IC[t]||'🔧',icA=a=>AREA_IC[a]||'📍';
+function migrate(){
+  if(!S||typeof S!=='object'||!Array.isArray(S.units))S=defaults();
+  if(!S.cat||typeof S.cat!=='object')S.cat={};
+  for(const k in CAT0){if(!Array.isArray(S.cat[k]))S.cat[k]=clone(CAT0[k])}
+  S.v=+S.v||1;
+  S.units=S.units.filter(u=>u&&typeof u==='object');
+  S.units.forEach(u=>{if(!Array.isArray(u.refs))u.refs=[];if(!u.tec||typeof u.tec!=='object')u.tec={}});
+  if(!S.v||S.v<2){const OLD=['Alimentación','Bombeo / cárcamos','Taller / mantenimiento','Administración','Vigilancia','Electricidad'];const keep=S.cat.areas.filter(a=>!OLD.includes(a)||S.units.some(u=>u.area===a));S.cat.areas=[...CAT0.areas,...keep.filter(a=>!CAT0.areas.includes(a))];S.v=2;}
+  if(S.v<3){const RM=['Cuatrimoto','Desbrozadora / desmalezadora','Polaris','Can-Am','Stihl','Husqvarna'];const used=v=>S.units.some(u=>u.tipo===v||u.marca===v);S.cat.tipos=S.cat.tipos.filter(t=>!RM.includes(t)||used(t));S.cat.marcas=S.cat.marcas.filter(t=>!RM.includes(t)||used(t));S.v=3;}
+  if(!S.ins){S.ins={};for(const k in INS0)S.ins[k]=INS0[k].map(insFromRow)}
+  if(!S.cat.marcasTipo||Array.isArray(S.cat.marcasTipo)){S.cat.marcasTipo=clone(MT0);S.cat.modelos=clone(MOD0);S.cat.anios=aniosList();S.units.forEach(u=>{if(u.tipo&&u.marca){const L=getList('marcasTipo:'+u.tipo);if(!L.includes(u.marca))L.push(u.marca)}})}
+  if(S.v<4){PIEZAS_EXTRA.forEach(x=>{if(!S.cat.piezas.includes(x))S.cat.piezas.push(x)});S.units.forEach(u=>u.refs=u.refs.map(normRef));S.v=4;}
+  if(!S.comp){S.comp={};for(const k in COMP0)S.comp[k]=COMP0[k].map(r=>({g:r[0],nombre:r[1]}))}
+  if(S.v<6){const L=getList('marcasTipo:Alimentador automático');['JetFeeder','AQ1 Systems'].forEach(m=>{if(!L.includes(m))L.unshift(m);if(!S.cat.marcas.includes(m))S.cat.marcas.push(m)});const M=getList('modelos:Alimentador automático|AQ1 Systems');['SD100','SF200','SD100 + SF200'].forEach(x=>{if(!M.includes(x))M.push(x)});
+  S.units.forEach(u=>{if(!u.comp){u.comp=[];(u.fal||[]).forEach(f=>{if(f.item&&f.est!=='Resuelto')u.comp.push({g:'Otros',nombre:f.item,est:'falta',nota:f.nota||''})})}});S.v=6;}
+  if(S.v<7){const MAP={'Operando':'Activo','Operando con detalles':'Activo','En taller':'En mantenimiento','Fuera de servicio':'Inactivo','Baja / chatarra':'Baja'};S.units.forEach(u=>{if(MAP[u.estado])u.estado=MAP[u.estado];delete u.levanto});S.cat.estados=['Activo','Inactivo','En mantenimiento','Baja'].concat(S.cat.estados.filter(e=>!MAP[e]&&!['Activo','Inactivo','En mantenimiento','Baja'].includes(e)));S.v=7;}
+  if(S.v<8){S.units.forEach(u=>{if(u.estado==='En servicio')u.estado='En mantenimiento'});S.cat.estados=S.cat.estados.map(e=>e==='En servicio'?'En mantenimiento':e);S.v=8;}
+  if(S.v<9){S.cat.medidas=S.cat.medidas&&!Array.isArray(S.cat.medidas)?S.cat.medidas:clone(MED0);if(!Array.isArray(S.cat.colores))S.cat.colores=clone(COL0);for(const k in INSX)if(!S.ins[k])S.ins[k]=INSX[k].map(insX);
+    const MF=getList('marcasTipo:Tractor');if(MF.includes('Massey Ferguson')){MF.splice(MF.indexOf('Massey Ferguson'),1);MF.unshift('Massey Ferguson')}const HO=getList('marcasTipo:Motocicleta');if(HO.includes('Honda')){HO.splice(HO.indexOf('Honda'),1);HO.unshift('Honda')}
+    const hm=getList('modelos:Motocicleta|Honda');['CGL 125','Cargo 125'].reverse().forEach(x=>{if(hm.includes(x))hm.splice(hm.indexOf(x),1);hm.unshift(x)});
+    S.units.forEach(u=>{if(!u.color&&u.tec&&u.tec.color){u.color=u.tec.color}if(u.tec)delete u.tec.color;(u.refs||[]).forEach(r=>{if(r.medida&&r.cat){const L=getList('medidas:'+r.cat);if(!L.includes(r.medida))L.push(r.medida)}})});S.v=9;}
+  if(S.v<10&&S.comp){const add=(t,arr)=>{if(!S.comp[t])S.comp[t]=[];arr.forEach(([g,n])=>{if(!S.comp[t].some(c=>c.nombre===n))S.comp[t].push({g,nombre:n})})};
+    add('Motocicleta',[['Accesorios','Parrilla'],['Mecánico','Cadena'],['Exterior','Salpicaderas']]);add('Remolque',[['Chasis','Fierros / estructura'],['Chasis','Tornillería / pasadores'],['Chasis','Tablas / piso']]);add('Tractor',[['Operación','Contrapesos'],['Seguridad','Tornillería']]);add('Cosechadora',[['Chasis','Luces']]);add('Alimentadora con blower',[['Chasis','Tornillería']]);S.v=Math.max(S.v,10)}
+  S.units=S.units.filter(u=>u&&typeof u==='object');
+  const LEG={'Operando':'Activo','Operando con detalles':'Activo','En taller':'En mantenimiento','En servicio':'En mantenimiento','Fuera de servicio':'Inactivo','Baja / chatarra':'Baja'};
+  S.units.forEach(u=>{if(LEG[u.estado])u.estado=LEG[u.estado];if(!Array.isArray(u.comp)){u.comp=[];(Array.isArray(u.fal)?u.fal:[]).forEach(f=>{if(f&&f.item&&f.est!=='Resuelto')u.comp.push({g:'Otros',nombre:f.item,est:'falta',nota:f.nota||''})})}
+    u.id=u.id||(Date.now().toString(36)+Math.random().toString(36).slice(2,8));['tipo','eco','marca','modelo','anio','serie','sitio','area','modulo','resp','med','lectura','fecha','notas','color'].forEach(k=>{if(u[k]==null)u[k]=''});u.anio=String(u.anio);u.estado=u.estado||'Activo';
+    if(!u.tec||typeof u.tec!=='object')u.tec={};u.refs=(Array.isArray(u.refs)?u.refs:[]).map(normRef);u.comp=Array.isArray(u.comp)?u.comp:[];u.fotos=Array.isArray(u.fotos)?u.fotos:[];delete u.fal;delete u.svc;delete u.hist;delete u.levanto});
+  if(!Array.isArray(S.del))S.del=[];S.ts=+S.ts||0;
+  delete S.tpl;delete S.cat.faltantes;
+}
+migrate();
+const INIT_TS=+S.ts||0;
+let saveT=null;
+function saveSoon(){clearTimeout(saveT);saveT=setTimeout(()=>{saveT=null;save()},500)}
+function saveFlush(){if(saveT){clearTimeout(saveT);saveT=null;save()}fbFlush()}
+addEventListener('pagehide',saveFlush);document.addEventListener('visibilitychange',()=>{if(document.hidden)saveFlush()});
+function save(){const lb=document.getElementById('savedLbl');S.ts=Date.now();FB.nSave=(FB.nSave||0)+1;fbSetDirty(true);try{localStorage.setItem(LS,JSON.stringify(S));storageOK=true;if(lb&&!FB.on)lb.textContent='Guardado '+new Date().toLocaleTimeString('es-MX',{hour:'2-digit',minute:'2-digit'})}catch(e){storageOK=false;if(lb)lb.textContent='⚠ No se está guardando';toast('No se pudo guardar en este navegador: descarga un respaldo (⚙️)')}fbPushSoon()}
+
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const fmtD=s=>{if(!s)return '';const [y,m,d]=s.split('-');return d+'/'+m+'/'+y};
+const n=v=>v===''||v==null?'':Number(v).toLocaleString('es-MX');
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('on'),2200)}
+
+/* ===================== SELECT CON "AÑADIR" ===================== */
+function opts(cat,val,blank='— Selecciona —'){
+  const list=getList(cat);let h=`<option value="">${blank}</option>`;
+  const arr=list.slice();if(val&&!arr.includes(val))arr.push(val);
+  arr.forEach(o=>h+=`<option ${o===val?'selected':''}>${esc(o)}</option>`);
+  return h+`<option value="__add__">➕ Añadir nueva…</option>`;
+}
+function selHTML(cat,val,attrs=''){return `<select data-cat="${esc(cat)}" data-prev="${esc(val||'')}" ${attrs}>${opts(cat,val)}</select>`}
+let addCtx=null;
+document.addEventListener('focusin',e=>{if(e.target.matches('select[data-cat]'))e.target.dataset.prev=e.target.value});
+document.addEventListener('change',e=>{
+  const s=e.target;if(!s.matches('select[data-cat]'))return;
+  if(s.value!=='__add__'){s.dataset.prev=s.value;return}
+  if(s.value==='__add__'){s.value=s.dataset.prev||'';addCtx=s;$('mAddT').textContent='Añadir a: '+catLabel(s.dataset.cat);$('mAddIn').value='';$('mAdd').classList.add('on');setTimeout(()=>$('mAddIn').focus(),50);e.stopImmediatePropagation();}
+},true);
+function closeAdd(){$('mAdd').classList.remove('on');addCtx=null}
+function confirmAdd(){
+  const v=$('mAddIn').value.trim();if(!v||!addCtx){closeAdd();return}
+  const cat=addCtx.dataset.cat;const fromGrid=addCtx.id==='f-tipo'&&!$('mUnit').classList.contains('on');
+  const L=getList(cat);if(!L.some(x=>x.toLowerCase()===v.toLowerCase())){L.push(v);if(cat==='anios')L.sort((a,b)=>b-a)}
+  const val=L.find(x=>x.toLowerCase()===v.toLowerCase());
+  if(cat.startsWith('marcasTipo:')&&!S.cat.marcas.includes(val))S.cat.marcas.push(val);
+  addCtx.innerHTML=opts(cat,val);addCtx.value=val;addCtx.dataset.prev=val;
+  addCtx.dispatchEvent(new Event('change',{bubbles:true}));
+  if(cat==='tipos'){if(!S.ins[val])S.ins[val]=[];if(!S.comp[val])S.comp[val]=[]}
+  save();closeAdd();renderCats();refreshFilters();if($('pk-tipo'))renderPickers();toast('Añadido: '+val);if(fromGrid)openNew(val);
+}
+$('mAddIn').addEventListener('keydown',e=>{if(e.key==='Enter')confirmAdd();if(e.key==='Escape')closeAdd()});
+
+/* ===================== FORMULARIO ===================== */
+const GEN=['eco','serie','med','lectura','fecha','notas'];
+const GENSEL={tipo:'tipos',sitio:'sitios',area:'areas',modulo:'modulos',resp:'responsables',estado:'estados',color:'colores'};
+const TEC=['hp','kw','rpm','motorModelo','motorSerie','cil','litros','fase','amp','blowerModelo','blowerTipo','cfm','psi','blowerTrans','tolva','panel','bateria','control','ejes','capTon','rodada','enganche','placas','llantas','seguro','capacidad','implementos'];
+const TECSEL={motorMarca:'marcasMotor',comb:'combustibles',trans:'transmisiones',trac:'tracciones',volt:'voltajes',motorElec:'motoresElec',blowerMarca:'marcasTipo:Blower (maternidad)'};
+let cur=null;
+
+function blank(){return {fotos:[],id:'',tipo:'',eco:'',marca:'',modelo:'',anio:'',serie:'',sitio:'',area:'',modulo:'',resp:'',estado:'Activo',color:'',med:'h',lectura:'',fecha:today(),notas:'',tec:{},refs:[],comp:[]}}
+function fillForm(){
+  const u=cur;
+  for(const k in GENSEL)$('w-'+k).innerHTML=selHTML(GENSEL[k],u[k],`id="f-${k}"`);
+  GEN.forEach(k=>$('f-'+k).value=u[k]??'');
+  buildMM();
+  for(const k in TECSEL)$('w-'+k).innerHTML=selHTML(TECSEL[k],u.tec[k],`id="t-${k}"`);
+  TEC.forEach(k=>$('t-'+k).value=u.tec[k]??'');
+  setTitle();
+  ['btnDup','btnFicha','btnDel'].forEach(b=>$(b).style.display=u.id?'':'none');
+  $('f-tipo').addEventListener('change',onTipo);
+  $('f-med').onchange=()=>{cur.med=$('f-med').value;lectLbl()};
+  $('f-lectura').oninput=()=>{cur.lectura=$('f-lectura').value};
+  if(!cur.comp)cur.comp=[];if(!cur.fotos)cur.fotos=[];compSugerencias();renderFotos();renderPickers();applyGroups();lectLbl();renderRefs();renderComp();
+}
+function lectLbl(){const m=$('f-med').value;$('lbl-lect').firstChild.textContent=m==='h'?'Lectura actual (horas)':m==='km'?'Lectura actual (km)':'Lectura actual (no aplica)';$('f-lectura').disabled=!m}
+function applyGroups(){
+  const t=$('f-tipo').value;const g=TIPOS[t]?TIPOS[t].g:ALLG;
+  document.querySelectorAll('#p-tec [data-g]').forEach(el=>{el.style.display=el.dataset.g.split(' ').some(x=>g.includes(x))?'':'none'});
+  $('tecHint').textContent=t?('Campos para '+t+'. Llena lo que traiga la placa o el manual.'):'Elige primero el tipo de unidad en «General» para ver solo los campos que aplican.';
+}
+function nextEco(t){const p=TIPOS[t]?TIPOS[t].pre:(t||'EQ').normalize('NFD').replace(/[^A-Za-z]/g,'').slice(0,3).toUpperCase();let mx=0;S.units.forEach(u=>{const m=(u.eco||'').match(new RegExp('^'+p+'-(\\d+)$'));if(m)mx=Math.max(mx,+m[1])});return p+'-'+String(mx+1).padStart(3,'0')}
+function onTipo(){
+  const t=$('f-tipo').value;if(t==='__add__')return;
+  readMM();cur.tipo=t;buildMM();applyGroups();setTitle();
+  if(t&&!cur.id&&!$('f-eco').value)$('f-eco').value=nextEco(t);
+  if(TIPOS[t]&&!cur.id){$('f-med').value=TIPOS[t].med;cur.med=TIPOS[t].med;lectLbl()}
+  if(t&&!cur.id&&!cur.comp.length)loadComp(false);
+}
+function readMM(){['marca','modelo','anio'].forEach(k=>{const el=$('f-'+k);if(el&&el.value!=='__add__'&&!el.disabled)cur[k]=el.value})}
+function buildMM(){
+  const t=$('f-tipo').value;
+  $('w-marca').innerHTML=selHTML(t?'marcasTipo:'+t:'marcas',cur.marca,'id="f-marca"');
+  $('w-anio').innerHTML=selHTML('anios',cur.anio,'id="f-anio"');
+  $('f-marca').addEventListener('change',()=>{const v=$('f-marca').value;if(v==='__add__')return;if(v!==cur.marca)cur.modelo='';cur.marca=v;buildModelo()});
+  $('f-anio').addEventListener('change',()=>{if($('f-anio').value!=='__add__')cur.anio=$('f-anio').value});
+  buildModelo();
+}
+function buildModelo(){
+  const t=$('f-tipo').value,m=$('f-marca').value;
+  if(!m){$('w-modelo').innerHTML=`<select id="f-modelo" disabled><option value="${esc(cur.modelo)}">${cur.modelo?esc(cur.modelo):'— Elige primero la marca —'}</option></select>`;return}
+  $('w-modelo').innerHTML=selHTML('modelos:'+t+'|'+m,cur.modelo,'id="f-modelo"');
+  $('f-modelo').addEventListener('change',()=>{if($('f-modelo').value!=='__add__')cur.modelo=$('f-modelo').value});
+}
+function readForm(){
+  const u=cur;readMM();for(const k in GENSEL)u[k]=$('f-'+k).value;GEN.forEach(k=>u[k]=$('f-'+k).value);
+  for(const k in TECSEL)u.tec[k]=$('t-'+k).value;TEC.forEach(k=>u.tec[k]=$('t-'+k).value);
+  for(const k in u.tec)if(u.tec[k]==='')delete u.tec[k];
+}
+let snap='';
+function snapNow(){try{readForm()}catch(e){}return JSON.stringify(cur)}
+function openUnit(){$('mUnit').classList.add('on');$('mUnit').scrollTop=0;document.body.style.overflow='hidden';document.body.classList.add('modal-open');snap=snapNow()}
+function closeUnit(force){if(force!==true&&$('mUnit').classList.contains('on')&&snapNow()!==snap){uiAsk('Tienes cambios sin guardar','Si sales ahora se perderá lo que capturaste en esta unidad.',[{t:'Seguir editando'},{t:'Salir sin guardar',c:'danger'},{t:'Guardar y salir',c:'ok'}]).then(r=>{if(r===1)closeUnit(true,true);else if(r===2)saveUnit()});return}if(force!==true||arguments[1])fotosDiscard();$('mUnit').classList.remove('on');document.body.style.overflow='';document.body.classList.remove('modal-open')}
+addEventListener('beforeunload',e=>{if($('mUnit').classList.contains('on')&&snapNow()!==snap){e.preventDefault();e.returnValue=''}});
+function setTitle(){const t=$('f-tipo').value;$('formIcon').textContent=icT(t);$('formTitle').textContent=cur.id?('Editando '+(cur.eco||'unidad')):('Registrar '+(t||'unidad').toLowerCase());$('formSub').textContent=cur.id?t:'Llena lo que tengas a la mano; lo demás se completa después'}
+function newUnit(){cur=blank();fillForm()}
+function openNew(t){sessAdd=[];sessDel=[];cur=blank();fillForm();$('f-tipo').innerHTML=opts('tipos',t);$('f-tipo').value=t;onTipo();setTitle();showPane('p-gen');openUnit()}
+function editUnit(id){const u=S.units.find(x=>x.id===id);if(!u)return;sessAdd=[];sessDel=[];cur=clone(u);fillForm();showPane('p-gen');openUnit()}
+function saveUnit(){
+  readForm();
+  if(!cur.tipo){toast('Elige el tipo de unidad');showPane('p-gen');return}
+  if(!cur.eco)cur.eco=nextEco(cur.tipo);
+  const dup=S.units.find(x=>String(x.eco||'').toLowerCase()===String(cur.eco).toLowerCase()&&x.id!==cur.id);
+  if(dup&&!confirm('Ya existe una unidad con el económico '+cur.eco+'. ¿Guardar de todos modos?'))return;
+  cur.refs=cur.refs.filter(r=>r.pieza||r.marca||r.parte);cur.comp=cur.comp.filter(c=>c.nombre);
+  if(!cur.id){cur.id=uid();S.units.push(clone(cur))}else{const i=S.units.findIndex(x=>x.id===cur.id);S.units[i]=clone(cur)}
+  save();fotosCommit(cur).then(()=>renderAll());renderAll();fillForm();closeUnit(true);toast('Unidad '+cur.eco+' guardada');
+}
+function dupUnit(){readForm();const c=clone(cur);c.id='';c.eco=nextEco(c.tipo);c.serie='';c.lectura='';c.comp.forEach(x=>{x.est='';x.nota=''});c.fotos=[];sessAdd=[];sessDel=[];if(c.tec){delete c.tec.placas;delete c.tec.motorSerie}cur=c;fillForm();$('mUnit').scrollTop=0;toast('Copia lista: cambia lo necesario y guarda')}
+function delUnit(){if(!cur.id)return;delUnitId(cur.id);return;const delU=S.units.find(x=>x.id===cur.id);S.units=S.units.filter(x=>x.id!==cur.id);(S.del=S.del||[]).push(cur.id);save();fotosBorrarUnidad(delU||cur);fotosDiscard();renderAll();closeUnit(true);newUnit();toast('Unidad eliminada')}
+
+function renderPickers(){
+  const tv=$('f-tipo').value,av=$('f-area').value,ev=$('f-estado').value;
+  const tl=S.cat.tipos.slice();if(tv&&!tl.includes(tv))tl.push(tv);
+  $('pk-tipo').innerHTML=S.cat.tipos.map(t=>`<button type="button" class="pk" onclick="openNew(this.dataset.v)" data-v="${esc(t)}"><span class="e">${icT(t)}</span>${esc(t)}</button>`).join('')+`<button type="button" class="pk add" onclick="pickAdd('tipo')"><span class="e">➕</span>Otro</button>`;
+  const al=S.cat.areas.slice();if(av&&!al.includes(av))al.push(av);
+  $('pk-area').innerHTML=al.map(a=>`<button type="button" class="pk${a===av?' on':''}" onclick="pick('area',this.dataset.v)" data-v="${esc(a)}"><span class="e">${icA(a)}</span>${esc(a)}</button>`).join('')+`<button type="button" class="pk add" onclick="pickAdd('area')"><span class="e">➕</span>Otra</button>`;
+  if($('pk-estado'))$('pk-estado').innerHTML=S.cat.estados.map(e=>`<button type="button" class="sm${e===ev?' on':''}" onclick="pick('estado',this.dataset.v)" data-v="${esc(e)}"><i class="dot" style="background:${EST_C[e]||'#8A8580'}"></i>${esc(e)}</button>`).join('');
+}
+function pick(k,v){const s=$('f-'+k);s.value=(s.value===v&&k!=='estado'&&k!=='tipo')?'':v;s.dispatchEvent(new Event('change',{bubbles:true}));renderPickers()}
+function pickAdd(k){const s=$('f-'+k);s.dataset.prev=s.value;s.value='__add__';s.dispatchEvent(new Event('change',{bubbles:true}))}
+/* --- refacciones --- */
+function insRowHTML(r,i,attr,withEst){const A=k=>`${attr} data-i="${i}" data-k="${k}"`;return `<tr class="${withEst&&r.est==='falta'?'irow-falta':''}">${withEst?`<td><select class="estsel ${r.est==='falta'?'f':'l'}" ${A('est')}><option value="lleva" ${r.est!=='falta'?'selected':''}>✓ Lleva</option><option value="falta" ${r.est==='falta'?'selected':''}>✗ Le hace falta</option></select></td>`:''}
+   <td>${selHTML('catIns',r.cat,A('cat'))}</td>
+   <td>${selHTML('piezas',r.pieza,A('pieza'))}</td>
+   <td>${selHTML('medidas:'+(r.cat||'Repuestos'),r.medida,A('medida'))}</td>
+   <td>${selHTML('marcasPieza',r.marca,A('marca'))}</td>
+   <td><input value="${esc(r.parte)}" ${A('parte')} placeholder="Ej. LF3349"></td>
+   <td><input type="number" min="0" step="any" value="${esc(r.cant)}" ${A('cant')}></td>
+   <td><select ${A('uni')}>${S.cat.unidades.map(o=>`<option ${o===r.uni?'selected':''}>${esc(o)}</option>`).join('')}</select></td>
+   <td><input value="${esc(r.nota)}" ${A('nota')}></td>`}
+const catOrd=c=>{const i=S.cat.catIns.indexOf(c);return i<0?99:i};
+function renderRefs(){
+  $('refBody').innerHTML=cur.refs.map((r,i)=>insRowHTML(r,i,'data-l="refs"',true)+`<td><button class="x" onclick="rmRow('refs',${i})" title="Quitar">×</button></td></tr>`).join('')||`<tr><td colspan="10" class="empty">Sin insumos. Agrega con «+ Agregar insumo» o usa «Cargar sugeridos del tipo».</td></tr>`;
+  $('cRef').textContent=cur.refs.length;
+}
+function addRef(){cur.refs.push({est:'lleva',cat:'Repuestos',pieza:'',medida:'',marca:'',parte:'',cant:1,uni:'pza',nota:''});renderRefs()}
+function addRefSet(manual){
+  readMM();const t=$('f-tipo').value;const tp=sugeridos(t,cur.marca,cur.modelo);
+  if(!t){toast('Elige primero el tipo de unidad');return}
+  if(!tp.length){if(manual)toast('Este tipo no tiene insumos sugeridos; puedes agregarlos en ⚙️ Catálogos');return}
+  let n0=0;tp.forEach(x=>{if(!cur.refs.some(r=>r.pieza===x.pieza)){cur.refs.push({...clone(x),est:'lleva'});n0++}});
+  cur.refs.sort((a,b)=>catOrd(a.cat)-catOrd(b.cat));renderRefs();if(manual)toast(n0?n0+' insumos agregados':'Ya tiene todos los insumos de la plantilla');
+}
+/* --- componentes --- */
+function loadComp(manual){const t=$('f-tipo').value;const tp=S.comp[t]||[];if(!t){toast('Elige primero el tipo de unidad');return}
+  if(!tp.length){if(manual)toast('Este tipo no tiene componentes; agrégalos en ⚙️ Catálogos');return}
+  let n0=0;tp.forEach(x=>{if(!cur.comp.some(c=>c.nombre===x.nombre)){cur.comp.push({g:x.g,nombre:x.nombre,est:'',nota:''});n0++}});renderComp();if(manual)toast(n0?n0+' componentes agregados':'Ya tiene todos los componentes del tipo')}
+function renderComp(){
+  const C=cur.comp;let h='',last=null;
+  C.forEach((c,i)=>{if(c.g!==last){h+=`<div class="cgrp">${esc(c.g||'Otros')}</div>`;last=c.g}
+    h+=`<div class="crow ${c.est}"><span class="cn">${esc(c.nombre)}</span><div class="seg"><button class="t${c.est==='tiene'?' on':''}" onclick="setComp(${i},'tiene')">✓ Tiene</button><button class="f${c.est==='falta'?' on':''}" onclick="setComp(${i},'falta')">✗ Falta</button><button class="d${c.est==='danado'?' on':''}" onclick="setComp(${i},'danado')">⚠ Dañado</button></div><input value="${esc(c.nota)}" data-l="comp" data-i="${i}" data-k="nota" placeholder="Nota (marca, medida, detalle…)"><button class="x" onclick="rmRow('comp',${i})" title="Quitar">×</button></div>`});
+  $('compBody').innerHTML=h||'<div class="empty">Sin componentes. Usa «Cargar componentes del tipo» o agrega uno abajo.</div>';
+  $('cComp').textContent=C.filter(c=>c.est==='falta'||c.est==='danado').length;
+}
+function setComp(i,e){const c=cur.comp[i];c.est=c.est===e?'':e;renderComp()}
+function compAll(e){cur.comp.forEach(c=>{if(!c.est)c.est=e});renderComp()}
+const COMUNES=['Luces','Faro','Calavera','Direccionales','Espejo','Parrilla','Cadena','Fierro / soporte','Fierros / estructura','Tornillería','Pasador / perno','Tuercas y birlos','Salpicadera','Defensa','Asiento','Manubrio','Pedal','Palanca','Cable','Switch / encendido','Claxon','Llanta','Rin','Cámara','Tapón de tanque','Tapa','Seguro / chapa','Bisagra','Lona','Tablas / piso','Redilas','Gato','Cadena de seguridad','Enganche','Placa','Tarjeta de circulación','Batería','Mangueras','Abrazaderas','Guardas','Pintura'];
+function compSugerencias(){const set=new Set(COMUNES);(S.cat.compExtra||[]).forEach(x=>set.add(x));for(const t in S.comp)(S.comp[t]||[]).forEach(c=>c.nombre&&set.add(c.nombre));S.units.forEach(u=>(u.comp||[]).forEach(c=>c.nombre&&set.add(c.nombre)));$('dlComp').innerHTML=[...set].sort((a,b)=>a.localeCompare(b)).map(x=>`<option value="${esc(x)}">`).join('')}
+function recordaComp(v){if(!Array.isArray(S.cat.compExtra))S.cat.compExtra=[];const known=COMUNES.includes(v)||Object.values(S.comp).some(L=>(L||[]).some(c=>c.nombre===v));if(!known&&!S.cat.compExtra.includes(v))S.cat.compExtra.push(v)}
+function addComp(est){const v=$('compNew').value.trim();if(!v){$('compNew').focus();toast('Escribe qué le falta');return}const nota=$('compNewNota').value.trim();
+  const ex=cur.comp.find(c=>c.nombre.toLowerCase()===v.toLowerCase());if(ex){ex.est=est||'falta';if(nota)ex.nota=nota}else cur.comp.unshift({g:'Agregado a mano',nombre:v,est:est||'falta',nota});
+  recordaComp(v);$('compNew').value='';$('compNewNota').value='';renderComp();compSugerencias();toast(v+': '+({falta:'le falta',danado:'dañado',tiene:'lo tiene'}[est]||'le falta'))}
+let qfId=null;
+function abrirQF(id){const u=S.units.find(x=>x.id===id);if(!u)return;qfId=id;compSugerencias();$('qfT').textContent='Anotar lo que le falta · '+(u.eco||'');$('qfSub').textContent=[u.tipo,u.marca,u.modelo].filter(Boolean).join(' · ');$('qfIn').value='';$('qfNota').value='';
+  const P=(u.comp||[]).filter(c=>c.est==='falta'||c.est==='danado');$('qfList').innerHTML=P.length?'Ya anotado: '+P.map(c=>`<span class="pill ${c.est==='falta'?'p-bad':'p-warn'}" style="margin:2px">${esc(c.nombre)}</span>`).join(''):'';
+  $('mQF').classList.add('on');setTimeout(()=>$('qfIn').focus(),60)}
+function cerrarQF(){$('mQF').classList.remove('on');qfId=null}
+function guardarQF(est){const u=S.units.find(x=>x.id===qfId);const v=$('qfIn').value.trim();if(!u)return cerrarQF();if(!v){$('qfIn').focus();toast('Escribe qué le falta');return}const nota=$('qfNota').value.trim();
+  if(!Array.isArray(u.comp))u.comp=[];const ex=u.comp.find(c=>c.nombre.toLowerCase()===v.toLowerCase());if(ex){ex.est=est;if(nota)ex.nota=nota}else u.comp.unshift({g:'Agregado a mano',nombre:v,est,nota});
+  recordaComp(v);save();renderAll();toast(u.eco+': '+v+(est==='falta'?' — le falta':' — dañado'));abrirQF(u.id)}
+addEventListener('keydown',e=>{if(e.key==='Escape'&&$('mQF').classList.contains('on'))cerrarQF()});
+/* --- faltantes --- */
+/* --- servicios --- */
+function rmRow(l,i){cur[l].splice(i,1);({refs:renderRefs,comp:renderComp})[l]()}
+document.addEventListener('input',e=>{const el=e.target;if(!el.dataset.l||!cur||el.value==='__add__')return;const row=(cur[el.dataset.l]||[])[+el.dataset.i];if(row)row[el.dataset.k]=el.value});
+document.addEventListener('change',e=>{const el=e.target;if(!el.dataset.l||!cur||el.value==='__add__')return;const row=(cur[el.dataset.l]||[])[+el.dataset.i];if(!row)return;row[el.dataset.k]=el.value;if(el.dataset.l==='refs'&&(el.dataset.k==='cat'||el.dataset.k==='est'))renderRefs()});
+
+
+/* ===================== TABS / NAV ===================== */
+function showPane(p){document.querySelectorAll('#ftabs .tab').forEach(t=>t.classList.toggle('on',t.dataset.p===p));document.querySelectorAll('.pane').forEach(x=>x.classList.toggle('on',x.id===p))}
+document.querySelectorAll('#ftabs .tab').forEach(t=>t.onclick=()=>showPane(t.dataset.p));
+function go(id){document.getElementById(id).scrollIntoView({behavior:'smooth'})}
+document.querySelectorAll('.dock button[data-s]').forEach(b=>b.onclick=()=>go(b.dataset.s));
+const secs=[...document.querySelectorAll('main section')];
+function spy(){let on=secs[0].id;secs.forEach(s=>{if(s.getBoundingClientRect().top<window.innerHeight*.35)on=s.id});document.querySelectorAll('.dock button[data-s]').forEach(b=>b.classList.toggle('on',b.dataset.s===on))}
+addEventListener('scroll',spy,{passive:true});
+
+/* ===================== TEMA ===================== */
+function setTheme(t){if(t==='blanco')document.documentElement.removeAttribute('data-theme');else document.documentElement.setAttribute('data-theme',t);try{localStorage.setItem('gasf-theme',t)}catch(e){}document.querySelectorAll('#themeSel button').forEach(b=>b.classList.toggle('on',b.dataset.t===t))}
+document.querySelectorAll('#themeSel button').forEach(b=>b.onclick=()=>setTheme(b.dataset.t));
+setTheme(document.documentElement.getAttribute('data-theme')||'blanco');
+
+/* ===================== RESUMEN ===================== */
+const estPill=e=>{const c={'Activo':'p-ok','Inactivo':'p-bad','En mantenimiento':'p-info','Baja':'p-mut'}[e]||'p-mut';return e?`<span class="pill ${c}">${esc(e)}</span>`:''};
+function counts(u){const C=u.comp||[];const fa=C.filter(c=>c.est==='falta').length,da=C.filter(c=>c.est==='danado').length,sr=C.filter(c=>!c.est).length,fi=(u.refs||[]).filter(r=>r.est==='falta'&&r.pieza).length;return {fa,da,sr,fi,tot:C.length,rev:C.length-sr}}
+function compPill(c){return c.fa||c.da?[c.fa?`<span class="pill p-bad">${c.fa} falta${c.fa>1?'n':''}</span>`:'',c.da?`<span class="pill p-warn">${c.da} dañado${c.da>1?'s':''}</span>`:''].join(' '):c.tot&&!c.sr?'<span class="pill p-ok">Completo</span>':'<span class="pill p-mut">—</span>'}
+function revPill(c){return c.tot?`<span class="pill ${c.sr?'p-info':'p-ok'}">${c.rev}/${c.tot} revisados</span>`:'<span class="pill p-mut">—</span>'}
+function bars(el,obj,cols){
+  const arr=Object.entries(obj).sort((a,b)=>b[1]-a[1]);const mx=Math.max(1,...arr.map(a=>a[1]));
+  el.innerHTML=arr.length?arr.map(([k,v],i)=>{const c=cols[i%cols.length];return `<div class="bio"><div class="row"><span>${esc(k)}</span><b>${v}</b></div><div class="trk"><div class="fill" style="width:${v/mx*100}%;--c1:${c[0]};--c2:${c[1]};--glow-color:${c[1]}66"></div></div></div>`}).join(''):'<div class="empty">Aún no hay unidades capturadas</div>';
+}
+const PAL=[['#1F4E79','#3498DB'],['#007A68','#00C9A7'],['#8B5A2B','#F4A261'],['#7A1A22','#E63946'],['#1A6EA8','#3A9BD5'],['#4A6A8A','#8FA8C0']];
+function renderResumen(){
+  const U=S.units;let tFa=0,tDa=0,tFi=0,op=0,mal=0,srv=0,comp=0;U.forEach(u=>{const c=counts(u);tFa+=c.fa;tDa+=c.da;tFi+=c.fi;if(c.tot&&!c.sr&&!c.fa&&!c.da)comp++;if(u.estado==='Activo')op++;if(u.estado==='Inactivo')mal++;if(u.estado==='En mantenimiento')srv++});
+  const hp=U.reduce((a,u)=>a+(+u.tec.hp||0),0);
+  const K=[['Unidades registradas',U.length,'en '+new Set(U.map(u=>u.sitio).filter(Boolean)).size+' sitios','#1F4E79'],['Activos',op,U.length?Math.round(op/U.length*100)+'% del total':'—','#007A68'],['Inactivos',mal,'sin operar','#C0303B'],['En mantenimiento',srv,'en taller / reparación','#1A6EA8'],['Componentes que faltan',tFa,'en '+U.filter(u=>counts(u).fa).length+' unidades','#C0303B'],['Componentes dañados',tDa,'en '+U.filter(u=>counts(u).da).length+' unidades','#D97B1A'],['Insumos que hacen falta',tFi,'en '+U.filter(u=>counts(u).fi).length+' unidades','#D97B1A'],['Unidades completas',comp,'revisadas sin faltantes','#007A68'],['Potencia total',n(hp)+' HP','suma de HP capturados','#1A6EA8']];
+  $('kpis').innerHTML=K.map(k=>`<div class="card kpi" style="--acc:${k[3]}"><div class="lb">${k[0]}</div><div class="v">${k[1]}</div><div class="s">${k[2]}</div></div>`).join('');
+  const g=f=>{const o={};U.forEach(u=>{const k=u[f]||'Sin dato';o[k]=(o[k]||0)+1});return o};
+  const fa=$('fx-area').value;
+  $('byArea').innerHTML=S.cat.areas.concat([...new Set(U.map(u=>u.area).filter(a=>a&&!S.cat.areas.includes(a)))]).map(a=>{const L=U.filter(u=>u.area===a);let f=0,v=0,o=0;L.forEach(u=>{const c=counts(u);f+=c.fa;v+=c.da;if(u.estado==='Activo')o++});
+    return `<div class="card at${fa===a?' on':''}" onclick="setArea(this.dataset.a);go('s-unidades')" data-a="${esc(a)}"><div class="hd"><div class="ic">${icA(a)}</div><div><div class="nm">${esc(a)}</div><div class="ct">${L.length?o+' activo'+(o!==1?'s':''):'Sin unidades aún'}</div></div><div class="anum">${L.length}</div></div>
+    <div class="pl">${L.length?`<span class="pill ${f?'p-bad':'p-ok'}">${f} falta${f!==1?'n':''}</span><span class="pill ${v?'p-warn':'p-ok'}">${v} dañado${v!==1?'s':''}</span>`:'<span class="pill p-mut">—</span>'}</div></div>`}).join('');
+  bars($('byTipo'),g('tipo'),PAL);bars($('bySitio'),g('sitio'),[['#007A68','#00C9A7'],['#8B5A2B','#F4A261'],['#7A1A22','#E63946'],['#1A6EA8','#3A9BD5']]);
+  const eo=g('estado');const ec={'Activo':['#007A68','#00C9A7'],'Inactivo':['#7A1A22','#E63946'],'En mantenimiento':['#1A6EA8','#3A9BD5'],'Baja':['#4A6A8A','#8FA8C0']};
+  const arr=Object.entries(eo).sort((a,b)=>b[1]-a[1]);const mx=Math.max(1,...arr.map(a=>a[1]));
+  $('byEstado').innerHTML=arr.length?arr.map(([k,v])=>{const c=ec[k]||['#4A6A8A','#8FA8C0'];return `<div class="bio"><div class="row"><span>${esc(k)}</span><b>${v}</b></div><div class="trk"><div class="fill" style="width:${v/mx*100}%;--c1:${c[0]};--c2:${c[1]};--glow-color:${c[1]}66"></div></div></div>`}).join(''):'<div class="empty">—</div>';
+}
+
+/* ===================== TABLAS ===================== */
+function fillSel(id,cat,lbl){const el=$(id);const v=el.value;el.innerHTML=`<option value="">${lbl}</option>`+S.cat[cat].map(o=>`<option ${o===v?'selected':''}>${esc(o)}</option>`).join('')}
+function refreshFilters(){
+  fillSel('fx-sitio','sitios','Todos los sitios');fillSel('fx-area','areas','Todas las áreas');fillSel('fx-tipo','tipos','Todos los tipos');fillSel('fx-estado','estados','Todos los estados');
+  fillSel('fl-sitio','sitios','Todos los sitios');fillSel('fl-area','areas','Todas las áreas');fillSel('fl-tipo','tipos','Todos los tipos');fillSel('fl-estU','estados','Todos los estados');
+  const tv=$('cpTipo').value;$('cpTipo').innerHTML=S.cat.tipos.map(t=>`<option ${t===tv?'selected':''}>${esc(t)}</option>`).join('');
+}
+function areaOrder(a){const i=S.cat.areas.indexOf(a);return a?(i<0?900:i):999}
+function setArea(a){$('fx-area').value=a;unitsChanged();renderResumen()}
+const prioPill=p=>`<span class="pill ${p==='Alta'?'p-bad':p==='Media'?'p-warn':'p-info'}">${esc(p)}</span>`;
+['q','fx-sitio','fx-area','fx-tipo','fx-estado'].forEach(i=>$(i).addEventListener('input',unitsChanged));
+['fl-sitio','fl-area','fl-tipo','fl-estU'].forEach(i=>$(i).addEventListener('input',renderFaltan));
+let flVer='';
+function setFlVer(v){flVer=v;renderFaltan()}
+function renderFaltan(){
+  const fs=$('fl-sitio').value,fa=$('fl-area').value,ft=$('fl-tipo').value,fu=$('fl-estU').value;
+  const U=S.units.filter(u=>(!fs||u.sitio===fs)&&(!fa||u.area===fa)&&(!ft||u.tipo===ft)&&(!fu||u.estado===fu));
+  const insF=u=>(u.refs||[]).filter(r=>r.est==='falta'&&r.pieza);
+  const insT=u=>(u.refs||[]).filter(r=>r.est!=='falta'&&r.pieza);
+  const pend=u=>{const c=counts(u);return c.fa+c.da+insF(u).length>0};
+  const sinRev=u=>{const c=counts(u);return !c.tot||c.sr>0};
+  const compl=u=>!pend(u)&&!sinRev(u);
+  const nP=U.filter(pend).length,nS=U.filter(u=>!pend(u)&&sinRev(u)).length,nC=U.filter(compl).length;
+  $('flChips').innerHTML=[['','Todas',U.length],['pend','⚠️ Con faltantes o daños',nP],['sinrev','🔍 Sin revisar',nS],['ok','✅ Completas',nC]].map(([k,t,c])=>`<button class="achip${flVer===k?' on':''}" onclick="setFlVer('${k}')">${t}<b>${c}</b></button>`).join('');
+  const m={};U.forEach(u=>{(u.comp||[]).forEach(c=>{if(c.est!=='falta'&&c.est!=='danado')return;const k=c.nombre;if(!m[k])m[k]={f:[],d:[]};(c.est==='falta'?m[k].f:m[k].d).push(u.eco)});insF(u).forEach(r=>{const k=r.pieza+(r.medida?' '+r.medida:'')+' (insumo)';if(!m[k])m[k]={f:[],d:[]};m[k].f.push(u.eco)})});
+  const arr=Object.entries(m).sort((a,b)=>(b[1].f.length+b[1].d.length)-(a[1].f.length+a[1].d.length));
+  $('flComp').innerHTML=arr.map(([k,v])=>`<span class="cchip" title="${esc([...v.f,...v.d].join(', '))}"><b>${v.f.length+v.d.length}</b>${esc(k)} ${v.f.length?`<span class="pill p-bad">${v.f.length} falta${v.f.length>1?'n':''}</span>`:''} ${v.d.length?`<span class="pill p-warn">${v.d.length} dañado${v.d.length>1?'s':''}</span>`:''}</span>`).join('')||`<div class="note" style="margin:0">Todavía no hay nada marcado como faltante o dañado. Para marcarlo: abre la unidad → pestaña <b>«Componentes · qué le falta»</b> y toca <b>✗ Falta</b> o <b>⚠ Dañado</b>; o en sus insumos elige <b>«✗ Le hace falta»</b>.</div>`;
+  const rows=U.filter(u=>!flVer||(flVer==='pend'&&pend(u))||(flVer==='sinrev'&&!pend(u)&&sinRev(u))||(flVer==='ok'&&compl(u))).sort((a,b)=>areaOrder(a.area)-areaOrder(b.area)||(a.eco||'').localeCompare(b.eco||'',undefined,{numeric:true}));
+  const pl=(arr,cl)=>arr.map(t=>`<span class="pill ${cl}" style="margin:2px 2px 0 0">${esc(t)}</span>`).join('');
+  document.querySelector('#tblFaltan tbody').innerHTML=rows.map(u=>{const c=counts(u);const F=(u.comp||[]).filter(x=>x.est==='falta').map(x=>x.nombre),D=(u.comp||[]).filter(x=>x.est==='danado').map(x=>x.nombre),IF=insF(u).map(r=>r.pieza+(r.medida?' '+r.medida:''));
+    const tiene=(u.comp||[]).filter(x=>x.est==='tiene').length,it=insT(u).length;
+    const falta=F.length||IF.length?pl(F,'p-bad')+pl(IF,'p-bad'):(sinRev(u)?'<span class="pill p-info">Sin revisar</span>':'<span class="pill p-ok">Nada</span>');
+    return `<tr class="click" onclick="editUnit('${u.id}');showPane('p-comp')"><td style="white-space:nowrap">${thumb(u,'tthumb')}<b>${esc(u.eco)}</b></td><td>${icT(u.tipo)} ${esc(u.tipo)}</td><td>${esc([u.marca,u.modelo].filter(Boolean).join(' · '))}</td><td>${esc([u.sitio,u.area].filter(Boolean).join(' · '))}</td><td>${estPill(u.estado)}</td>
+      <td style="font-size:12.5px">${[tiene?`<b>${tiene}</b> componentes`:'',it?`<b>${it}</b> insumos`:''].filter(Boolean).join('<br>')||'—'}</td><td>${falta} <button class="ab" style="margin-top:3px;padding:3px 8px" onclick="event.stopPropagation();abrirQF('${u.id}')">+ Anotar</button></td><td>${D.length?pl(D,'p-warn'):''}</td><td>${revPill(c)}</td></tr>`}).join('')||`<tr><td colspan="9" class="empty">${S.units.length?'Ninguna unidad en esta vista':'Todavía no hay unidades registradas'}</td></tr>`;
+  fillThumbs($('tblFaltan'));
+  $('flCount').textContent=rows.length+' de '+U.length+' unidades · Toca una unidad para revisar sus componentes';
+}
+
+function bigTable(id,t){const sec=$(id).closest('section');if(sec&&dirtySec.has(sec.id)){dirtySec.delete(sec.id);LAZY[sec.id]()}const src=$(id);const tb=src.cloneNode(true);tb.removeAttribute('id');const o=[...src.querySelectorAll('select,input')],c=[...tb.querySelectorAll('select,input')];c.forEach((el,i)=>{const v=o[i].value;el.replaceWith(document.createTextNode(v==='__add__'?'':v))});tb.querySelectorAll('button.x,.acts').forEach(b=>b.remove());$('mBigT').textContent=t;$('mBigBody').innerHTML='';$('mBigBody').appendChild(tb);$('mBig').classList.add('on')}
+$('mBig').addEventListener('click',e=>{if(e.target.id==='mBig')e.target.classList.remove('on')});
+addEventListener('keydown',e=>{if(e.key==='Escape')$('mBig').classList.remove('on')});
+
+/* ===================== CATÁLOGOS ===================== */
+function renderCats(){
+  $('catGrid').innerHTML=Object.keys(CATLBL).filter(k=>k!=='marcas').map(k=>`<div class="card"><h3>${CATLBL[k]} <span style="font-family:Inter;font-size:12px;color:var(--muted)">(${S.cat[k].length})</span></h3>
+   <div class="addrow"><input id="ca-${k}" placeholder="Agregar…" onkeydown="if(event.key==='Enter')catAdd('${k}')"><button class="btn sec sm" onclick="catAdd('${k}')">Agregar</button></div>
+   <div class="chips">${S.cat[k].map((o,i)=>`<span class="chip">${esc(o)}<button class="x" title="Quitar" onclick="catRm('${k}',${i})">×</button></span>`).join('')}</div></div>`).join('');
+}
+function catAdd(k){const el=$('ca-'+k);const v=el.value.trim();if(!v)return;if(!S.cat[k].some(x=>x.toLowerCase()===v.toLowerCase()))S.cat[k].push(v);if(k==='tipos'){if(!S.ins[v])S.ins[v]=[];if(!S.comp[v])S.comp[v]=[]}save();renderCats();refreshFilters();if(cur)fillFormKeep()}
+function catRm(k,i){if(!confirm('¿Quitar «'+S.cat[k][i]+'» de la lista? Las unidades que ya lo usan lo conservan.'))return;S.cat[k].splice(i,1);save();renderCats();refreshFilters();if(cur)fillFormKeep()}
+function fillFormKeep(){readForm();fillForm()}
+function renderCpTpl(){const t=$('cpTipo').value;const tp=S.comp[t]||(S.comp[t]=[]);
+  $('cpBody').innerHTML=tp.map((c,i)=>`<tr><td><input value="${esc(c.g)}" oninput="S.comp[$('cpTipo').value][${i}].g=this.value;saveSoon()"></td><td><input value="${esc(c.nombre)}" oninput="S.comp[$('cpTipo').value][${i}].nombre=this.value;saveSoon()"></td><td><button class="x" onclick="cpRm(${i})">×</button></td></tr>`).join('')||'<tr><td colspan="3" class="empty">Sin componentes para este tipo</td></tr>'}
+function cpAdd(){S.comp[$('cpTipo').value].push({g:'Otros',nombre:''});save();renderCpTpl()}
+function cpRm(i){S.comp[$('cpTipo').value].splice(i,1);save();renderCpTpl()}
+$('cpTipo').addEventListener('change',renderCpTpl);
+
+function renderMM(){
+  const tv=$('mmTipo').value||S.cat.tipos[0];$('mmTipo').innerHTML=S.cat.tipos.map(t=>`<option ${t===tv?'selected':''}>${esc(t)}</option>`).join('');
+  const ML=getList('marcasTipo:'+tv);let mv=$('mmMarca').value;if(!ML.includes(mv))mv=ML[0]||'';
+  $('mmMarca').innerHTML=ML.length?ML.map(m=>`<option ${m===mv?'selected':''}>${esc(m)}</option>`).join(''):'<option value="">Sin marcas</option>';
+  $('mmTL').textContent=tv;$('mmML').textContent=mv?mv+' ('+tv+')':'—';
+  $('mmMarcas').innerHTML=ML.map((m,i)=>`<span class="chip">${esc(m)}<button class="x" onclick="mmRm('m',${i})">×</button></span>`).join('');
+  const OL=mv?getList('modelos:'+tv+'|'+mv):[];$('mmModelos').innerHTML=OL.map((m,i)=>`<span class="chip">${esc(m)}<button class="x" onclick="mmRm('o',${i})">×</button></span>`).join('')||'<span class="note">Sin modelos aún</span>';
+}
+function mmAdd(w){const t=$('mmTipo').value,m=$('mmMarca').value;const el=$(w==='m'?'mmAddM':'mmAddO');const v=el.value.trim();if(!v)return;if(w==='o'&&!m){toast('Agrega primero una marca');return}
+  const L=getList(w==='m'?'marcasTipo:'+t:'modelos:'+t+'|'+m);if(!L.some(x=>x.toLowerCase()===v.toLowerCase()))L.push(v);if(w==='m'&&!S.cat.marcas.includes(v))S.cat.marcas.push(v);el.value='';save();if(w==='m'){renderMM();$('mmMarca').value=v}renderMM()}
+function mmRm(w,i){const t=$('mmTipo').value,m=$('mmMarca').value;const L=getList(w==='m'?'marcasTipo:'+t:'modelos:'+t+'|'+m);if(!confirm('¿Quitar «'+L[i]+'» de la lista? Las unidades que ya lo usan lo conservan.'))return;L.splice(i,1);save();renderMM()}
+$('mmTipo').addEventListener('change',()=>{$('mmMarca').innerHTML='';renderMM()});$('mmMarca').addEventListener('change',renderMM);
+function openCfg(){fbPintaEstado();renderIns();fotosEstado();refreshFilters();renderCats();renderCpTpl();renderMM();$('mCfg').classList.add('on');document.body.style.overflow='hidden'}
+function closeCfg(){$('mCfg').classList.remove('on');document.body.style.overflow='';if(cur)fillFormKeep()}
+$('mCfg').addEventListener('click',e=>{if(e.target.id==='mCfg')closeCfg()});
+
+/* ===================== INSUMOS (plantilla y consolidado) ===================== */
+let insTipo=null;
+function renderIns(){
+  if(!insTipo||!(S.cat.tipos.includes(insTipo)||S.ins[insTipo]))insTipo=S.cat.tipos[0];
+  if(!S.ins[insTipo])S.ins[insTipo]=[];
+  $('insChips').innerHTML=S.cat.tipos.concat(Object.keys(S.ins).filter(k=>k.includes('|'))).map(t=>`<button class="achip${t===insTipo?' on':''}" data-t="${esc(t)}" onclick="insTipo=this.dataset.t;renderIns()">${icT(t.split('|')[0])} ${esc(t.replace(/\|/g,' · '))}<b>${(S.ins[t]||[]).length}</b></button>`).join('');
+  const L=S.ins[insTipo];$('insIcon').textContent=icT(insTipo.split('|')[0]);$('insTitle').textContent=insTipo.replace(/\|/g,' · ');
+  const kp=insTipo.split('|');const nu=S.units.filter(u=>u.tipo===kp[0]&&(!kp[1]||u.marca===kp[1])&&(!kp[2]||u.modelo===kp[2])).length;$('insSub').textContent=L.length+' insumos en la plantilla · '+nu+' unidad'+(nu!==1?'es':'')+' registrada'+(nu!==1?'s':'');
+  let h='',last=null;L.forEach((r,i)=>{if(r.cat!==last){h+=`<tr class="grp"><td colspan="9">${esc(r.cat||'Sin categoría')}</td></tr>`;last=r.cat}h+=insRowHTML(r,i,'data-ins="1"')+`<td><button class="x" onclick="insRm(${i})" title="Quitar">×</button></td></tr>`});
+  $('insBody').innerHTML=h||'<tr><td colspan="9" class="empty">Sin insumos para este tipo. Agrega con «+ Agregar insumo».</td></tr>';
+}
+function insSort(){S.ins[insTipo].sort((a,b)=>catOrd(a.cat)-catOrd(b.cat))}
+function insAdd(){S.ins[insTipo].push({cat:'Repuestos',pieza:'',medida:'',marca:'',parte:'',cant:1,uni:'pza',nota:''});save();renderIns();const rows=$('insBody').querySelectorAll('tr');rows[rows.length-1].scrollIntoView({block:'center'})}
+function insRm(i){S.ins[insTipo].splice(i,1);save();renderIns()}
+function insReset(){if(!INS0[insTipo]){toast('Este tipo no tiene lista original');return}if(!confirm('¿Restaurar la lista original de insumos de '+insTipo+'? Se pierden los cambios a esta plantilla.'))return;S.ins[insTipo]=INS0[insTipo].map(insFromRow);save();renderIns();toast('Lista restaurada')}
+function onInsEdit(e){const el=e.target;if(!el.dataset.ins||el.value==='__add__')return;const r=S.ins[insTipo][+el.dataset.i];r[el.dataset.k]=el.value;if(e.type==='input'&&el.tagName!=='SELECT'){saveSoon();return}save();
+  if(e.type==='change'&&(el.dataset.k==='cat'||el.tagName==='SELECT')){if(el.dataset.k==='cat'){insSort()}renderIns();renderCons()}}
+document.addEventListener('input',onInsEdit);document.addEventListener('change',onInsEdit);
+let insOpen=null,pedMode='falta';
+function filtUnits(o={}){const q=$('q').value.toLowerCase().trim(),fs=$('fx-sitio').value,fa=$('fx-area').value,ft=$('fx-tipo').value,fe=$('fx-estado').value;
+  return S.units.filter(u=>(!fs||u.sitio===fs)&&(o.noArea||!fa||u.area===fa)&&(!ft||u.tipo===ft)&&(o.noEst||!fe||u.estado===fe)&&(!q||[u.eco,u.marca,u.modelo,u.serie,u.resp,u.tipo,u.modulo,u.notas,u.tec.placas,u.color].join(' ').toLowerCase().includes(q)))}
+function lfPill(u,c){const fi=c.fi;const p=[];if(fi)p.push(`<span class="pill p-bad">${fi} insumo${fi>1?'s':''}</span>`);if(c.fa)p.push(`<span class="pill p-bad">${c.fa} falta${c.fa>1?'n':''}</span>`);if(c.da)p.push(`<span class="pill p-warn">${c.da} dañado${c.da>1?'s':''}</span>`);return p.length?p.join(' '):(c.tot&&c.sr?'<span class="pill p-info">Sin revisar</span>':((u.refs||[]).length||c.tot?'<span class="pill p-ok">Completo</span>':'<span class="pill p-mut">—</span>'))}
+function renderUnits(){
+  const fa=$('fx-area').value,fe=$('fx-estado').value;
+  const base=filtUnits({noArea:true});
+  const ac={};base.forEach(u=>{const k=u.area||'Sin área';ac[k]=(ac[k]||0)+1});
+  const extra=Object.keys(ac).filter(a=>!S.cat.areas.includes(a)&&a!=='Sin área');
+  $('areaChips').innerHTML=`<button class="achip${!fa?' on':''}" onclick="setArea('')">Todas<b>${base.length}</b></button>`+S.cat.areas.concat(extra).map(a=>`<button class="achip${fa===a?' on':''}" onclick="setArea(this.dataset.a)" data-a="${esc(a)}">${icA(a)} ${esc(a)}<b>${ac[a]||0}</b></button>`).join('');
+  const eb=filtUnits({noEst:true});
+  $('estChips').innerHTML=`<button class="achip${!fe?' on':''}" onclick="setEst('')">Todos los estados<b>${eb.length}</b></button>`+S.cat.estados.map(e=>`<button class="achip${fe===e?' on':''}" data-e="${esc(e)}" onclick="setEst(this.dataset.e)"><i class="dot" style="background:${EST_C[e]||'#8A8580'};display:inline-block;margin-right:6px;vertical-align:-1px"></i>${esc(e)}<b>${eb.filter(u=>u.estado===e).length}</b></button>`).join('');
+  const rows=filtUnits().sort((a,b)=>areaOrder(a.area)-areaOrder(b.area)||(a.sitio||'').localeCompare(b.sitio||'')||(a.tipo||'').localeCompare(b.tipo||'')||(a.eco||'').localeCompare(b.eco||'',undefined,{numeric:true}));
+  if(insOpen&&!rows.some(u=>u.id===insOpen))insOpen=null;iuSel=insOpen;
+  let h='',cd='',last=null;
+  rows.forEach(u=>{const c=counts(u);const ar=u.area||'Sin área';const open=insOpen===u.id;const nI=(u.refs||[]).filter(r=>r.pieza).length;
+    if(ar!==last){const nA=rows.filter(x=>(x.area||'Sin área')===ar).length;h+=`<tr class="grp"><td colspan="9">${icA(u.area)} ${esc(ar)} · ${nA} unidad${nA>1?'es':''}</td></tr>`;cd+=`<div class="agh">${icA(u.area)} ${esc(ar)} <span>· ${nA}</span></div>`;last=ar}
+    const acts=`<div class="acts"><button class="ab ins${open?' on':''}" onclick="event.stopPropagation();toggleIns('${u.id}')">📦 Insumos ${open?'▴':'▾'}</button><button class="ab" title="Editar unidad" onclick="event.stopPropagation();editUnit('${u.id}')">✏️<span class="t"> Editar</span></button><button class="ab del" title="Eliminar unidad" onclick="event.stopPropagation();delUnitId('${u.id}')">🗑️</button></div>`;
+    h+=`<tr class="u click${open?' open':''}" onclick="editUnit('${u.id}')">
+    <td style="white-space:nowrap">${thumb(u,'tthumb')}<b>${esc(u.eco)}</b>${(u.fotos||[]).length>1?` <span class="pill p-mut">📷${u.fotos.length}</span>`:''}</td><td>${icT(u.tipo)} ${esc(u.tipo)}</td><td>${esc([u.marca,u.modelo].filter(Boolean).join(' · '))}${u.color?`<div style="font-size:11.5px;color:var(--muted)">${esc(u.color)}</div>`:''}</td><td>${esc(u.anio)}</td>
+    <td>${esc([u.sitio,u.area,u.modulo].filter(Boolean).join(' · '))}</td><td>${estPill(u.estado)}</td><td><span class="pill p-info">${nI}</span></td><td>${lfPill(u,c)}</td><td class="actcol">${acts}</td></tr>`;
+    if(open){const f=(u.refs||[]).filter(r=>r.est==='falta'&&r.pieza).length;
+      h+=`<tr class="det"><td colspan="9"><div class="det-in"><div class="det-h"><b>Insumos y piezas de ${esc(u.eco)}</b><span class="pill p-info">${nI} insumos</span><span class="pill ${f?'p-bad':'p-ok'}">${f} le hace${f!==1?'n':''} falta</span><div class="sp"><button class="btn sec sm" onclick="iuAdd()">+ Agregar insumo</button><button class="btn sec sm" onclick="iuLoad()">Cargar sugeridos del tipo</button></div></div>
+      <div class="tbl-wrap" style="max-height:none"><table class="edit-tbl" id="tblIU"><thead><tr><th style="min-width:150px">¿Lleva o le falta?</th><th style="min-width:140px">Categoría</th><th style="min-width:180px">Insumo / pieza</th><th style="min-width:185px">Medida / especificación</th><th style="min-width:140px">Marca</th><th style="min-width:110px">No. de parte</th><th style="width:70px">Cant.</th><th style="width:85px">Unidad</th><th style="min-width:120px">Nota</th><th></th></tr></thead>
+      <tbody>${(u.refs||[]).map((r,i)=>insRowHTML(r,i,'data-iu="1"',true)+`<td><button class="x" onclick="iuRm(${i})" title="Quitar">×</button></td></tr>`).join('')||'<tr><td colspan="10" class="empty">Esta unidad aún no tiene insumos. Agrega con «+ Agregar insumo» o «Cargar sugeridos del tipo».</td></tr>'}</tbody></table></div>
+      <div class="note">Se edita aquí mismo y se guarda solo. Es la misma información que la pestaña «Insumos» del cuadro de la unidad.</div></div></td></tr>`}
+    const bar=c.tot?`<div class="brow"><span>Revisión de componentes</span><b>${c.rev}/${c.tot}</b></div><div class="bar"><i style="width:${Math.round(c.rev/c.tot*100)}%;background:linear-gradient(90deg,${c.fa?'#E8603C,#F2B33D':'#2E9C83,#56C2A6'})"></i></div>`:'';
+    const ins=open?`<div class="ucins" onclick="event.stopPropagation()">${(u.refs||[]).filter(r=>r.pieza).map(r=>{const i=u.refs.indexOf(r);return `<div class="ir${r.est==='falta'?' fa':''}"><div><b>${esc(r.pieza)}</b><span>${esc([r.marca,r.parte,r.medida,r.cant!==''&&r.cant!=null?r.cant+' '+r.uni:''].filter(Boolean).join(' · '))}</span></div><button class="pill ${r.est==='falta'?'p-bad':'p-ok'}" onclick="toggleEst('${u.id}',${i})">${r.est==='falta'?'✗ Falta':'✓ Lleva'}</button></div>`}).join('')||'<div class="empty" style="padding:10px">Sin insumos todavía</div>'}
+      <div class="bt2"><button class="ab" onclick="editUnit('${u.id}');showPane('p-ref');addRef()">+ Agregar</button><button class="ab" onclick="iuSel='${u.id}';iuLoad()">Cargar sugeridos</button></div><div class="note" style="margin-top:6px">Toca ✓/✗ para cambiar si lo lleva o le falta.</div></div>`:'';
+    cd+=`<div class="card uc${open?' open':''}"><div class="r1" onclick="editUnit('${u.id}')"><div class="ico">${thumb(u,'')||icT(u.tipo)}</div><div style="min-width:0"><div class="eco">${esc(u.eco)}</div><div class="mm">${esc([u.marca,u.modelo,u.anio].filter(Boolean).join(' · ')||u.tipo)}${u.tec.hp?' · '+n(u.tec.hp)+' HP':''}</div></div>${estPill(u.estado)}</div>
+      <div class="chs"><span class="pill p-mut">${esc([u.sitio,u.modulo].filter(Boolean).join(' · ')||'Sin sitio')}</span><span class="pill p-info">${nI} insumos</span>${lfPill(u,c)}</div>${bar}
+      <div class="bt"><button class="ab ins${open?' on':''}" onclick="toggleIns('${u.id}')">📦 Insumos</button><button class="ab" onclick="editUnit('${u.id}')">✏️ Editar</button><button class="ab del" onclick="delUnitId('${u.id}')" aria-label="Eliminar">🗑️</button></div><button class="ab" style="width:100%;margin-top:6px" onclick="abrirQF('${u.id}')">✗ Anotar algo que le falta</button>${ins}</div>`;
+  });
+  const emp=S.units.length?'Ninguna unidad coincide con los filtros':'Todavía no hay unidades. Regístralas en «Registrar unidad».';
+  document.querySelector('#tblUnits tbody').innerHTML=h||`<tr><td colspan="9" class="empty">${emp}</td></tr>`;
+  $('unitCards').innerHTML=cd||`<div class="empty">${emp}</div>`;
+  fillThumbs($('tblUnits'));fillThumbs($('unitCards'));
+  $('unitsCount').textContent=rows.length+' de '+S.units.length+' unidades';
+}
+function unitsChanged(){renderUnits()}
+function setEst(e){$('fx-estado').value=e;unitsChanged()}
+function toggleIns(id){insOpen=insOpen===id?null:id;iuSel=insOpen;renderUnits()}
+function toggleEst(id,i){const u=S.units.find(x=>x.id===id);if(!u||!u.refs[i])return;u.refs[i].est=u.refs[i].est==='falta'?'lleva':'falta';save();renderUnits();renderCons2();renderResumen()}
+function delUnitId(id){const u=S.units.find(x=>x.id===id);if(!u)return;
+  uiAsk('¿Eliminar la unidad '+(u.eco||'')+'?','Se borran también sus fotos, insumos y componentes. Esta acción no se puede deshacer.',[{t:'Cancelar'},{t:'Eliminar unidad',c:'danger'}]).then(r=>{if(r!==1)return;
+    S.units=S.units.filter(x=>x.id!==id);(S.del=S.del||[]).push(id);if(insOpen===id)insOpen=null;save();fotosBorrarUnidad(u);if(cur&&cur.id===id&&$('mUnit').classList.contains('on')){closeUnit(true);newUnit()}renderAll();toast('Unidad '+(u.eco||'')+' eliminada')})}
+let iuSel=null;
+function iuUnit(){return S.units.find(x=>x.id===iuSel)}
+function iuAdd(){const u=iuUnit();if(!u)return;u.refs.push({est:'lleva',cat:'Repuestos',pieza:'',medida:'',marca:'',parte:'',cant:1,uni:'pza',nota:''});save();renderUnits();const rows=document.querySelectorAll('#tblIU tbody tr');if(rows.length)rows[rows.length-1].scrollIntoView({block:'center'})}
+function iuRm(i){const u=iuUnit();if(!u)return;u.refs.splice(i,1);save();renderUnits();renderCons2()}
+function iuLoad(){const u=iuUnit();if(!u)return;const tp=sugeridos(u.tipo,u.marca,u.modelo);if(!tp.length){toast('Este tipo no tiene insumos sugeridos');return}let n0=0;tp.forEach(x=>{if(!u.refs.some(r=>r.pieza===x.pieza)){u.refs.push({...clone(x),est:'lleva'});n0++}});u.refs.sort((a,b)=>catOrd(a.cat)-catOrd(b.cat));save();insOpen=u.id;renderUnits();renderCons2();toast(n0?n0+' insumos sugeridos agregados':'Ya tiene todos los sugeridos')}
+function onIUEdit(e){const el=e.target;if(!el.dataset.iu||el.value==='__add__')return;const u=iuUnit();if(!u||!u.refs[+el.dataset.i])return;u.refs[+el.dataset.i][el.dataset.k]=el.value;if(e.type==='input'&&el.tagName!=='SELECT'){saveSoon();return}save();if(e.type==='change'&&el.tagName==='SELECT'){renderUnits();renderCons2()}}
+document.addEventListener('input',onIUEdit);document.addEventListener('change',onIUEdit);
+function setPed(m){pedMode=m;$('pedF').classList.toggle('on',m==='falta');$('pedT').classList.toggle('on',m==='');renderCons2()}
+function pedRows(){const fc=$('ci-cat').value;const m={};
+  filtUnits().forEach(u=>(u.refs||[]).forEach(r=>{if(!r.pieza||(fc&&r.cat!==fc)||(pedMode&&(r.est||'lleva')!==pedMode))return;const k=[r.cat,r.pieza,r.medida,r.marca,r.parte,r.uni].join('|');if(!m[k])m[k]={...r,tot:0,sinC:0,us:[],fal:0};if(r.est==='falta')m[k].fal++;const c=parseFloat(r.cant);if(isNaN(c))m[k].sinC++;else m[k].tot+=c;if(!m[k].us.includes(u.eco))m[k].us.push(u.eco)}));
+  return Object.values(m).sort((a,b)=>catOrd(a.cat)-catOrd(b.cat)||a.pieza.localeCompare(b.pieza)||a.medida.localeCompare(b.medida))}
+function renderCons2(){if(!$('tblCons'))return;
+  const rows=pedRows();let h='',last=null;rows.forEach(r=>{if(r.cat!==last){h+=`<tr class="grp"><td colspan="8">${esc(r.cat)}</td></tr>`;last=r.cat}
+    h+=`<tr><td>${esc(r.cat)}</td><td><b>${esc(r.pieza)}</b></td><td>${esc(r.medida)}</td><td>${esc(r.marca)}</td><td>${esc(r.parte)}</td><td class="num"><b>${r.tot||!r.sinC?n(Math.round(r.tot*100)/100):'—'}</b>${r.sinC?` <span class="pill p-mut" title="Unidades sin cantidad capturada">+${r.sinC} s/cant.</span>`:''}</td><td>${esc(r.uni)}</td><td style="font-size:12px;color:var(--muted)">${esc(r.us.join(', '))}</td></tr>`});
+  document.querySelector('#tblCons tbody').innerHTML=h||`<tr><td colspan="8" class="empty">${pedMode==='falta'?'No hay insumos marcados «Le hace falta» en las unidades filtradas':'Aún no hay insumos en las unidades registradas'}</td></tr>`;
+}
+function renderCons(){renderCons2()}
+
+function exportPedido(){const rows=pedRows().map(r=>({'Categoría':r.cat,'Insumo / pieza':r.pieza,'Medida':r.medida,'Marca':r.marca,'No. de parte':r.parte,'Cantidad':r.sinC&&!r.tot?'':Math.round(r.tot*100)/100,'Unidad':r.uni,'Sin cantidad en':r.sinC||'','Para':r.us.join(', ')}));
+  if(!rows.length){toast('La lista está vacía');return}
+  if(typeof XLSX==='undefined'){const h=Object.keys(rows[0]);const csv=h.join(',')+'\n'+rows.map(o=>h.map(k=>'"'+String(o[k]??'').replace(/"/g,'""')+'"').join(',')).join('\n');download(new Blob(['﻿'+csv],{type:'text/csv'}),'LISTA_PARA_PEDIR_'+stamp()+'.csv');return}
+  const wb=XLSX.utils.book_new();const ws=XLSX.utils.json_to_sheet(rows);ws['!cols']=Object.keys(rows[0]).map(c=>({wch:Math.min(45,Math.max(c.length,...rows.map(r=>String(r[c]??'').length))+2)}));XLSX.utils.book_append_sheet(wb,ws,'Lista para pedir');XLSX.writeFile(wb,'LISTA_PARA_PEDIR_'+stamp()+'.xlsx');toast('Lista para pedir exportada')}
+function uiAsk(titulo,msg,btns){return new Promise(res=>{$('askT').textContent=titulo;$('askM').textContent=msg||'';
+  $('askB').innerHTML=btns.map((b,i)=>`<button class="btn ${b.c||'sec'}" data-i="${i}">${esc(b.t)}</button>`).join('');
+  const done=i=>{$('mAsk').classList.remove('on');document.removeEventListener('keydown',key);res(i)};
+  const key=e=>{if(e.key==='Escape')done(-1)};document.addEventListener('keydown',key);
+  $('askB').querySelectorAll('button').forEach(b=>b.onclick=()=>done(+b.dataset.i));
+  $('mAsk').onclick=e=>{if(e.target.id==='mAsk')done(-1)};$('mAsk').classList.add('on');setTimeout(()=>{const l=$('askB').lastElementChild;l&&l.focus()},30)})}
+/* ===================== FOTOS (IndexedDB) ===================== */
+const FDB={db:null,ok:true};
+function fdb(){return new Promise((res,rej)=>{if(FDB.db)return res(FDB.db);if(!window.indexedDB){FDB.ok=false;return rej('sin IndexedDB')}
+  const r=indexedDB.open('gasf-equipos-fotos',1);r.onupgradeneeded=()=>{const d=r.result;if(!d.objectStoreNames.contains('fotos'))d.createObjectStore('fotos',{keyPath:'id'})};
+  r.onsuccess=()=>{FDB.db=r.result;res(FDB.db)};r.onerror=()=>{FDB.ok=false;rej(r.error)}})}
+function ftx(mode,fn){return fdb().then(d=>new Promise((res,rej)=>{const t=d.transaction('fotos',mode);const st=t.objectStore('fotos');let out;const q=fn(st);if(q)q.onsuccess=()=>{out=q.result};t.oncomplete=()=>res(out);t.onerror=()=>rej(t.error);t.onabort=()=>rej(t.error)}))}
+const fotoPutLocal=rec=>ftx('readwrite',st=>st.put(rec));
+const fotoPut=rec=>fotoPutLocal(rec).then(r=>{fbFotoUp(rec);return r});
+const fotoGet=id=>ftx('readonly',st=>st.get(id));
+const fotoDel=id=>ftx('readwrite',st=>st.delete(id)).then(r=>{fbFotoDel(id);return r});
+const fotoAll=()=>ftx('readonly',st=>st.getAll());
+const FCACHE={};
+async function fotoURL(id){if(FCACHE[id])return FCACHE[id];try{const r=await fotoGet(id);if(r&&r.data){FCACHE[id]=r.data;return r.data}}catch(e){}
+  const rr=await fbFotoGet(id);if(rr&&rr.data){FCACHE[id]=rr.data;try{await fotoPutLocal({id,unit:rr.unit||'',data:rr.data,fecha:rr.fecha||'',nombre:rr.nombre||''})}catch(e){}return rr.data}return ''}
+function fillThumbs(root){(root||document).querySelectorAll('img[data-fid]:not([src])').forEach(async im=>{const u=await fotoURL(im.dataset.fid);if(u)im.src=u;else im.closest('.ph')&&im.closest('.ph').classList.add('ph-err')})}
+function compressImg(file,max=1280,q=.72){return new Promise((res,rej)=>{const url=URL.createObjectURL(file);const im=new Image();
+  im.onload=()=>{let w=im.naturalWidth,h=im.naturalHeight;const k=Math.min(1,max/Math.max(w,h));w=Math.round(w*k);h=Math.round(h*k);
+    const c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').drawImage(im,0,0,w,h);URL.revokeObjectURL(url);
+    try{res(c.toDataURL('image/jpeg',q))}catch(e){rej(e)}};
+  im.onerror=()=>{URL.revokeObjectURL(url);rej('No se pudo leer la imagen')};im.src=url})}
+let sessAdd=[],sessDel=[];
+async function addFotos(files){
+  files=[...files].filter(f=>/^image\//.test(f.type)||/\.(jpe?g|png|heic|webp)$/i.test(f.name));if(!files.length)return;
+  if(!cur.fotos)cur.fotos=[];let n0=0;toast('Procesando '+files.length+' foto'+(files.length>1?'s':'')+'…');
+  for(const f of files){try{const data=await compressImg(f);const id='f'+Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+      await fotoPut({id,unit:cur.id||'',data,fecha:new Date().toISOString(),nombre:f.name});FCACHE[id]=data;cur.fotos.push(id);sessAdd.push(id);n0++}
+    catch(e){toast('No se pudo agregar '+f.name+(FDB.ok?'':' (este navegador no permite guardar fotos)'))}}
+  renderFotos();if(n0)toast(n0+' foto'+(n0>1?'s':'')+' agregada'+(n0>1?'s':'')+' (guarda la unidad)');
+}
+function renderFotos(){
+  const F=cur.fotos||[];$('cFot').textContent=F.length;
+  $('fotoGrid').innerHTML=F.map((id,i)=>`<div class="ph${i===0?' cover':''}"><img data-fid="${id}" alt="Foto ${i+1}" onclick="verFoto(${i})">${i===0?'<span class="phb">Portada</span>':`<button class="phc" title="Hacer portada" onclick="fotoPortada(${i})">★</button>`}<button class="phx" title="Quitar foto" onclick="quitarFoto(${i})">×</button></div>`).join('')||'<div class="empty" style="grid-column:1/-1">Sin fotos. Toma una con la cámara o elígelas de tu galería.</div>';
+  fillThumbs($('fotoGrid'));
+}
+function quitarFoto(i){uiAsk('¿Quitar esta foto?','La foto se quita de la unidad al guardar.',[{t:'Cancelar'},{t:'Quitar foto',c:'danger'}]).then(r=>{if(r!==1)return;const id=cur.fotos.splice(i,1)[0];sessDel.push(id);renderFotos()})}
+function fotoPortada(i){const id=cur.fotos.splice(i,1)[0];cur.fotos.unshift(id);renderFotos()}
+let vf={list:[],i:0};
+async function verFoto(i,list){vf={list:list||(cur.fotos||[]).slice(),i};await pintaVisor();$('mFoto').classList.add('on')}
+async function pintaVisor(){const id=vf.list[vf.i];$('vfImg').src=id?await fotoURL(id):'';$('vfCnt').textContent=(vf.i+1)+' / '+vf.list.length}
+function vfMove(d){if(!vf.list.length)return;vf.i=(vf.i+d+vf.list.length)%vf.list.length;pintaVisor()}
+function cerrarVisor(){$('mFoto').classList.remove('on')}
+addEventListener('keydown',e=>{if(!$('mFoto').classList.contains('on'))return;if(e.key==='ArrowRight')vfMove(1);if(e.key==='ArrowLeft')vfMove(-1);if(e.key==='Escape')cerrarVisor()});
+async function fotosCommit(u){for(const id of sessDel){if(!(u.fotos||[]).includes(id)){try{await fotoDel(id)}catch(e){}delete FCACHE[id]}}
+  for(const id of (u.fotos||[])){try{const r=await fotoGet(id);if(r&&r.unit!==u.id){r.unit=u.id;await fotoPut(r)}}catch(e){}}sessAdd=[];sessDel=[]}
+async function fotosDiscard(){const saved=cur&&cur.id?((S.units.find(x=>x.id===cur.id)||{}).fotos||[]):[];for(const id of sessAdd){if(!saved.includes(id)){try{await fotoDel(id)}catch(e){}delete FCACHE[id]}}sessAdd=[];sessDel=[]}
+async function fotosBorrarUnidad(u){for(const id of (u.fotos||[])){try{await fotoDel(id)}catch(e){}delete FCACHE[id]}}
+function thumb(u,cls){const id=(u.fotos||[])[0];return id?`<img class="${cls}" data-fid="${id}" alt="">`:''}
+async function fotosEstado(){let txt='';try{const all=await fotoAll();const kb=all.reduce((a,r)=>a+(r.data?r.data.length*.75/1024:0),0);txt=all.length+' fotos guardadas en este equipo ('+(kb>1024?(kb/1024).toFixed(1)+' MB':Math.round(kb)+' KB')+')'}catch(e){txt='Este navegador no permite guardar fotos.'}
+  try{if(navigator.storage&&navigator.storage.persist){const p=await navigator.storage.persisted()||await navigator.storage.persist();txt+=p?' · almacenamiento protegido':''}}catch(e){}if($('fotoInfo'))$('fotoInfo').textContent=txt}
+/* ===================== EXPORTAR ===================== */
+function rowsExport(){
+  const U=S.units;const tecK=['hp','kw','rpm','motorMarca','motorModelo','motorSerie','cil','comb','trans','trac','litros','volt','fase','amp','motorElec','blowerMarca','blowerModelo','blowerTipo','cfm','psi','blowerTrans','tolva','panel','bateria','control','ejes','capTon','rodada','enganche','placas','llantas','seguro','capacidad','implementos'];
+  const tecL={hp:'HP',kw:'kW',rpm:'RPM',motorMarca:'Marca motor',motorModelo:'Modelo motor',motorSerie:'Serie motor',cil:'Cilindros',comb:'Combustible',trans:'Transmisión',trac:'Tracción',litros:'Aceite motor (L)',volt:'Voltaje',fase:'Fases',amp:'Amperaje',motorElec:'Marca motor eléctrico',blowerMarca:'Marca blower',blowerModelo:'Modelo blower',blowerTipo:'Tipo blower',cfm:'CFM',psi:'PSI',blowerTrans:'Transmisión blower',tolva:'Tolva (kg)',panel:'Panel (W)',bateria:'Batería',control:'Controlador',ejes:'Ejes',capTon:'Capacidad (ton)',rodada:'Rodada',enganche:'Enganche',placas:'Placas',color:'Color',llantas:'Llantas',seguro:'Venc. seguro',capacidad:'Capacidad',implementos:'Implementos'};
+  const uni=U.map(u=>{const c=counts(u);const o={'Eco / ID':u.eco,'Tipo':u.tipo,'Marca':u.marca,'Modelo':u.modelo,'Año':u.anio,'Serie':u.serie,'Sitio':u.sitio,'Área':u.area,'Módulo':u.modulo,'Responsable':u.resp,'Estado':u.estado,'Color':u.color,'Medición':u.med==='h'?'Horas':u.med==='km'?'Km':'','Lectura':u.lectura===''?'':+u.lectura};tecK.forEach(k=>o[tecL[k]]=u.tec[k]??'');Object.assign(o,{'Fotos':(u.fotos||[]).length,'Componentes que faltan':c.fa,'Componentes dañados':c.da,'Insumos que hacen falta':c.fi,'Componentes revisados':c.rev+'/'+c.tot,'Fecha levantamiento':fmtD(u.fecha),'Observaciones':u.notas});return o});
+  const ref=[],fal=[],svc=[],his=[];
+  U.forEach(u=>{u.refs.forEach(r=>ref.push({'Eco / ID':u.eco,'Tipo':u.tipo,'Sitio':u.sitio,'Área':u.area,'¿Lleva o le falta?':r.est==='falta'?'Le hace falta':'Lleva','Categoría':r.cat,'Insumo / pieza':r.pieza,'Medida':r.medida,'Marca':r.marca,'No. de parte':r.parte,'Cantidad':r.cant===''?'':+r.cant,'Unidad':r.uni,'Nota':r.nota}));
+    (u.comp||[]).forEach(c=>{const r={'Eco / ID':u.eco,'Tipo':u.tipo,'Marca':u.marca,'Modelo':u.modelo,'Sitio':u.sitio,'Área':u.area,'Grupo':c.g,'Componente':c.nombre,'Estado':{tiene:'Tiene',falta:'Falta',danado:'Dañado'}[c.est]||'Sin revisar','Nota':c.nota};fal.push(r);if(c.est==='falta'||c.est==='danado')svc.push(r)})});
+  const cm={};U.forEach(u=>u.refs.forEach(r=>{if(!r.pieza)return;const k=[r.cat,r.pieza,r.medida,r.marca,r.parte,r.uni].join('|');if(!cm[k])cm[k]={'Categoría':r.cat,'Insumo / pieza':r.pieza,'Medida':r.medida,'Marca':r.marca,'No. de parte':r.parte,'Cantidad total':0,'Unidad':r.uni,'No. unidades':0,'Económicos':''};const c=parseFloat(r.cant);if(!isNaN(c))cm[k]['Cantidad total']+=c;cm[k]['No. unidades']++;cm[k]['Económicos']+=(cm[k]['Económicos']?', ':'')+u.eco}));
+  const pl=[];for(const t in S.ins)S.ins[t].forEach(r=>pl.push({'Tipo de unidad':t,'Categoría':r.cat,'Insumo / pieza':r.pieza,'Medida':r.medida,'Marca':r.marca,'No. de parte':r.parte,'Cantidad':r.cant===''?'':+r.cant,'Unidad':r.uni,'Nota':r.nota}));
+  return {Unidades:uni,'Insumos por unidad':ref,'Consolidado insumos':Object.values(cm).sort((a,b)=>catOrd(a['Categoría'])-catOrd(b['Categoría'])),'Plantilla insumos':pl,'Lo que falta':svc,'Componentes':fal};
+}
+function stamp(){return today().split('-').reverse().join('_')}
+function download(blob,name){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)}
+function exportXlsx(){
+  if(!S.units.length){toast('No hay unidades para exportar');return}
+  const d=rowsExport();
+  if(typeof XLSX==='undefined'){let csv='';const r=d.Unidades;const h=Object.keys(r[0]);csv=h.join(',')+'\n'+r.map(o=>h.map(k=>'"'+String(o[k]??'').replace(/"/g,'""')+'"').join(',')).join('\n');download(new Blob(['﻿'+csv],{type:'text/csv'}),'LEVANTAMIENTO_EQUIPOS_'+stamp()+'.csv');toast('Sin conexión: se exportó CSV de unidades');return}
+  const wb=XLSX.utils.book_new();
+  for(const k in d){const rows=d[k].length?d[k]:[{'Sin datos':''}];const ws=XLSX.utils.json_to_sheet(rows);const h=Object.keys(rows[0]);ws['!cols']=h.map(c=>({wch:Math.min(40,Math.max(c.length,...rows.map(r=>String(r[c]??'').length))+2)}));ws['!autofilter']={ref:ws['!ref']};XLSX.utils.book_append_sheet(wb,ws,k)}
+  XLSX.writeFile(wb,'LEVANTAMIENTO_EQUIPOS_'+stamp()+'.xlsx');toast('Excel exportado');
+}
+async function exportJson(){let fotos=[];try{fotos=(await fotoAll()).filter(r=>S.units.some(u=>(u.fotos||[]).includes(r.id)))}catch(e){}download(new Blob([JSON.stringify({...S,fotosData:fotos})],{type:'application/json'}),'RESPALDO_EQUIPOS_'+stamp()+'.json');toast('Respaldo descargado'+(fotos.length?' con '+fotos.length+' fotos':''))}
+$('impFile').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);if(!d.units)throw 0;
+  const mode=S.units.length?confirm('Aceptar = JUNTAR con lo que ya tienes (actualiza las unidades repetidas).\nCancelar = REEMPLAZAR todo por el respaldo.'):false;
+  const fd=Array.isArray(d.fotosData)?d.fotosData:[];delete d.fotosData;
+  if(mode){const uni=(a,b)=>{(b||[]).forEach(v=>{if(!a.includes(v))a.push(v)})};
+    d.units.forEach(u=>{const i=S.units.findIndex(x=>x.id===u.id);if(i>=0)S.units[i]=u;else S.units.push(u)});
+    for(const k in (d.cat||{})){const v=d.cat[k];if(Array.isArray(v)){if(!Array.isArray(S.cat[k]))S.cat[k]=[];uni(S.cat[k],v)}else if(v&&typeof v==='object'){if(!S.cat[k]||Array.isArray(S.cat[k]))S.cat[k]={};for(const sk in v){if(!Array.isArray(S.cat[k][sk]))S.cat[k][sk]=[];uni(S.cat[k][sk],v[sk])}}}
+    for(const key of ['ins','comp'])for(const t in (d[key]||{}))if(!S[key]||!S[key][t]){S[key]=S[key]||{};S[key][t]=d[key][t]}}
+  else{S=d}
+  migrate();save();
+  Promise.all(fd.filter(r=>r&&r.id&&r.data).map(r=>fotoPut(r).catch(()=>{}))).then(()=>{renderAll()});renderAll();renderCats();newUnit();toast('Respaldo cargado: '+S.units.length+' unidades')}catch(err){toast('El archivo no es un respaldo válido')}e.target.value=''};r.readAsText(f)});
+
+/* ===================== FICHA ===================== */
+async function printFicha(u){
+  readForm();u=cur;const fts=[];for(const id of (u.fotos||[]).slice(0,6)){const d=await fotoURL(id);if(d)fts.push(d)}const t=u.tec;const tecRows=Object.entries(t).filter(([k,v])=>v!=='');
+  const L={hp:'HP',kw:'kW',rpm:'RPM',motorMarca:'Marca motor',motorModelo:'Modelo motor',motorSerie:'Serie motor',cil:'Cilindros',comb:'Combustible',trans:'Transmisión',trac:'Tracción',litros:'Aceite motor (L)',volt:'Voltaje',fase:'Fases',amp:'Amperaje',motorElec:'Motor eléctrico',blowerMarca:'Marca blower',blowerModelo:'Modelo blower',blowerTipo:'Tipo blower',cfm:'CFM',psi:'PSI',blowerTrans:'Transmisión blower',tolva:'Tolva (kg)',panel:'Panel (W)',bateria:'Batería',control:'Controlador',ejes:'Ejes',capTon:'Capacidad (ton)',rodada:'Rodada',enganche:'Enganche',placas:'Placas',color:'Color',llantas:'Llantas',seguro:'Venc. seguro',capacidad:'Capacidad',implementos:'Implementos'};
+  const tb=(h,r)=>`<table><tr>${h.map(x=>`<th>${x}</th>`).join('')}</tr>${r.map(x=>`<tr>${x.map(y=>`<td>${esc(y)}</td>`).join('')}</tr>`).join('')||`<tr><td colspan="${h.length}">—</td></tr>`}</table>`;
+  $('printArea').innerHTML=`<h1>Ficha de unidad ${esc(u.eco)} · ${esc(u.tipo)}</h1><div>Grupo Acuícola Santa Fe · Levantamiento ${fmtD(u.fecha)}</div>
+  <h2>Datos generales</h2>${tb(['Marca','Modelo','Año','Color','Serie','Sitio','Área','Módulo','Responsable','Estado','Lectura'],[[u.marca,u.modelo,u.anio,u.color,u.serie,u.sitio,u.area,u.modulo,u.resp,u.estado,u.lectura?u.lectura+' '+u.med:'']])}
+  <h2>Datos técnicos</h2>${tb(['Concepto','Valor','Concepto','Valor'],tecRows.reduce((a,[k,v],i)=>{if(i%2===0)a.push([L[k]||k,v,'','']);else{a[a.length-1][2]=L[k]||k;a[a.length-1][3]=v}return a},[]))}
+  <h2>Insumos y refacciones</h2>${tb(['¿Lleva o falta?','Categoría','Insumo / pieza','Medida','Marca','No. de parte','Cant.','Unidad','Nota'],u.refs.map(r=>[r.est==='falta'?'LE FALTA':'Lleva',r.cat,r.pieza,r.medida,r.marca,r.parte,r.cant,r.uni,r.nota]))}
+  <h2>Componentes</h2>${tb(['Grupo','Componente','Estado','Nota'],(u.comp||[]).map(c=>[c.g,c.nombre,{tiene:'Tiene',falta:'FALTA',danado:'DAÑADO'}[c.est]||'Sin revisar',c.nota]))}
+  ${u.notas?'<h2>Observaciones</h2><div>'+esc(u.notas)+'</div>':''}${fts.length?'<h2>Fotos</h2><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px">'+fts.map(d=>`<img src="${d}" style="width:100%;border:1px solid #bbb">`).join('')+'</div>':''}`;
+  await new Promise(r=>setTimeout(r,150));
+  window.print();
+}
+
+
+/* ===================== FIREBASE (sincronización) ===================== */
+const FB_FIJO={apiKey:"AIzaSyAXsHDjxwnp21ZqNnwcTXIgwkb0LsEOTG0",authDomain:"cosechas-santa-fe.firebaseapp.com",databaseURL:"https://cosechas-santa-fe-default-rtdb.firebaseio.com",projectId:"cosechas-santa-fe",storageBucket:"cosechas-santa-fe.firebasestorage.app",messagingSenderId:"219648455867",appId:"1:219648455867:web:2994e68e5f9663d3d4a59e"}; /* ← aquí se puede dejar fijo el firebaseConfig para que todos los equipos se conecten solos */
+function fbParse(txt){if(!txt)return null;let o=null;try{o=JSON.parse(txt)}catch(e){}
+  if(!o){o={};txt.replace(/["']?(\w+)["']?\s*:\s*["']([^"']+)["']/g,(m,k,v)=>{o[k]=v})}
+  if(!o.apiKey||!o.projectId)return null;if(!o.databaseURL)o.databaseURL='https://'+o.projectId+'-default-rtdb.firebaseio.com';return o}
+function fbCfgGuardada(){if(FB_FIJO)return FB_FIJO;try{return JSON.parse(localStorage.getItem('gasf-fb-cfg')||'null')}catch(e){return null}}
+function loadScript(src){return new Promise((res,rej)=>{const s=document.createElement('script');s.src=src;s.onload=res;s.onerror=()=>rej('No se pudo cargar '+src);document.head.appendChild(s)})}
+async function fbIniciar(cfg){
+  try{
+    if(!window.firebase||!firebase.database){const V='10.12.2';await loadScript('https://www.gstatic.com/firebasejs/'+V+'/firebase-app-compat.js');await loadScript('https://www.gstatic.com/firebasejs/'+V+'/firebase-database-compat.js')}
+    const app=firebase.apps&&firebase.apps.find(a=>a.name==='equipos')||firebase.initializeApp(cfg,'equipos');
+    FB.db=app.database();FB.on=true;FB.err='';fbPintaEstado();
+    FB.db.ref('.info/connected').on('value',sn=>{FB.con=!!sn.val();fbPintaEstado();if(FB.con&&FB.ready)fbFlush()});
+    const sn=await FB.db.ref(FB_PATH+'/estado').once('value');const R=fbLeer(sn.val());
+    if(R){FB.lastRev=R._rev;fbAdoptar(R,fbDirty())}else{save()}
+    FB.ready=true;fbPintaEstado();
+    FB.db.ref(FB_PATH+'/estado').on('value',s2=>{const R2=fbLeer(s2.val());if(!R2||R2._dev===FB.dev)return;if(R2._rev&&R2._rev===FB.lastRev)return;FB.lastRev=R2._rev;fbAdoptar(R2,!!FB.pushT||fbDirty());toast('☁️ Actualizado desde otro equipo')});
+    fbSubirFotosPendientes();
+  }catch(e){FB.on=false;FB.err=String(e&&e.message||e);fbPintaEstado();toast('Firebase: '+FB.err)}
+}
+function fbLeer(v){if(!v||!v.json)return null;try{const o=JSON.parse(v.json);o._dev=v.dev||'';o._rev=v.rev||'';return o}catch(e){return null}}
+function fbDirty(){try{return localStorage.getItem('gasf-fb-dirty')==='1'}catch(e){return false}}
+function fbSetDirty(v){try{localStorage.setItem('gasf-fb-dirty',v?'1':'0')}catch(e){}}
+/* junta lo del otro equipo: gana el más reciente, pero no se pierden unidades nuevas de ninguno de los dos */
+function fbAdoptar(R,preferLocal){
+  delete R._dev;delete R._rev;const L=S;
+  const del=[...new Set([...(R.del||[]),...(L.del||[])])];
+  const units=(R.units||[]).filter(u=>!del.includes(u.id));let cambiaLocal=false;
+  (L.units||[]).forEach(u=>{if(del.includes(u.id))return;const k=units.findIndex(x=>x.id===u.id);
+    if(k<0){units.push(u);cambiaLocal=true}else if(preferLocal&&JSON.stringify(units[k])!==JSON.stringify(u)){units[k]=u;cambiaLocal=true}});
+  const base=preferLocal?{...R,cat:L.cat,ins:L.ins,comp:L.comp}:R;
+  const keepCur=cur,editando=$('mUnit').classList.contains('on');
+  S={...base,units,del};migrate();
+  try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}
+  refreshFilters();renderCats();renderAll();if(editando)cur=keepCur;fbPintaEstado();
+  if(cambiaLocal||preferLocal||del.length!==(R.del||[]).length)fbPushSoon(0);
+}
+function fbPushSoon(ms){if(!FB.on||!FB.db)return;clearTimeout(FB.pushT);FB.pushT=setTimeout(fbPush,ms==null?1500:ms)}
+function fbFlush(){if(FB.pushT){clearTimeout(FB.pushT);fbPush()}}
+function fbPush(){FB.pushT=null;if(!FB.on||!FB.db)return;const o={...S};const n0=FB.nSave;const rev=FB.dev+'-'+Date.now().toString(36);
+  FB.db.ref(FB_PATH+'/estado').set({json:JSON.stringify(o),ts:S.ts||Date.now(),rev,dev:FB.dev,unidades:S.units.length,actualizado:new Date().toISOString()}).then(()=>{FB.ult=Date.now();if(FB.nSave===n0)fbSetDirty(false);fbPintaEstado()}).catch(e=>{FB.err=String(e&&e.message||e);fbPintaEstado()})}
+function fbFotoUp(rec){if(!FB.on||!FB.db||!rec||!rec.id)return;const u={};u['fotos/'+rec.id]={unit:rec.unit||'',data:rec.data,fecha:rec.fecha||'',nombre:rec.nombre||''};u['fotosIdx/'+rec.id]=true;FB.db.ref(FB_PATH).update(u).catch(()=>{})}
+function fbFotoDel(id){if(!FB.on||!FB.db)return;const u={};u['fotos/'+id]=null;u['fotosIdx/'+id]=null;FB.db.ref(FB_PATH).update(u).catch(()=>{})}
+async function fbFotoGet(id){if(!FB.on||!FB.db)return null;try{const sn=await FB.db.ref(FB_PATH+'/fotos/'+id).once('value');return sn.val()}catch(e){return null}}
+async function fbSubirFotosPendientes(){if(!FB.on||!FB.db)return 0;let n0=0;try{const idx=(await FB.db.ref(FB_PATH+'/fotosIdx').once('value')).val()||{};const all=await fotoAll();
+  const usadas=new Set();S.units.forEach(u=>(u.fotos||[]).forEach(id=>usadas.add(id)));
+  for(const r of all){if(usadas.has(r.id)&&!idx[r.id]){fbFotoUp(r);n0++}}}catch(e){}if(n0)toast('Subiendo '+n0+' foto'+(n0>1?'s':'')+' a Firebase…');return n0}
+function fbPintaEstado(){const el=$('fbEstado'),lb=$('savedLbl'),cd=$('fbCard');const hora=t=>new Date(t).toLocaleTimeString('es-MX',{hour:'2-digit',minute:'2-digit'});
+  let t='Sin conectar: todo se guarda solo en este equipo.',c='';
+  if(FB.err){t='⚠ No se pudo conectar: '+FB.err;c='warn'}
+  else if(FB.on&&!FB.con){t='Conectado a Firebase, pero sin internet ahora. Se guarda aquí y se sube al volver la señal.';c='warn'}
+  else if(FB.on){t='☁️ Conectado · '+S.units.length+' unidades sincronizadas'+(FB.ult?' · última subida '+hora(FB.ult):'');c='ok'}
+  if(el){el.textContent=t;el.className='fbst '+c}if(cd)cd.classList.toggle('con',FB.on);
+  if(lb&&FB.on)lb.textContent=FB.con?'☁️ Sincronizado'+(FB.ult?' '+hora(FB.ult):''):'Sin señal · guardado aquí'}
+function fbConectarDesdeForm(){const cfg=fbParse($('fbCfg').value.trim());if(!cfg){toast('No reconozco el config: debe traer apiKey y projectId');return}
+  try{localStorage.setItem('gasf-fb-cfg',JSON.stringify(cfg))}catch(e){}toast('Conectando a '+cfg.projectId+'…');fbIniciar(cfg)}
+function fbSubirTodo(){if(!FB.on){toast('Primero conecta Firebase');return}fbPush();fbSubirFotosPendientes().then(n0=>toast('Datos subidos'+(n0?' · '+n0+' fotos en camino':'')))}
+function fbDesconectar(){uiAsk('¿Desconectar este equipo de Firebase?','La información se queda guardada aquí y en Firebase; solo deja de sincronizar este equipo.',[{t:'Cancelar'},{t:'Desconectar',c:'danger'}]).then(r=>{if(r!==1)return;try{localStorage.removeItem('gasf-fb-cfg')}catch(e){}location.reload()})}
+
+/* ===================== INICIO ===================== */
+const LAZY={'s-resumen':()=>renderResumen(),'s-unidades':()=>renderUnits(),'s-faltan':()=>renderFaltan()};
+const dirtySec=new Set();
+function secVisible(id){const r=$(id).getBoundingClientRect();return r.bottom>-300&&r.top<innerHeight+300}
+function renderAll(){saveFlush();for(const id in LAZY){if(secVisible(id)){dirtySec.delete(id);LAZY[id]()}else dirtySec.add(id)}if($('mCfg').classList.contains('on'))renderIns()}
+function renderNow(){for(const id in LAZY){dirtySec.delete(id);LAZY[id]()}}
+const secIO=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&dirtySec.has(e.target.id)){dirtySec.delete(e.target.id);LAZY[e.target.id]()}}),{rootMargin:'300px 0px'});
+Object.keys(LAZY).forEach(id=>secIO.observe($(id)));
+refreshFilters();renderCats();renderNow();newUnit();window.scrollTo(0,0);spy();
+{const c=fbCfgGuardada();if(c)fbIniciar(c)}
+</script>
+</body>
+</html>
